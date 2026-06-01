@@ -1,15 +1,20 @@
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
+The primary metric is `relative_output_mse`, the held-out layer-output mean
+squared error of the compressed weight matrix divided by the original layer
+output energy. Lower is better.
 
-## Metrics
+Secondary benefit metric:
 
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
+- `hessian_objective`: the row-wise second-order perturbation objective induced
+  by the calibration activation Hessian. Lower is better.
 
-## Baselines and Targets
+Constraint metrics:
 
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
+- `sparsity_pct`: measured fraction of zero weights. The target is 50%.
+- `weight_bits`: signed weight quantization bit width. The target is 4.
+- `compression_factor`: dense FP16 storage divided by sparse low-bit storage,
+  ignoring sparse-index overhead. Higher is better.
 
-## Evaluation Protocol
-
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
+The evaluator reads `outputs/obr_layer_benchmark/results.json` and writes
+`scoring/scores.json`. It does not import from `method/`.

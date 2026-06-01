@@ -1,14 +1,12 @@
 # Overview
 
-- **Paper ID:** <!-- e.g. 1706.03762 -->
-- **Title:** <!-- e.g. Attention Is All You Need -->
-- **Domain:** <!-- e.g. Computer Vision / Object Detection -->
-- **TL;DR:** <!-- One sentence: what this paper does and why it matters -->
+Optimal Brain Restoration (OBR) is a post-training method for combining 4-bit
+quantization with 50% sparsity in LLM linear layers. It uses calibration
+activations to estimate second-order sensitivity, then compensates pruning and
+quantization errors through row-wise closed-form solves before final
+quantization.
 
-## Short Summary
-
-<!-- 3-5 sentences covering the problem, approach, and main findings -->
-
-## Key Results
-
-<!-- 2-3 bullet points: main findings or numbers in bullet points -->
+This reproduction packages a scaled but method-faithful benchmark on real
+Qwen2.5-1.5B-Instruct weights. It compares OBR_RTN against direct WANDA pruning
+plus RTN quantization using layer-output reconstruction error and compression
+constraint metrics.

@@ -1,17 +1,16 @@
-# Problem Definition
+# Problem
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
+Large language model deployment is limited by memory traffic and matrix
+multiplication cost. The problem is to compress pretrained transformer linear
+weights so they are both low-bit and sparse while preserving the layer behavior
+that downstream language modeling depends on.
 
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
+The reusable benchmark in this workspace evaluates compressed linear layers
+from Qwen2.5-1.5B-Instruct. A method receives the same pretrained weight slices,
+calibration activations, target weight bit width, and target sparsity. It must
+write compressed weights or equivalent reconstruction metrics to an artifact
+that `scripts/evaluate.sh` can score.
 
-## Research Question
-
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
-
-## Why It Matters
-
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
-
-## Success Criteria
-
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+Success means reducing held-out output reconstruction error relative to a direct
+prune-then-quantize baseline while satisfying the compression constraints:
+4-bit weights and approximately 50% sparsity.

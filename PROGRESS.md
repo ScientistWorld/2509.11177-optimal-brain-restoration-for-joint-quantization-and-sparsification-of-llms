@@ -2,36 +2,25 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Paper analysis is complete enough to implement the core algorithm: WANDA mask, Hessian approximation, pruning compensation, quantization compensation, and final RTN quantization.
+- Workspace scripts, briefing files, scoring files, and method/eval separation are in place.
+- `python validate.py --reference-only` passes on the login node.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+- No benchmark result has completed yet. The next submitted CPU test job will run the method and evaluator.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Run the benchmark inside the container after dependency installation.
+- Inspect whether OBR_RTN beats naive WANDA+RTN on held-out layer reconstruction.
+- If the scaled result supports the claim, update `scores.json`, `PROGRESS.md`, and milestone status.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- The login-node Python environment does not have `torch`, so local smoke execution could not run. Dependencies are declared in `environment/setup.sh` for the container overlay.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- The paper evaluates full LLM perplexity and zero-shot accuracy after W4A4KV4 plus 50% sparsity. This first benchmark scales the validation to real Qwen2.5-1.5B weight slices and synthetic calibration activations, measuring layer-output reconstruction instead of full language modeling. The OBR algorithmic steps are preserved.
+- Hadamard/FlatQuant rotation and activation/KV quantization are not included in the first benchmark. The implemented method covers the paper's core weight-side OBR compensation for joint pruning and quantization.
