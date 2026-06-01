@@ -20,4 +20,4 @@
 - Restored `core_claim_plus`: OBR_RTN outperformed direct WANDA+RTN on seven attention/MLP projection slices while satisfying the W4 and approximately 50% sparsity constraints.
 
 ## Stop Justification
-- Stopping at `core_claim_plus`: the artifact-based evaluator is validated, the core OBR compensation claim is reproduced across seven scaled layer settings, and higher milestones would require full-model activation/KV quantization plus language-model evaluation.
+- Completed at milestone `core_claim_plus`.

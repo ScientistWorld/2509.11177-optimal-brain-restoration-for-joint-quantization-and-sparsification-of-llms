@@ -23,8 +23,9 @@ that downstream language modeling depends on.
 The reusable benchmark in this workspace evaluates compressed linear layers
 from Qwen2.5-1.5B-Instruct. A method receives the same pretrained weight slices,
 calibration activations, target weight bit width, and target sparsity. It must
-write compressed weights or equivalent reconstruction metrics to an artifact
-that `scripts/evaluate.sh` can score.
+write compressed weight tensors to an artifact that `scripts/evaluate.sh` can
+score. The evaluator recomputes all metrics from those tensors and does not
+accept method-reported reconstruction scores as ground truth.
 
 Success means reducing held-out output reconstruction error relative to a direct
 prune-then-quantize baseline while satisfying the compression constraints:
@@ -72,7 +73,8 @@ Constraint metrics:
 - `compression_factor`: dense FP16 storage divided by sparse low-bit storage,
   ignoring sparse-index overhead. Higher is better.
 
-The evaluator reads `outputs/obr_layer_benchmark/results.json` and writes
+The evaluator reads `outputs/obr_layer_benchmark/artifact.json` plus the
+referenced compressed-weight tensor file, recomputes all metrics, and writes
 `scoring/scores.json`. It does not import from `method/`.
 
 ---
@@ -126,12 +128,37 @@ The evaluator reads `outputs/obr_layer_benchmark/results.json` and writes
 
 </details>
 
+### Iteration 2: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 8m | **GPU**: 0.0h
+- **Jobs**: 4 total (3 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-01 00:00] - core_claim
+- Continuing-agent audit reset the milestone to `core_claim`.
+- Found and fixed evaluator integrity issues: method artifacts now contain compressed tensors, and `eval/` recomputes metrics instead of trusting reported scores.
+- Submitted a validation job to regenerate tensor artifacts and restore `core_claim_plus` if the seven-layer benchmark still passes.
+
+### [2026-06-01 00:00] - core_claim_plus
+- Implemented and ran OBR_RTN closed-form group compensation for pruning and quantization.
+- Scored seven Qwen2.5-1.5B projection weight-slice experiments against direct WANDA+RTN at identical W4 and 50% sparsity constraints.
+- OBR_RTN improved held-out relative output MSE on every slice while preserving the compression constraints.
+
+### [2026-06-01 06:57] - core_claim_plus
+- Job `b744d78e-86e` completed successfully in the container.
+- The method wrote compressed tensor artifacts, `eval/` recomputed metrics from those tensors, and `python validate.py --compare` passed.
+- Restored `core_claim_plus`: OBR_RTN outperformed direct WANDA+RTN on seven attention/MLP projection slices while satisfying the W4 and approximately 50% sparsity constraints.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `core_claim_plus`.
