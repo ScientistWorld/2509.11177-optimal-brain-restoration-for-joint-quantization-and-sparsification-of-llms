@@ -20,7 +20,7 @@
 - `qwen25_15b_layer_reconstruction_up_proj`: naive MSE `0.07711`; OBR_RTN MSE `0.02282`.
 - `qwen25_15b_layer_reconstruction_down_proj`: naive MSE `0.08062`; OBR_RTN MSE `0.02412`.
 - Across all seven slices, OBR_RTN reduced average relative output MSE from `0.07722` to `0.02324` and average Hessian objective by about 82%, while preserving 4-bit weights, 50% sparsity, and 8x compression.
-- These results support the core claim plus additional settings at scaled layer level: OBR-style compensation improves reconstruction error over direct pruning plus quantization under the same compression constraints.
+- These results support `core_claim_plus` at scaled layer level: OBR-style compensation improves reconstruction error over direct pruning plus quantization under the same compression constraints on both attention and MLP projection slices.
 
 ## Remaining
 
