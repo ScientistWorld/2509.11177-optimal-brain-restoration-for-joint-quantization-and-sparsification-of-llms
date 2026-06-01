@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: true
 milestone: core_claim
-notes: "Run updated tensor-artifact OBR benchmark and evaluator. This verifies eval recomputes metrics from compressed weights instead of trusting method-reported scores."
+notes: "Retry updated tensor-artifact OBR benchmark after adding numpy, which safetensors needs to write compressed tensor artifacts."

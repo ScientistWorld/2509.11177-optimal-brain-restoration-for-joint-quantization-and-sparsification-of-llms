@@ -6,6 +6,7 @@ if ! command -v uv >/dev/null 2>&1; then
 fi
 
 uv pip install --system \
+  numpy \
   torch \
   safetensors \
   huggingface_hub

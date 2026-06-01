@@ -32,6 +32,7 @@
 ## Issues
 
 - The previous `reference.json` used ideal zero placeholders for scaled layer-MSE targets. It now includes paper-reported Llama2-7B Table 1 numbers and separately labels the scaled benchmark anchors.
+- Job `0d298684-38b` reached tensor artifact writing but failed because `safetensors.torch.save_file` requires NumPy and the container overlay did not install it. Added `numpy` to `environment/setup.sh`.
 - The login-node Python environment does not have `torch`, so local smoke execution could not run. Dependencies are declared in `environment/setup.sh` for the container overlay.
 - Audit found the WANDA activation statistic was not using the RMS-style activation scale used by WANDA. This was fixed in `method/obr_core.py`.
 - The scheduler-provided scratch log paths were not readable from this shell, but the job wrote the expected workspace artifacts under `outputs/` and `scoring/`.
