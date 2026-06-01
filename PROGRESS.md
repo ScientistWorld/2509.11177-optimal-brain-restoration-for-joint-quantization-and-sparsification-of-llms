@@ -21,6 +21,10 @@
   direction and documents the notation issue in `method/obr_core.py`.
 - `prune_n` and `prune_m` are now exposed in the method API and benchmark runner,
   enabling the same N:M semi-structured pruning knob used by the paper.
+- Final verification refresh job `5cb30d9e-6fa` completed successfully in the
+  container. It regenerated `scoring/scores.json`, `scoring/scores_train.json`,
+  and `scoring/scores_test.json` with the current evaluator schema and passed
+  `python validate.py --post-design --compare`.
 
 ## Results
 
@@ -54,8 +58,8 @@
 - Audit found the WANDA activation statistic was not using the RMS-style activation scale used by WANDA. This was fixed in `method/obr_core.py`.
 - The scheduler-provided scratch log paths were not readable from this shell, but the job wrote the expected workspace artifacts under `outputs/` and `scoring/`.
 - `scoring/scores.json` was generated before the evaluator added p95 and
-  explicit constraint-error fields. A CPU refresh job is being submitted to
-  regenerate the score files from the current evaluator.
+  explicit constraint-error fields. Final verification job `5cb30d9e-6fa`
+  resolved this by regenerating the score files from the current evaluator.
 
 ## Deviations from Paper
 

@@ -1,5 +1,3 @@
-action: submit
-gpus: 0
-test: true
+action: done
 milestone: core_claim_plus
-notes: "Final verification refresh: rerun method/evaluate/train/test in the container so scores.json is regenerated with the current evaluator schema."
+notes: "Final verification passed after refresh job 5cb30d9e-6fa regenerated scores and validate.py --post-design --compare passed."

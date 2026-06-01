@@ -4,6 +4,14 @@
 
 ## Progress Log
 
+### [2026-06-01 08:00] - core_claim_plus
+- Final verification refresh job `5cb30d9e-6fa` completed with exit code 0.
+- The container reran the method, main evaluation, visible train evaluation,
+  held-out test evaluation, and `python validate.py --post-design --compare`.
+- `scores.json`, `scores_train.json`, and `scores_test.json` now include the
+  current evaluator schema, including p95 reconstruction error and explicit
+  compression-constraint error metrics.
+
 ### [2026-06-01 07:58] - core_claim_plus
 - Reviewed official OBR release against the paper pseudocode after an audit
   flagged the compensation sign. Kept the released-code solve direction and

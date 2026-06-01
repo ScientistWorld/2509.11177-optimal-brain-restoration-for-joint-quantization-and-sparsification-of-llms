@@ -2,43 +2,43 @@
 
 ## Initial Assessment
 
-The workspace already contained a working scaled reproduction of the paper's
-core joint low-bit sparse compression claim. The method implementation is
-specific to the paper rather than a surrogate, and the existing seven-layer
-benchmark showed consistent improvement over the simple compression baseline
-under the 4-bit and approximately 50% sparsity constraints.
+The workspace started this final pass at `core_claim_plus`. The implemented
+method is identifiable as the paper's OBR-style post-training joint
+quantization and sparsification algorithm, and the benchmark uses real
+Qwen2.5-1.5B weight slices with artifact-based evaluation.
+
+The claimed milestone remains justified: the method improves reconstruction
+error over the simple direct sparsify-plus-quantize baseline on seven attention
+and MLP projection slices while preserving the 4-bit and approximately 50%
+sparsity constraints.
 
 ## Issues Found
 
-- Minor: strict method-agnostic files and the shared data utility exposed
-  paper-method labels and named preprocessing details.
-- Minor: `reference.json` scaled benchmark entries needed explicit notes that
-  these are replacement layer-reconstruction anchors, while the full-model
-  paper references are kept separately.
-- Cosmetic: existing ignored output artifacts used the older output directory
-  name. The committed scripts now use a neutral default path; ignored local
-  artifacts were copied to that path for standalone convenience.
+- Minor: the public `scoring/scores.json` had been generated before the current
+  evaluator added p95 reconstruction error and explicit constraint-error
+  metrics. The train/test score files already had the newer schema, but the
+  primary score file needed a container refresh.
+- Residual limitation: the gym is a scaled layer-reconstruction benchmark, not a
+  full-model WikiText2 and zero-shot evaluation reproduction.
 
 ## Fixes Applied
 
-- Rewrote `briefing/problem.md`, `briefing/evaluation.md`, and
-  `scoring/EXPERIMENTS.md` to describe the problem and experiments without
-  naming the paper's method or implementation details.
-- Updated `scoring/CONSTRAINTS.md` and `scoring/DIRECTION.md` to keep only
-  high-level constraints and research direction.
-- Renamed the method-independent data module from `data/obr_layer_benchmark.py`
-  to `data/layer_benchmark.py` and updated imports in `method/` and `eval/`.
-- Changed the committed default artifact path to `outputs/layer_benchmark`.
-- Added notes to scaled benchmark entries in `scoring/reference.json`.
-- Verified the Hugging Face model source with an HTTP 200 response and confirmed
-  no committed method/eval/baseline/script code references `shared/`.
-- Ran `python validate.py --compare`; all scoring and structure checks passed.
+- Submitted CPU test job `5cb30d9e-6fa`, which reran `scripts/run.sh` in the
+  packaged container.
+- The job regenerated `scoring/scores.json`, `scoring/scores_train.json`, and
+  `scoring/scores_test.json` from compressed tensor artifacts.
+- The job passed `python validate.py --post-design --compare`; the validator
+  confirmed scoring structure, method/eval separation, train/test evaluator
+  wiring, method-key consistency, and train/test discrimination.
+- Updated `CHECKLIST.md`, `PROGRESS.md`, and `MILESTONES.md` to record the
+  completed refresh.
 
 ## Final Judgment
 
 The workspace is ready to serve as a research gym. Improve-mode agents can use
-the implemented method and scores as a baseline. From-scratch agents can use the
-problem, data, and evaluator without needing to import or inspect `method/`.
+the implemented OBR method and generated scores as a baseline. From-scratch
+agents can use the problem definition, data utilities, evaluator, constraints,
+and direction documents without importing from `method/`.
 
 - Milestone: core_claim_plus
 - Ready for gym use: yes
