@@ -8,5 +8,6 @@
 - [x] Write container dependency setup
 - [x] Write run/download/method/evaluate/reproduce scripts
 - [x] Audit implementation and evaluator
-- [ ] Run benchmark in container
-- [ ] Analyze scores and update milestone
+- [x] Run benchmark in container
+- [x] Analyze scores and update milestone
+- [ ] Expand benchmark across more Qwen projection layers

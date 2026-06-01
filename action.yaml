@@ -4,5 +4,5 @@
 action: submit
 gpus: 0
 test: true
-milestone: none
-notes: "CPU test job after audit fix: install dependencies, run scaled OBR_RTN layer benchmark, evaluate artifacts, and validate scores."
+milestone: core_claim
+notes: "Expand the scaled OBR_RTN benchmark from two to seven Qwen2.5-1.5B projection slices and evaluate for core_claim_plus coverage."
