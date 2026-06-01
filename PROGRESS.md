@@ -4,6 +4,7 @@
 
 - Paper analysis is complete enough to implement the core algorithm: WANDA mask, Hessian approximation, pruning compensation, quantization compensation, and final RTN quantization.
 - Workspace scripts, briefing files, scoring files, and method/eval separation are in place.
+- Continuing-agent audit found that the previous evaluator trusted method-reported metrics. This has been fixed: methods now write compressed tensor artifacts, and `eval/` recomputes reconstruction and compression metrics independently.
 - `python validate.py --reference-only` passes on the login node.
 - Audit confirmed that `eval/` reads method artifacts and does not import from `method/`.
 - The first container benchmark completed successfully and produced real `scores.json` values from method artifacts.
@@ -24,11 +25,13 @@
 
 ## Remaining
 
+- Run the updated tensor-artifact pipeline in the container and refresh `scoring/scores.json`.
 - Full-model perplexity and zero-shot accuracy remain out of scope for the current scaled reproduction.
 - Higher milestones would require adding activation/KV quantization, rotation, and full-model language-model evaluation.
 
 ## Issues
 
+- The previous `reference.json` used ideal zero placeholders for scaled layer-MSE targets. It now includes paper-reported Llama2-7B Table 1 numbers and separately labels the scaled benchmark anchors.
 - The login-node Python environment does not have `torch`, so local smoke execution could not run. Dependencies are declared in `environment/setup.sh` for the container overlay.
 - Audit found the WANDA activation statistic was not using the RMS-style activation scale used by WANDA. This was fixed in `method/obr_core.py`.
 - The scheduler-provided scratch log paths were not readable from this shell, but the job wrote the expected workspace artifacts under `outputs/` and `scoring/`.

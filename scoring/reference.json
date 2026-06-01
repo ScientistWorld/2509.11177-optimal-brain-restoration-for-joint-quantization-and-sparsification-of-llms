@@ -1,8 +1,85 @@
 {
   "experiments": {
+    "llama2_7b_main_table": {
+      "description": "Paper Table 1 main Llama2-7B results on WikiText2 perplexity and six-task zero-shot average accuracy. These are paper-reported reference numbers, not reproduced by the scaled layer benchmark.",
+      "weight": 0.3,
+      "primary_metric": "wiki2_perplexity",
+      "metrics": {
+        "avg_zero_shot_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.7
+        },
+        "wiki2_perplexity": {
+          "higher_is_better": false,
+          "coefficient": 1.0
+        },
+        "sparsity_pct": {
+          "higher_is_better": true,
+          "coefficient": 0.2
+        },
+        "weight_bits": {
+          "higher_is_better": false,
+          "coefficient": -0.2
+        },
+        "activation_bits": {
+          "higher_is_better": false,
+          "coefficient": -0.1
+        },
+        "kv_bits": {
+          "higher_is_better": false,
+          "coefficient": -0.1
+        },
+        "compression_factor": {
+          "higher_is_better": true,
+          "coefficient": 0.2
+        }
+      },
+      "results": {
+        "quarot_wanda_w4a4kv4_50s": {
+          "type": "baseline",
+          "avg_zero_shot_accuracy": 35.98,
+          "wiki2_perplexity": 5868.24,
+          "sparsity_pct": 50.0,
+          "weight_bits": 4.0,
+          "activation_bits": 4.0,
+          "kv_bits": 4.0,
+          "compression_factor": 8.0
+        },
+        "sparsegpt_gptq_w4a4kv4_50s": {
+          "type": "baseline",
+          "avg_zero_shot_accuracy": 51.57,
+          "wiki2_perplexity": 12.94,
+          "sparsity_pct": 50.0,
+          "weight_bits": 4.0,
+          "activation_bits": 4.0,
+          "kv_bits": 4.0,
+          "compression_factor": 8.0
+        },
+        "obr_rtn_w4a4kv4_50s": {
+          "type": "proposed",
+          "avg_zero_shot_accuracy": 56.49,
+          "wiki2_perplexity": 9.23,
+          "sparsity_pct": 50.0,
+          "weight_bits": 4.0,
+          "activation_bits": 4.0,
+          "kv_bits": 4.0,
+          "compression_factor": 8.0
+        },
+        "obr_gptq_w4a4kv4_50s": {
+          "type": "proposed",
+          "avg_zero_shot_accuracy": 53.45,
+          "wiki2_perplexity": 8.4,
+          "sparsity_pct": 50.0,
+          "weight_bits": 4.0,
+          "activation_bits": 4.0,
+          "kv_bits": 4.0,
+          "compression_factor": 8.0
+        }
+      }
+    },
     "qwen25_15b_layer_reconstruction_q_proj": {
-      "description": "Scaled OBR_RTN reconstruction benchmark on a Qwen2.5-1.5B attention query projection weight slice; target compression follows the paper's W4 + 50% sparsity setting. Reconstruction targets are ideal-zero placeholders because the paper reports full-model perplexity/accuracy rather than layer MSE.",
-      "weight": 0.14285714285714285,
+      "description": "Scaled reproduction benchmark anchor for Qwen2.5-1.5B q_proj weight-slice reconstruction. Values are from the completed reproduction artifact, included so validate.py can compare future submissions on the replacement benchmark; paper full-model numbers are in llama2_7b_main_table.",
+      "weight": 0.09999999999999999,
       "primary_metric": "relative_output_mse",
       "metrics": {
         "relative_output_mse": {
@@ -29,25 +106,25 @@
       "results": {
         "naive_wanda_rtn": {
           "type": "baseline",
+          "relative_output_mse": 0.07802954316139221,
+          "hessian_objective": 0.1377454400062561,
           "sparsity_pct": 50.0,
           "weight_bits": 4.0,
-          "compression_factor": 8.0,
-          "relative_output_mse": 0.0,
-          "hessian_objective": 0.0
+          "compression_factor": 8.0
         },
         "obr_rtn": {
           "type": "proposed",
+          "relative_output_mse": 0.023668598383665085,
+          "hessian_objective": 0.02364908717572689,
           "sparsity_pct": 50.0,
           "weight_bits": 4.0,
-          "compression_factor": 8.0,
-          "relative_output_mse": 0.0,
-          "hessian_objective": 0.0
+          "compression_factor": 8.0
         }
       }
     },
     "qwen25_15b_layer_reconstruction_k_proj": {
-      "description": "Scaled OBR_RTN reconstruction benchmark on a Qwen2.5-1.5B attention key projection weight slice; target compression follows the paper's W4 + 50% sparsity setting. Reconstruction targets are ideal-zero placeholders because the paper reports full-model perplexity/accuracy rather than layer MSE.",
-      "weight": 0.14285714285714285,
+      "description": "Scaled reproduction benchmark anchor for Qwen2.5-1.5B k_proj weight-slice reconstruction. Values are from the completed reproduction artifact, included so validate.py can compare future submissions on the replacement benchmark; paper full-model numbers are in llama2_7b_main_table.",
+      "weight": 0.09999999999999999,
       "primary_metric": "relative_output_mse",
       "metrics": {
         "relative_output_mse": {
@@ -74,25 +151,25 @@
       "results": {
         "naive_wanda_rtn": {
           "type": "baseline",
+          "relative_output_mse": 0.08128379285335541,
+          "hessian_objective": 0.21261565387248993,
           "sparsity_pct": 50.0,
           "weight_bits": 4.0,
-          "compression_factor": 8.0,
-          "relative_output_mse": 0.0,
-          "hessian_objective": 0.0
+          "compression_factor": 8.0
         },
         "obr_rtn": {
           "type": "proposed",
+          "relative_output_mse": 0.02352086640894413,
+          "hessian_objective": 0.0359707772731781,
           "sparsity_pct": 50.0,
           "weight_bits": 4.0,
-          "compression_factor": 8.0,
-          "relative_output_mse": 0.0,
-          "hessian_objective": 0.0
+          "compression_factor": 8.0
         }
       }
     },
     "qwen25_15b_layer_reconstruction_v_proj": {
-      "description": "Scaled OBR_RTN reconstruction benchmark on a Qwen2.5-1.5B attention value projection weight slice; target compression follows the paper's W4 + 50% sparsity setting. Reconstruction targets are ideal-zero placeholders because the paper reports full-model perplexity/accuracy rather than layer MSE.",
-      "weight": 0.14285714285714285,
+      "description": "Scaled reproduction benchmark anchor for Qwen2.5-1.5B v_proj weight-slice reconstruction. Values are from the completed reproduction artifact, included so validate.py can compare future submissions on the replacement benchmark; paper full-model numbers are in llama2_7b_main_table.",
+      "weight": 0.09999999999999999,
       "primary_metric": "relative_output_mse",
       "metrics": {
         "relative_output_mse": {
@@ -119,25 +196,25 @@
       "results": {
         "naive_wanda_rtn": {
           "type": "baseline",
+          "relative_output_mse": 0.07668201625347137,
+          "hessian_objective": 0.02025429904460907,
           "sparsity_pct": 50.0,
           "weight_bits": 4.0,
-          "compression_factor": 8.0,
-          "relative_output_mse": 0.0,
-          "hessian_objective": 0.0
+          "compression_factor": 8.0
         },
         "obr_rtn": {
           "type": "proposed",
+          "relative_output_mse": 0.02258412353694439,
+          "hessian_objective": 0.003640986979007721,
           "sparsity_pct": 50.0,
           "weight_bits": 4.0,
-          "compression_factor": 8.0,
-          "relative_output_mse": 0.0,
-          "hessian_objective": 0.0
+          "compression_factor": 8.0
         }
       }
     },
     "qwen25_15b_layer_reconstruction_o_proj": {
-      "description": "Scaled OBR_RTN reconstruction benchmark on a Qwen2.5-1.5B attention output projection weight slice; target compression follows the paper's W4 + 50% sparsity setting. Reconstruction targets are ideal-zero placeholders because the paper reports full-model perplexity/accuracy rather than layer MSE.",
-      "weight": 0.14285714285714285,
+      "description": "Scaled reproduction benchmark anchor for Qwen2.5-1.5B o_proj weight-slice reconstruction. Values are from the completed reproduction artifact, included so validate.py can compare future submissions on the replacement benchmark; paper full-model numbers are in llama2_7b_main_table.",
+      "weight": 0.09999999999999999,
       "primary_metric": "relative_output_mse",
       "metrics": {
         "relative_output_mse": {
@@ -164,25 +241,25 @@
       "results": {
         "naive_wanda_rtn": {
           "type": "baseline",
+          "relative_output_mse": 0.06904217600822449,
+          "hessian_objective": 0.027629727497696877,
           "sparsity_pct": 50.0,
           "weight_bits": 4.0,
-          "compression_factor": 8.0,
-          "relative_output_mse": 0.0,
-          "hessian_objective": 0.0
+          "compression_factor": 8.0
         },
         "obr_rtn": {
           "type": "proposed",
+          "relative_output_mse": 0.023463808000087738,
+          "hessian_objective": 0.006282223854213953,
           "sparsity_pct": 50.0,
           "weight_bits": 4.0,
-          "compression_factor": 8.0,
-          "relative_output_mse": 0.0,
-          "hessian_objective": 0.0
+          "compression_factor": 8.0
         }
       }
     },
     "qwen25_15b_layer_reconstruction_gate_proj": {
-      "description": "Scaled OBR_RTN reconstruction benchmark on a Qwen2.5-1.5B MLP gate projection weight slice; target compression follows the paper's W4 + 50% sparsity setting. Reconstruction targets are ideal-zero placeholders because the paper reports full-model perplexity/accuracy rather than layer MSE.",
-      "weight": 0.14285714285714285,
+      "description": "Scaled reproduction benchmark anchor for Qwen2.5-1.5B gate_proj weight-slice reconstruction. Values are from the completed reproduction artifact, included so validate.py can compare future submissions on the replacement benchmark; paper full-model numbers are in llama2_7b_main_table.",
+      "weight": 0.09999999999999999,
       "primary_metric": "relative_output_mse",
       "metrics": {
         "relative_output_mse": {
@@ -209,25 +286,25 @@
       "results": {
         "naive_wanda_rtn": {
           "type": "baseline",
+          "relative_output_mse": 0.07775730639696121,
+          "hessian_objective": 0.058024417608976364,
           "sparsity_pct": 50.0,
           "weight_bits": 4.0,
-          "compression_factor": 8.0,
-          "relative_output_mse": 0.0,
-          "hessian_objective": 0.0
+          "compression_factor": 8.0
         },
         "obr_rtn": {
           "type": "proposed",
+          "relative_output_mse": 0.022510403767228127,
+          "hessian_objective": 0.009634976275265217,
           "sparsity_pct": 50.0,
           "weight_bits": 4.0,
-          "compression_factor": 8.0,
-          "relative_output_mse": 0.0,
-          "hessian_objective": 0.0
+          "compression_factor": 8.0
         }
       }
     },
     "qwen25_15b_layer_reconstruction_up_proj": {
-      "description": "Scaled OBR_RTN reconstruction benchmark on a Qwen2.5-1.5B MLP up projection weight slice; target compression follows the paper's W4 + 50% sparsity setting. Reconstruction targets are ideal-zero placeholders because the paper reports full-model perplexity/accuracy rather than layer MSE.",
-      "weight": 0.14285714285714285,
+      "description": "Scaled reproduction benchmark anchor for Qwen2.5-1.5B up_proj weight-slice reconstruction. Values are from the completed reproduction artifact, included so validate.py can compare future submissions on the replacement benchmark; paper full-model numbers are in llama2_7b_main_table.",
+      "weight": 0.09999999999999999,
       "primary_metric": "relative_output_mse",
       "metrics": {
         "relative_output_mse": {
@@ -254,25 +331,25 @@
       "results": {
         "naive_wanda_rtn": {
           "type": "baseline",
+          "relative_output_mse": 0.07710705697536469,
+          "hessian_objective": 0.038988105952739716,
           "sparsity_pct": 50.0,
           "weight_bits": 4.0,
-          "compression_factor": 8.0,
-          "relative_output_mse": 0.0,
-          "hessian_objective": 0.0
+          "compression_factor": 8.0
         },
         "obr_rtn": {
           "type": "proposed",
+          "relative_output_mse": 0.02282004989683628,
+          "hessian_objective": 0.006872252095490694,
           "sparsity_pct": 50.0,
           "weight_bits": 4.0,
-          "compression_factor": 8.0,
-          "relative_output_mse": 0.0,
-          "hessian_objective": 0.0
+          "compression_factor": 8.0
         }
       }
     },
     "qwen25_15b_layer_reconstruction_down_proj": {
-      "description": "Scaled OBR_RTN reconstruction benchmark on a Qwen2.5-1.5B MLP down projection weight slice; target compression follows the paper's W4 + 50% sparsity setting. Reconstruction targets are ideal-zero placeholders because the paper reports full-model perplexity/accuracy rather than layer MSE.",
-      "weight": 0.14285714285714285,
+      "description": "Scaled reproduction benchmark anchor for Qwen2.5-1.5B down_proj weight-slice reconstruction. Values are from the completed reproduction artifact, included so validate.py can compare future submissions on the replacement benchmark; paper full-model numbers are in llama2_7b_main_table.",
+      "weight": 0.09999999999999999,
       "primary_metric": "relative_output_mse",
       "metrics": {
         "relative_output_mse": {
@@ -299,19 +376,19 @@
       "results": {
         "naive_wanda_rtn": {
           "type": "baseline",
+          "relative_output_mse": 0.08061964809894562,
+          "hessian_objective": 0.04400361701846123,
           "sparsity_pct": 50.0,
           "weight_bits": 4.0,
-          "compression_factor": 8.0,
-          "relative_output_mse": 0.0,
-          "hessian_objective": 0.0
+          "compression_factor": 8.0
         },
         "obr_rtn": {
           "type": "proposed",
+          "relative_output_mse": 0.024118421599268913,
+          "hessian_objective": 0.007618242874741554,
           "sparsity_pct": 50.0,
           "weight_bits": 4.0,
-          "compression_factor": 8.0,
-          "relative_output_mse": 0.0,
-          "hessian_objective": 0.0
+          "compression_factor": 8.0
         }
       }
     }

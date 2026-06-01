@@ -13,8 +13,8 @@ plus quantization at the same compression level.
 projection slices, giving future agents a second layer family to optimize
 against.
 
-All experiments are scored from method artifacts, not by rerunning a method
-inside the evaluator.
+All experiments are scored from compressed tensor artifacts, not by rerunning a
+method inside the evaluator and not by trusting method-reported metric values.
 
 The completed seven-layer run supports the benchmark: at W4 and 50% sparsity,
 `obr_rtn` improved relative output MSE on every target slice. Averaged across

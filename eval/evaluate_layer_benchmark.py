@@ -5,19 +5,80 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
+import torch
+from safetensors.torch import load_file
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from data.obr_layer_benchmark import load_weight_slice, make_activations
+
+
+def hessian_from_activations(calibration_x: torch.Tensor, damp: float = 0.01) -> torch.Tensor:
+    x = calibration_x.float()
+    hessian = 2.0 * (x.T @ x) / max(1, x.shape[0])
+    diag_mean = torch.diag(hessian).mean().clamp_min(1e-8)
+    return hessian + damp * diag_mean * torch.eye(hessian.shape[0], dtype=hessian.dtype)
+
+
+def layer_metrics(
+    original: torch.Tensor,
+    compressed: torch.Tensor,
+    calibration_x: torch.Tensor,
+    test_x: torch.Tensor,
+    bits: int,
+) -> dict[str, float]:
+    if original.shape != compressed.shape:
+        raise ValueError(f"Compressed tensor shape {tuple(compressed.shape)} != original {tuple(original.shape)}")
+    if not torch.isfinite(compressed).all():
+        raise ValueError("Compressed tensor contains non-finite values")
+    original = original.float()
+    compressed = compressed.float()
+    test_x = test_x.float()
+    diff = compressed - original
+    y = test_x @ original.T
+    y_diff = test_x @ diff.T
+    denom = torch.mean(y.pow(2)).clamp_min(1e-12)
+    rel_mse = torch.mean(y_diff.pow(2)) / denom
+    hessian = hessian_from_activations(calibration_x)
+    h_loss = torch.einsum("oi,ij,oj->", diff, hessian, diff) / original.shape[0]
+    sparsity = (compressed == 0).float().mean()
+    if not 45.0 <= float(sparsity.item() * 100.0) <= 55.0:
+        raise ValueError(f"Expected about 50% sparsity, got {float(sparsity.item() * 100.0):.2f}%")
+    return {
+        "relative_output_mse": float(rel_mse.item()),
+        "hessian_objective": float(h_loss.item()),
+        "sparsity_pct": float(sparsity.item() * 100.0),
+        "weight_bits": float(bits),
+        "compression_factor": float(16.0 / (bits * (1.0 - sparsity.item()))),
+    }
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--artifacts", type=Path, default=Path("outputs/obr_layer_benchmark/results.json"))
+    parser.add_argument("--artifacts", type=Path, default=Path("outputs/obr_layer_benchmark/artifact.json"))
     parser.add_argument("--scores", type=Path, default=Path("scoring/scores.json"))
     args = parser.parse_args()
 
     artifact = json.loads(args.artifacts.read_text())
+    weights = load_file(str(args.artifacts.parent / artifact["weights_file"]), device="cpu")
     scores = {"experiments": {}}
-    for exp_name, methods in artifact["experiments"].items():
-        scores["experiments"][exp_name] = {"results": methods}
+    for offset, (exp_name, exp) in enumerate(artifact["experiments"].items()):
+        original = load_weight_slice(Path(artifact["model_dir"]), exp["tensor_name"], artifact["rows"], artifact["cols"])
+        cal_x, test_x = make_activations(artifact["samples"], original.shape[1], artifact["seed"] + offset)
+        scores["experiments"][exp_name] = {"results": {}}
+        for method_name, method in exp["methods"].items():
+            key = method["weight_key"]
+            if key not in weights:
+                raise KeyError(f"Missing compressed tensor {key}")
+            scores["experiments"][exp_name]["results"][method_name] = layer_metrics(
+                original,
+                weights[key],
+                cal_x,
+                test_x,
+                int(method["bits"]),
+            )
 
     args.scores.parent.mkdir(parents=True, exist_ok=True)
     args.scores.write_text(json.dumps(scores, indent=2))

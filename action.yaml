@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
+action: submit
 gpus: 0
-test: false
-milestone: core_claim_plus
-notes: "Completed scaled OBR reproduction: seven Qwen2.5-1.5B layer-slice experiments show OBR_RTN improves reconstruction error over WANDA+RTN while preserving W4 and 50% sparsity constraints."
+test: true
+milestone: core_claim
+notes: "Run updated tensor-artifact OBR benchmark and evaluator. This verifies eval recomputes metrics from compressed weights instead of trusting method-reported scores."

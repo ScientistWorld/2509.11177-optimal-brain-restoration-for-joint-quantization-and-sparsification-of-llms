@@ -11,6 +11,6 @@ experiments:
 - `qwen25_15b_layer_reconstruction_up_proj`
 - `qwen25_15b_layer_reconstruction_down_proj`
 
-Methods must also report and satisfy the compression constraints in
-`scores.json`: about 50% sparsity, 4-bit weights, and the resulting compression
-factor.
+Methods must write compressed tensor artifacts from which the evaluator can
+measure the compression constraints: about 50% sparsity, 4-bit weights, and the
+resulting compression factor.

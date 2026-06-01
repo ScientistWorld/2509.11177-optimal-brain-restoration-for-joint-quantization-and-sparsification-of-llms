@@ -8,8 +8,9 @@ that downstream language modeling depends on.
 The reusable benchmark in this workspace evaluates compressed linear layers
 from Qwen2.5-1.5B-Instruct. A method receives the same pretrained weight slices,
 calibration activations, target weight bit width, and target sparsity. It must
-write compressed weights or equivalent reconstruction metrics to an artifact
-that `scripts/evaluate.sh` can score.
+write compressed weight tensors to an artifact that `scripts/evaluate.sh` can
+score. The evaluator recomputes all metrics from those tensors and does not
+accept method-reported reconstruction scores as ground truth.
 
 Success means reducing held-out output reconstruction error relative to a direct
 prune-then-quantize baseline while satisfying the compression constraints:

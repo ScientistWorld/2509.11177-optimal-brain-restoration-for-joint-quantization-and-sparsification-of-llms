@@ -16,5 +16,6 @@ Constraint metrics:
 - `compression_factor`: dense FP16 storage divided by sparse low-bit storage,
   ignoring sparse-index overhead. Higher is better.
 
-The evaluator reads `outputs/obr_layer_benchmark/results.json` and writes
+The evaluator reads `outputs/obr_layer_benchmark/artifact.json` plus the
+referenced compressed-weight tensor file, recomputes all metrics, and writes
 `scoring/scores.json`. It does not import from `method/`.
