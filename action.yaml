@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 gpus: 0
 test: false
-milestone: core_claim
-notes: "Rerun the seven-layer OBR benchmark after adding deterministic Hadamard rotation; method writes compressed tensors, eval recomputes scores, then validate.py compares structure/results."
+milestone: core_claim_plus
+notes: "Job fefc670a-49f completed the rotated seven-layer OBR benchmark; OBR_RTN improved every Qwen2.5-1.5B layer-slice MSE under W4/~50% sparsity, and validate.py --compare passed."

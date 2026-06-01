@@ -11,4 +11,4 @@
 - [x] Run benchmark in container
 - [x] Analyze scores and update milestone
 - [x] Expand benchmark across more Qwen projection layers
-- [ ] Rerun expanded benchmark with deterministic Hadamard rotation
+- [x] Rerun expanded benchmark with deterministic Hadamard rotation

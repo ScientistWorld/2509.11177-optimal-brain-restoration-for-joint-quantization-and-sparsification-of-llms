@@ -18,5 +18,6 @@ method inside the evaluator and not by trusting method-reported metric values.
 
 The completed seven-layer run supports the benchmark: at W4 and 50% sparsity,
 `obr_rtn` improved relative output MSE on every target slice. Averaged across
-the seven experiments, relative output MSE dropped from 0.0772 to 0.0232 while
-preserving the compression constraints.
+the seven experiments, relative output MSE dropped from 0.0787 to 0.0264 while
+the Hessian objective dropped from 0.1018 to 0.0163, preserving the compression
+constraints.
