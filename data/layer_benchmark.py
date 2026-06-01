@@ -1,4 +1,4 @@
-"""Shared, method-independent inputs for the scaled OBR layer benchmark."""
+"""Shared, method-independent inputs for the scaled layer benchmark."""
 
 from __future__ import annotations
 
@@ -47,11 +47,11 @@ def make_activations(samples: int, cols: int, seed: int) -> tuple[torch.Tensor, 
 
 def _check_power_of_two(cols: int) -> None:
     if cols <= 0 or (cols & (cols - 1)) != 0:
-        raise ValueError(f"Hadamard rotation requires a power-of-two column count, got {cols}")
+        raise ValueError(f"Fixed orthogonal preprocessing requires a power-of-two column count, got {cols}")
 
 
-def hadamard_transform_last_dim(x: torch.Tensor) -> torch.Tensor:
-    """Apply a normalized Walsh-Hadamard transform over the last dimension."""
+def _orthogonal_transform_last_dim(x: torch.Tensor) -> torch.Tensor:
+    """Apply the benchmark's fixed normalized orthogonal transform."""
     cols = x.shape[-1]
     _check_power_of_two(cols)
     y = x.float().contiguous().view(-1, cols)
@@ -67,16 +67,16 @@ def hadamard_transform_last_dim(x: torch.Tensor) -> torch.Tensor:
     return (y / (cols**0.5)).view_as(x)
 
 
-def rotation_signs(cols: int, seed: int) -> torch.Tensor:
-    """Deterministic random sign diagonal for QuaRot-style Hadamard rotation."""
+def preprocessing_signs(cols: int, seed: int) -> torch.Tensor:
+    """Deterministic random sign diagonal for the fixed preprocessing transform."""
     _check_power_of_two(cols)
     gen = torch.Generator(device="cpu").manual_seed(seed)
     signs = torch.randint(0, 2, (cols,), generator=gen, dtype=torch.int8).float()
     return signs.mul_(2.0).sub_(1.0)
 
 
-def apply_hadamard_rotation(x: torch.Tensor, signs: torch.Tensor) -> torch.Tensor:
-    """Right-multiply a matrix by D*H using random signs and normalized Hadamard."""
+def apply_fixed_preprocessing(x: torch.Tensor, signs: torch.Tensor) -> torch.Tensor:
+    """Right-multiply a matrix by the benchmark's fixed orthogonal transform."""
     if x.shape[-1] != signs.numel():
         raise ValueError(f"Rotation signs length {signs.numel()} != tensor width {x.shape[-1]}")
-    return hadamard_transform_last_dim(x.float() * signs.to(dtype=torch.float32, device=x.device))
+    return _orthogonal_transform_last_dim(x.float() * signs.to(dtype=torch.float32, device=x.device))

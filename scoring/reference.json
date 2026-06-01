@@ -147,7 +147,8 @@
           "weight_bits": 4.0,
           "compression_factor": 8.219398328877766
         }
-      }
+      },
+      "notes": "Scaled layer-reconstruction benchmark used because full-model LLM evaluation is outside this gym budget; paper-reported full-model references are kept separately in llama2_7b_main_table."
     },
     "qwen25_15b_layer_reconstruction_k_proj": {
       "description": "Scaled reproduction benchmark anchor for Qwen2.5-1.5B k_proj weight-slice reconstruction. Values are from the completed reproduction artifact, included so validate.py can compare future submissions on the replacement benchmark; paper full-model numbers are in llama2_7b_main_table.",
@@ -212,7 +213,8 @@
           "weight_bits": 4.0,
           "compression_factor": 8.176782321377964
         }
-      }
+      },
+      "notes": "Scaled layer-reconstruction benchmark used because full-model LLM evaluation is outside this gym budget; paper-reported full-model references are kept separately in llama2_7b_main_table."
     },
     "qwen25_15b_layer_reconstruction_v_proj": {
       "description": "Scaled reproduction benchmark anchor for Qwen2.5-1.5B v_proj weight-slice reconstruction. Values are from the completed reproduction artifact, included so validate.py can compare future submissions on the replacement benchmark; paper full-model numbers are in llama2_7b_main_table.",
@@ -277,7 +279,8 @@
           "weight_bits": 4.0,
           "compression_factor": 8.211616863038289
         }
-      }
+      },
+      "notes": "Scaled layer-reconstruction benchmark used because full-model LLM evaluation is outside this gym budget; paper-reported full-model references are kept separately in llama2_7b_main_table."
     },
     "qwen25_15b_layer_reconstruction_o_proj": {
       "description": "Scaled reproduction benchmark anchor for Qwen2.5-1.5B o_proj weight-slice reconstruction. Values are from the completed reproduction artifact, included so validate.py can compare future submissions on the replacement benchmark; paper full-model numbers are in llama2_7b_main_table.",
@@ -342,7 +345,8 @@
           "weight_bits": 4.0,
           "compression_factor": 8.30878446900818
         }
-      }
+      },
+      "notes": "Scaled layer-reconstruction benchmark used because full-model LLM evaluation is outside this gym budget; paper-reported full-model references are kept separately in llama2_7b_main_table."
     },
     "qwen25_15b_layer_reconstruction_gate_proj": {
       "description": "Scaled reproduction benchmark anchor for Qwen2.5-1.5B gate_proj weight-slice reconstruction. Values are from the completed reproduction artifact, included so validate.py can compare future submissions on the replacement benchmark; paper full-model numbers are in llama2_7b_main_table.",
@@ -407,7 +411,8 @@
           "weight_bits": 4.0,
           "compression_factor": 8.177461846395154
         }
-      }
+      },
+      "notes": "Scaled layer-reconstruction benchmark used because full-model LLM evaluation is outside this gym budget; paper-reported full-model references are kept separately in llama2_7b_main_table."
     },
     "qwen25_15b_layer_reconstruction_up_proj": {
       "description": "Scaled reproduction benchmark anchor for Qwen2.5-1.5B up_proj weight-slice reconstruction. Values are from the completed reproduction artifact, included so validate.py can compare future submissions on the replacement benchmark; paper full-model numbers are in llama2_7b_main_table.",
@@ -472,7 +477,8 @@
           "weight_bits": 4.0,
           "compression_factor": 8.172476639668176
         }
-      }
+      },
+      "notes": "Scaled layer-reconstruction benchmark used because full-model LLM evaluation is outside this gym budget; paper-reported full-model references are kept separately in llama2_7b_main_table."
     },
     "qwen25_15b_layer_reconstruction_down_proj": {
       "description": "Scaled reproduction benchmark anchor for Qwen2.5-1.5B down_proj weight-slice reconstruction. Values are from the completed reproduction artifact, included so validate.py can compare future submissions on the replacement benchmark; paper full-model numbers are in llama2_7b_main_table.",
@@ -537,7 +543,8 @@
           "weight_bits": 4.0,
           "compression_factor": 8.184724467337507
         }
-      }
+      },
+      "notes": "Scaled layer-reconstruction benchmark used because full-model LLM evaluation is outside this gym budget; paper-reported full-model references are kept separately in llama2_7b_main_table."
     }
   }
 }

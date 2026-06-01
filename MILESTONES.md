@@ -4,6 +4,14 @@
 
 ## Progress Log
 
+### [2026-06-01 07:45] - core_claim_plus
+- Final verification passed `python validate.py --compare`.
+- Cleaned strict method-agnostic briefing/scoring docs and renamed the shared
+  benchmark data utility so from-scratch agents do not see paper-method labels
+  in the problem/evaluation/data surface.
+- Confirmed `scripts/download.sh` uses a verified Hugging Face source and no
+  committed method/eval/baseline/script code references `shared/`.
+
 ### [2026-06-01 07:24] - core_claim_plus
 - Audited the existing rotated seven-slice OBR benchmark and confirmed it
   implements method-specific OBR compensation rather than a surrogate.
@@ -37,4 +45,4 @@
   numbers.
 
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `core_claim_plus`.

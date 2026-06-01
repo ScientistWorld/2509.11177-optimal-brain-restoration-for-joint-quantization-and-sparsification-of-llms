@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Score the visible train slice for the OBR layer benchmark."""
+"""Score the visible train slice for the compressed layer benchmark."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ from safetensors.torch import load_file
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from data.obr_layer_benchmark import apply_hadamard_rotation, load_weight_slice, rotation_signs
+from data.layer_benchmark import apply_fixed_preprocessing, load_weight_slice, preprocessing_signs
 
 
 SLICE = "train"
@@ -88,7 +88,7 @@ def layer_metrics(
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--artifacts", type=Path, default=Path("outputs/obr_layer_benchmark/artifact.json"))
+    parser.add_argument("--artifacts", type=Path, default=Path("outputs/layer_benchmark/artifact.json"))
     parser.add_argument("--scores", type=Path, default=Path("scoring/scores_train.json"))
     args = parser.parse_args()
 
@@ -104,11 +104,11 @@ def main() -> None:
         mixer_seed = int(artifact["seed"]) + offset
         sample_seed = int(artifact["seed"]) + SAMPLE_SEED_OFFSET + offset
         cal_x, probe_x = make_matched_activations(artifact["samples"], original.shape[1], mixer_seed, sample_seed)
-        if artifact.get("rotation", "none") == "hadamard":
-            signs = rotation_signs(original.shape[1], int(artifact["seed"]) + 10_000 + offset)
-            original = apply_hadamard_rotation(original, signs)
-            cal_x = apply_hadamard_rotation(cal_x, signs)
-            probe_x = apply_hadamard_rotation(probe_x, signs)
+        if artifact.get("preprocessing", "none") == "fixed_orthogonal":
+            signs = preprocessing_signs(original.shape[1], int(artifact["seed"]) + 10_000 + offset)
+            original = apply_fixed_preprocessing(original, signs)
+            cal_x = apply_fixed_preprocessing(cal_x, signs)
+            probe_x = apply_fixed_preprocessing(probe_x, signs)
 
         scores["experiments"][exp_name] = {
             "slice": SLICE,

@@ -1,5 +1,5 @@
-action: submit
+action: done
 gpus: 0
-test: true
+test: false
 milestone: core_claim_plus
-notes: "CPU container refresh: regenerate main/train/test score files from compressed artifacts and rerun validate.py --compare."
+notes: "Final verification passed; cleaned method-agnostic docs/data interface and confirmed the scaled OBR gym is ready."
