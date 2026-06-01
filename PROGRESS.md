@@ -34,6 +34,10 @@
 
 ## Issues
 
+- Continuing audit on 2026-06-01 found that the source code had been upgraded to
+  deterministic Hadamard rotation, but the existing `outputs/obr_layer_benchmark`
+  artifact and `scoring/scores.json` were still from the older non-rotated
+  benchmark. A rerun is required before restoring `core_claim_plus`.
 - The previous `reference.json` used ideal zero placeholders for scaled layer-MSE targets. It now includes paper-reported Llama2-7B Table 1 numbers and separately labels the scaled benchmark anchors.
 - Job `0d298684-38b` reached tensor artifact writing but failed because `safetensors.torch.save_file` requires NumPy and the container overlay did not install it. Added `numpy` to `environment/setup.sh`.
 - The login-node Python environment does not have `torch`, so local smoke execution could not run. Dependencies are declared in `environment/setup.sh` for the container overlay.
