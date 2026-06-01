@@ -30,7 +30,4 @@
   numbers.
 
 ## Stop Justification
-- Stopped at `core_claim_plus`: the core OBR computation is implemented and
-  validated on seven real Qwen2.5-1.5B layer slices with independent artifact
-  scoring. Full-model perplexity/zero-shot evaluation and activation/KV
-  quantization remain for higher milestones.
+- Completed at milestone `core_claim_plus`.
