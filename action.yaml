@@ -1,5 +1,5 @@
-action: done
+action: submit
 gpus: 0
-test: false
-milestone: core_claim
-notes: "Audited download path and public Hugging Face fetch; no packaging fixes needed."
+test: true
+milestone: core_claim_plus
+notes: "CPU container refresh: regenerate main/train/test score files from compressed artifacts and rerun validate.py --compare."

@@ -12,6 +12,9 @@
 - The expanded seven-layer benchmark completed successfully and `python validate.py --compare` passes.
 - Job `b744d78e-86e` revalidated the corrected tensor-artifact pipeline in the container: `method/` wrote compressed weights, `eval/` recomputed scores independently, and all structure checks passed.
 - Job `fefc670a-49f` completed the deterministic Hadamard-rotated seven-layer benchmark in the container, regenerated artifact-derived `scoring/scores.json`, and passed `python validate.py --compare`.
+- Current turn audit found the committed scripts should regenerate train/test
+  scoring alongside the main score file. `scripts/run.sh` and
+  `scripts/reproduce.sh` now run all three evaluators before validation.
 
 ## Results
 
@@ -44,6 +47,9 @@
 - The login-node Python environment does not have `torch`, so local smoke execution could not run. Dependencies are declared in `environment/setup.sh` for the container overlay.
 - Audit found the WANDA activation statistic was not using the RMS-style activation scale used by WANDA. This was fixed in `method/obr_core.py`.
 - The scheduler-provided scratch log paths were not readable from this shell, but the job wrote the expected workspace artifacts under `outputs/` and `scoring/`.
+- `scoring/scores.json` was generated before the evaluator added p95 and
+  explicit constraint-error fields. A CPU refresh job has been submitted to
+  regenerate the score files from the current evaluator.
 
 ## Deviations from Paper
 
