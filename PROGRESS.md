@@ -15,6 +15,12 @@
 - Current turn audit found the committed scripts should regenerate train/test
   scoring alongside the main score file. `scripts/run.sh` and
   `scripts/reproduce.sh` now run all three evaluators before validation.
+- Follow-up audit compared the implementation with the official OBR release.
+  The paper pseudocode writes a negative compensation sign, while the released
+  code adds the Cholesky solve result; the reproduction keeps the released-code
+  direction and documents the notation issue in `method/obr_core.py`.
+- `prune_n` and `prune_m` are now exposed in the method API and benchmark runner,
+  enabling the same N:M semi-structured pruning knob used by the paper.
 
 ## Results
 
@@ -48,7 +54,7 @@
 - Audit found the WANDA activation statistic was not using the RMS-style activation scale used by WANDA. This was fixed in `method/obr_core.py`.
 - The scheduler-provided scratch log paths were not readable from this shell, but the job wrote the expected workspace artifacts under `outputs/` and `scoring/`.
 - `scoring/scores.json` was generated before the evaluator added p95 and
-  explicit constraint-error fields. A CPU refresh job has been submitted to
+  explicit constraint-error fields. A CPU refresh job is being submitted to
   regenerate the score files from the current evaluator.
 
 ## Deviations from Paper

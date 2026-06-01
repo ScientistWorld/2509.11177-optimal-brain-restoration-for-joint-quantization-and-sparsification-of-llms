@@ -33,6 +33,8 @@ def main() -> None:
     parser.add_argument("--bits", type=int, default=4)
     parser.add_argument("--sparsity", type=float, default=0.5)
     parser.add_argument("--alpha", type=float, default=0.5)
+    parser.add_argument("--prune-n", type=int, default=0, help="N in N:M pruning; 0 uses unstructured pruning")
+    parser.add_argument("--prune-m", type=int, default=0, help="M in N:M pruning; 0 uses unstructured pruning")
     parser.add_argument("--preprocessing", choices=("fixed_orthogonal", "none"), default="fixed_orthogonal")
     parser.add_argument("--seed", type=int, default=2509)
     args = parser.parse_args()
@@ -50,13 +52,22 @@ def main() -> None:
             cal_x = apply_fixed_preprocessing(cal_x, signs)
         del test_x
 
-        naive_w, naive_mask = naive_joint_compress(weight, cal_x, bits=args.bits, sparsity=args.sparsity)
+        naive_w, naive_mask = naive_joint_compress(
+            weight,
+            cal_x,
+            bits=args.bits,
+            sparsity=args.sparsity,
+            prune_n=args.prune_n,
+            prune_m=args.prune_m,
+        )
         obr_w, obr_mask, _ = obr_rtn_compress(
             weight,
             cal_x,
             bits=args.bits,
             sparsity=args.sparsity,
             alpha=args.alpha,
+            prune_n=args.prune_n,
+            prune_m=args.prune_m,
         )
 
         exp_name = experiment_name(tensor_name)
@@ -81,6 +92,8 @@ def main() -> None:
         "bits": args.bits,
         "sparsity": args.sparsity,
         "alpha": args.alpha,
+        "prune_n": args.prune_n,
+        "prune_m": args.prune_m,
         "preprocessing": args.preprocessing,
         "seed": args.seed,
         "experiments": experiments,

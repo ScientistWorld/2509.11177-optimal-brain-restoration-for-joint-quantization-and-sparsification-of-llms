@@ -72,9 +72,11 @@ def naive_joint_compress(
     calibration_x: torch.Tensor,
     bits: int = 4,
     sparsity: float = 0.5,
+    prune_n: int = 0,
+    prune_m: int = 0,
 ) -> tuple[torch.Tensor, torch.Tensor]:
     """WANDA prune then RTN quantize without OBR compensation."""
-    mask = wanda_mask(weight.float(), calibration_x.float(), sparsity=sparsity)
+    mask = wanda_mask(weight.float(), calibration_x.float(), sparsity=sparsity, prune_n=prune_n, prune_m=prune_m)
     compressed = symmetric_row_quantize(weight.float() * mask.float(), bits=bits).dequantized
     return compressed, mask
 
@@ -86,19 +88,26 @@ def obr_rtn_compress(
     sparsity: float = 0.5,
     alpha: float = 0.5,
     damp: float = 0.01,
+    prune_n: int = 0,
+    prune_m: int = 0,
 ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
     """Apply OBR pruning and quantization compensation, then RTN quantize.
 
-    The sign follows the optimization derivation and the released code: pruning
-    changes evicted entries by -w_E, so retained entries receive
-    H_RR^{-1} H_RE w_E. Quantization uses the same compensation direction for
-    e = w - quant(w).
+    The input weight is expected to be the paper's rotated weight matrix. The
+    benchmark wrapper applies a deterministic Hadamard-style orthogonal
+    preprocessing before calling this routine.
+
+    The sign follows the official OBR release
+    (QuaRot/obr_utils.py::optimal_brain_restoration). Its pseudocode in the
+    paper writes a negative sign because it names the lost information w_E as
+    the pruning error; the actual perturbation of pruned entries is -w_E, so the
+    loss-minimizing retained update is H_RR^{-1} H_RE w_E.
     """
     if not 0.0 < alpha < 1.0:
         raise ValueError("alpha must be in (0, 1)")
     w = weight.float()
     hessian = hessian_from_activations(calibration_x, damp=damp)
-    mask = wanda_mask(w, calibration_x.float(), sparsity=sparsity)
+    mask = wanda_mask(w, calibration_x.float(), sparsity=sparsity, prune_n=prune_n, prune_m=prune_m)
     pruned = w * mask.float()
     delta = torch.zeros_like(w)
 

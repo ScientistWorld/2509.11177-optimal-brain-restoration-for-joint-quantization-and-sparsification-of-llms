@@ -4,6 +4,16 @@
 
 ## Progress Log
 
+### [2026-06-01 07:58] - core_claim_plus
+- Reviewed official OBR release against the paper pseudocode after an audit
+  flagged the compensation sign. Kept the released-code solve direction and
+  documented why the sign differs from the paper's "lost information" notation.
+- Exposed `prune_n`/`prune_m` through the method API and benchmark runner so the
+  implementation can run the paper's semi-structured sparsity settings.
+- Submitting a CPU refresh to regenerate `scores.json`, `scores_train.json`, and
+  `scores_test.json` with the current evaluator schema and stricter
+  `--post-design --compare` validation.
+
 ### [2026-06-01 07:45] - core_claim_plus
 - Final verification passed `python validate.py --compare`.
 - Cleaned strict method-agnostic briefing/scoring docs and renamed the shared

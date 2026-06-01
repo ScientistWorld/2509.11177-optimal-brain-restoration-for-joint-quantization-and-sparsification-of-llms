@@ -1,5 +1,5 @@
-action: done
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: core_claim_plus
-notes: "Final verification passed; cleaned method-agnostic docs/data interface and confirmed the scaled OBR gym is ready."
+notes: "CPU refresh: rerun method/evaluate/train/test and strict post-design validation so scores.json includes the current evaluator metrics."

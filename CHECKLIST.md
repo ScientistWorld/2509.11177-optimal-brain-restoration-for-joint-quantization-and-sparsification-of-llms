@@ -12,3 +12,4 @@
 - [x] Analyze scores and update milestone
 - [x] Expand benchmark across more Qwen projection layers
 - [x] Rerun expanded benchmark with deterministic Hadamard rotation
+- [ ] Refresh score files with the current evaluator schema
