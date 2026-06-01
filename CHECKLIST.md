@@ -10,4 +10,4 @@
 - [x] Audit implementation and evaluator
 - [x] Run benchmark in container
 - [x] Analyze scores and update milestone
-- [ ] Expand benchmark across more Qwen projection layers
+- [x] Expand benchmark across more Qwen projection layers

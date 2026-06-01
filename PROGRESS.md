@@ -7,19 +7,25 @@
 - `python validate.py --reference-only` passes on the login node.
 - Audit confirmed that `eval/` reads method artifacts and does not import from `method/`.
 - The first container benchmark completed successfully and produced real `scores.json` values from method artifacts.
+- The expanded seven-layer benchmark completed successfully and `python validate.py --compare` passes.
 
 ## Results
 
-- Completed scaled Qwen2.5-1.5B layer reconstruction smoke benchmark at W4 and 50% sparsity.
+- Completed scaled Qwen2.5-1.5B layer reconstruction benchmark at W4 and 50% sparsity.
 - `qwen25_15b_layer_reconstruction_q_proj`: naive WANDA+RTN relative output MSE `0.07803`, Hessian objective `0.13775`; OBR_RTN relative output MSE `0.02367`, Hessian objective `0.02365`.
-- `qwen25_15b_layer_reconstruction_gate_proj`: naive WANDA+RTN relative output MSE `0.07999`, Hessian objective `0.05823`; OBR_RTN relative output MSE `0.02381`, Hessian objective `0.00985`.
-- These results support the core claim at scaled layer level: OBR-style compensation improves reconstruction error over direct pruning plus quantization while preserving 4-bit weights, 50% sparsity, and 8x compression.
+- `qwen25_15b_layer_reconstruction_k_proj`: naive MSE `0.08128`; OBR_RTN MSE `0.02352`.
+- `qwen25_15b_layer_reconstruction_v_proj`: naive MSE `0.07668`; OBR_RTN MSE `0.02258`.
+- `qwen25_15b_layer_reconstruction_o_proj`: naive MSE `0.06904`; OBR_RTN MSE `0.02346`.
+- `qwen25_15b_layer_reconstruction_gate_proj`: naive MSE `0.07776`; OBR_RTN MSE `0.02251`.
+- `qwen25_15b_layer_reconstruction_up_proj`: naive MSE `0.07711`; OBR_RTN MSE `0.02282`.
+- `qwen25_15b_layer_reconstruction_down_proj`: naive MSE `0.08062`; OBR_RTN MSE `0.02412`.
+- Across all seven slices, OBR_RTN reduced average relative output MSE from `0.07722` to `0.02324` and average Hessian objective by about 82%, while preserving 4-bit weights, 50% sparsity, and 8x compression.
+- These results support the core claim plus additional settings at scaled layer level: OBR-style compensation improves reconstruction error over direct pruning plus quantization under the same compression constraints.
 
 ## Remaining
 
-- Expand the same benchmark to attention key/value/output and MLP up/down projections.
-- If the expanded benchmark shows the same behavior, update scores and milestone to `core_claim_plus`.
 - Full-model perplexity and zero-shot accuracy remain out of scope for the current scaled reproduction.
+- Higher milestones would require adding activation/KV quantization, rotation, and full-model language-model evaluation.
 
 ## Issues
 

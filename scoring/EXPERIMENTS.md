@@ -16,7 +16,7 @@ against.
 All experiments are scored from method artifacts, not by rerunning a method
 inside the evaluator.
 
-The completed two-layer smoke run supports the benchmark: at W4 and 50%
-sparsity, `obr_rtn` reduced relative output MSE from 0.0780 to 0.0237 on
-`q_proj` and from 0.0800 to 0.0238 on `gate_proj`, while preserving the
-compression constraints.
+The completed seven-layer run supports the benchmark: at W4 and 50% sparsity,
+`obr_rtn` improved relative output MSE on every target slice. Averaged across
+the seven experiments, relative output MSE dropped from 0.0772 to 0.0232 while
+preserving the compression constraints.
