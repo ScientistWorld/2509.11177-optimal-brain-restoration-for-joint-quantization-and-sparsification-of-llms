@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
-gpus: 0
-test: true
-milestone: core_claim_plus
-notes: "Job b744d78e-86e validated the corrected tensor-artifact OBR benchmark: method artifacts were evaluated independently, validate.py --compare passed, and OBR_RTN beat WANDA+RTN on seven scaled layer reconstruction settings under W4 and approximately 50% sparsity constraints."
+action: pending
+gpus: 1
+test: false
+milestone: core_claim
+notes: ""
