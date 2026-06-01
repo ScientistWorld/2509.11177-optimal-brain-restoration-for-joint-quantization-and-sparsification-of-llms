@@ -13,11 +13,29 @@ from safetensors.torch import load_file
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from data.obr_layer_benchmark import apply_hadamard_rotation, load_weight_slice, make_activations, rotation_signs
+from data.obr_layer_benchmark import apply_hadamard_rotation, load_weight_slice, rotation_signs
 
 
 SLICE = "train"
-SLICE_SEED_OFFSET = 20_000
+SAMPLE_SEED_OFFSET = 20_000
+
+
+def make_matched_activations(samples: int, cols: int, mixer_seed: int, sample_seed: int) -> tuple[torch.Tensor, torch.Tensor]:
+    """Draw fresh probes with the same synthetic covariance used to build artifacts."""
+    mixer_gen = torch.Generator(device="cpu").manual_seed(mixer_seed)
+    # Preserve the original data generator's draw order so the mixer matches the
+    # method artifact distribution while samples remain independent per slice.
+    _ = torch.randn(samples, 32, generator=mixer_gen)
+    mixer = torch.randn(32, cols, generator=mixer_gen) / (32**0.5)
+
+    sample_gen = torch.Generator(device="cpu").manual_seed(sample_seed)
+    latent = torch.randn(samples, 32, generator=sample_gen)
+    structured = latent @ mixer
+    noise = 0.35 * torch.randn(samples, cols, generator=sample_gen)
+    x = structured + noise
+    x = x / x.std(dim=0, keepdim=True).clamp_min(1e-6)
+    split = samples // 2
+    return x[:split].contiguous(), x[split:].contiguous()
 
 
 def hessian_from_activations(calibration_x: torch.Tensor, damp: float = 0.01) -> torch.Tensor:
@@ -83,8 +101,9 @@ def main() -> None:
 
     for offset, (exp_name, exp) in enumerate(artifact["experiments"].items()):
         original = load_weight_slice(Path(artifact["model_dir"]), exp["tensor_name"], artifact["rows"], artifact["cols"])
-        slice_seed = int(artifact["seed"]) + SLICE_SEED_OFFSET + offset
-        cal_x, probe_x = make_activations(artifact["samples"], original.shape[1], slice_seed)
+        mixer_seed = int(artifact["seed"]) + offset
+        sample_seed = int(artifact["seed"]) + SAMPLE_SEED_OFFSET + offset
+        cal_x, probe_x = make_matched_activations(artifact["samples"], original.shape[1], mixer_seed, sample_seed)
         if artifact.get("rotation", "none") == "hadamard":
             signs = rotation_signs(original.shape[1], int(artifact["seed"]) + 10_000 + offset)
             original = apply_hadamard_rotation(original, signs)

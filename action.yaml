@@ -1,4 +1,4 @@
 action: submit
 gpus: 0
 test: false
-notes: "Run split train/test evaluators against existing OBR layer benchmark artifact and populate scores_train/scores_test."
+notes: "Re-run split evaluators after fixing train/test probes to share artifact covariance while using independent samples."
