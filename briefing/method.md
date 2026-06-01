@@ -15,5 +15,6 @@ quantized with round-to-nearest 4-bit quantization in this reproduction.
 
 The paper evaluates full LLMs with Hadamard-rotated weights, 128 WikiText2
 calibration samples, W4A4KV4 quantization, and 50% sparsity. This workspace uses
-the same OBR computational steps on scaled Qwen2.5-1.5B-Instruct layer slices so
-the method can be validated within the available budget.
+deterministic Hadamard rotation plus the same weight-side OBR computational
+steps on scaled Qwen2.5-1.5B-Instruct layer slices so the method can be
+validated within the available budget.

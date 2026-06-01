@@ -12,7 +12,14 @@ from safetensors.torch import save_file
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from data.obr_layer_benchmark import DEFAULT_TENSORS, experiment_name, load_weight_slice, make_activations
+from data.obr_layer_benchmark import (
+    DEFAULT_TENSORS,
+    apply_hadamard_rotation,
+    experiment_name,
+    load_weight_slice,
+    make_activations,
+    rotation_signs,
+)
 from obr_core import naive_joint_compress, obr_rtn_compress
 
 
@@ -21,11 +28,12 @@ def main() -> None:
     parser.add_argument("--model-dir", type=Path, default=Path("data/downloads/Qwen2.5-1.5B-Instruct"))
     parser.add_argument("--output-dir", type=Path, default=Path("outputs/obr_layer_benchmark"))
     parser.add_argument("--rows", type=int, default=192)
-    parser.add_argument("--cols", type=int, default=384)
+    parser.add_argument("--cols", type=int, default=512)
     parser.add_argument("--samples", type=int, default=768)
     parser.add_argument("--bits", type=int, default=4)
     parser.add_argument("--sparsity", type=float, default=0.5)
     parser.add_argument("--alpha", type=float, default=0.5)
+    parser.add_argument("--rotation", choices=("hadamard", "none"), default="hadamard")
     parser.add_argument("--seed", type=int, default=2509)
     args = parser.parse_args()
 
@@ -36,6 +44,10 @@ def main() -> None:
     for offset, tensor_name in enumerate(DEFAULT_TENSORS):
         weight = load_weight_slice(args.model_dir, tensor_name, args.rows, args.cols)
         cal_x, test_x = make_activations(args.samples, weight.shape[1], args.seed + offset)
+        if args.rotation == "hadamard":
+            signs = rotation_signs(weight.shape[1], args.seed + 10_000 + offset)
+            weight = apply_hadamard_rotation(weight, signs)
+            cal_x = apply_hadamard_rotation(cal_x, signs)
         del test_x
 
         naive_w, naive_mask = naive_joint_compress(weight, cal_x, bits=args.bits, sparsity=args.sparsity)
@@ -69,9 +81,10 @@ def main() -> None:
         "bits": args.bits,
         "sparsity": args.sparsity,
         "alpha": args.alpha,
+        "rotation": args.rotation,
         "seed": args.seed,
         "experiments": experiments,
-        "note": "Scaled benchmark using real Qwen2.5-1.5B weight slices and synthetic calibration activations. Metrics are recomputed by eval/ from compressed tensors.",
+        "note": "Scaled benchmark using real Qwen2.5-1.5B weight slices, deterministic Hadamard rotation, and synthetic calibration activations. Metrics are recomputed by eval/ from compressed tensors.",
     }
     (args.output_dir / "artifact.json").write_text(json.dumps(metadata, indent=2))
     print(json.dumps({"output": str(args.output_dir / "artifact.json"), "experiments": list(experiments)}, indent=2))

@@ -13,7 +13,7 @@ from safetensors.torch import load_file
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from data.obr_layer_benchmark import load_weight_slice, make_activations
+from data.obr_layer_benchmark import apply_hadamard_rotation, load_weight_slice, make_activations, rotation_signs
 
 
 def hessian_from_activations(calibration_x: torch.Tensor, damp: float = 0.01) -> torch.Tensor:
@@ -67,6 +67,11 @@ def main() -> None:
     for offset, (exp_name, exp) in enumerate(artifact["experiments"].items()):
         original = load_weight_slice(Path(artifact["model_dir"]), exp["tensor_name"], artifact["rows"], artifact["cols"])
         cal_x, test_x = make_activations(artifact["samples"], original.shape[1], artifact["seed"] + offset)
+        if artifact.get("rotation", "none") == "hadamard":
+            signs = rotation_signs(original.shape[1], artifact["seed"] + 10_000 + offset)
+            original = apply_hadamard_rotation(original, signs)
+            cal_x = apply_hadamard_rotation(cal_x, signs)
+            test_x = apply_hadamard_rotation(test_x, signs)
         scores["experiments"][exp_name] = {"results": {}}
         for method_name, method in exp["methods"].items():
             key = method["weight_key"]

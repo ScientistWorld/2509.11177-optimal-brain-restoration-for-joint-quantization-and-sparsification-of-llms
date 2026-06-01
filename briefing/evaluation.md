@@ -17,5 +17,7 @@ Constraint metrics:
   ignoring sparse-index overhead. Higher is better.
 
 The evaluator reads `outputs/obr_layer_benchmark/artifact.json` plus the
-referenced compressed-weight tensor file, recomputes all metrics, and writes
-`scoring/scores.json`. It does not import from `method/`.
+referenced compressed-weight tensor file, reconstructs the same deterministic
+Hadamard-rotated layer benchmark from method-independent metadata, recomputes
+all metrics, and writes `scoring/scores.json`. It does not import from
+`method/`.

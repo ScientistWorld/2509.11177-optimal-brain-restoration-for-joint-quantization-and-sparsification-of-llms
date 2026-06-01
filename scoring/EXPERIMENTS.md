@@ -3,13 +3,13 @@
 `qwen25_15b_layer_reconstruction_q_proj`,
 `qwen25_15b_layer_reconstruction_k_proj`,
 `qwen25_15b_layer_reconstruction_v_proj`, and
-`qwen25_15b_layer_reconstruction_o_proj` measure whether compressed attention
-projection slices preserve held-out layer outputs better than direct pruning
-plus quantization at the same compression level.
+`qwen25_15b_layer_reconstruction_o_proj` measure whether Hadamard-rotated
+compressed attention projection slices preserve held-out layer outputs better
+than direct pruning plus quantization at the same compression level.
 
 `qwen25_15b_layer_reconstruction_gate_proj`,
 `qwen25_15b_layer_reconstruction_up_proj`, and
-`qwen25_15b_layer_reconstruction_down_proj` repeat the same test on MLP
+`qwen25_15b_layer_reconstruction_down_proj` repeat the same rotated test on MLP
 projection slices, giving future agents a second layer family to optimize
 against.
 

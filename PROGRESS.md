@@ -4,6 +4,7 @@
 
 - Paper analysis is complete enough to implement the core algorithm: WANDA mask, Hessian approximation, pruning compensation, quantization compensation, and final RTN quantization.
 - Workspace scripts, briefing files, scoring files, and method/eval separation are in place.
+- The benchmark now applies deterministic Hadamard rotation to both weight slices and calibration/test activations before the paper's pruning, OBR compensation, and quantization steps. The evaluator reconstructs the same rotation independently from artifact metadata.
 - Continuing-agent audit found that the previous evaluator trusted method-reported metrics. This has been fixed: methods now write compressed tensor artifacts, and `eval/` recomputes reconstruction and compression metrics independently.
 - `python validate.py --reference-only` passes on the login node.
 - Audit confirmed that `eval/` reads method artifacts and does not import from `method/`.
@@ -27,8 +28,9 @@
 
 ## Remaining
 
+- Rerun the seven-layer benchmark in the container after adding Hadamard rotation and update `scoring/scores.json` with the new artifact-derived metrics.
 - Full-model perplexity and zero-shot accuracy remain out of scope for the current scaled reproduction.
-- Higher milestones would require adding activation/KV quantization, rotation, and full-model language-model evaluation.
+- Higher milestones would require adding activation/KV quantization and full-model language-model evaluation.
 
 ## Issues
 
@@ -41,4 +43,4 @@
 ## Deviations from Paper
 
 - The paper evaluates full LLM perplexity and zero-shot accuracy after W4A4KV4 plus 50% sparsity. This benchmark scales the validation to real Qwen2.5-1.5B weight slices and synthetic calibration activations, measuring layer-output reconstruction instead of full language modeling. The OBR algorithmic steps are preserved.
-- Hadamard/FlatQuant rotation and activation/KV quantization are not included in the first benchmark. The implemented method covers the paper's core weight-side OBR compensation for joint pruning and quantization.
+- Activation/KV quantization is not included in the first benchmark. The implemented method covers deterministic Hadamard rotation and the paper's core weight-side OBR compensation for joint pruning and quantization.

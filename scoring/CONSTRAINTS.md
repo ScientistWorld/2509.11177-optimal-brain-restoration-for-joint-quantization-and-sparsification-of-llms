@@ -1,8 +1,9 @@
 # Constraints
 
 Future methods must use the same Qwen2.5-1.5B-Instruct source weights, the same
-benchmark tensor names, and the same output artifact format unless they also
-update the evaluator and scoring schema.
+benchmark tensor names, the same deterministic Hadamard rotation convention, and
+the same output artifact format unless they also update the evaluator and
+scoring schema.
 
 Methods must write compressed tensors and metadata, not final metric values.
 `eval/` computes reconstruction error, Hessian objective, sparsity, bit width,
