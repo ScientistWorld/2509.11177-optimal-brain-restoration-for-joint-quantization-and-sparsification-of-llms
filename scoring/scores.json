@@ -18,18 +18,108 @@
         }
       }
     },
-    "qwen25_15b_layer_reconstruction_gate_proj": {
+    "qwen25_15b_layer_reconstruction_k_proj": {
       "results": {
         "naive_wanda_rtn": {
-          "relative_output_mse": 0.07999321818351746,
-          "hessian_objective": 0.05823296681046486,
+          "relative_output_mse": 0.08128379285335541,
+          "hessian_objective": 0.21261565387248993,
           "sparsity_pct": 50.0,
           "weight_bits": 4.0,
           "compression_factor": 8.0
         },
         "obr_rtn": {
-          "relative_output_mse": 0.023814257234334946,
-          "hessian_objective": 0.009853833355009556,
+          "relative_output_mse": 0.02352086640894413,
+          "hessian_objective": 0.0359707772731781,
+          "sparsity_pct": 50.0,
+          "weight_bits": 4.0,
+          "compression_factor": 8.0
+        }
+      }
+    },
+    "qwen25_15b_layer_reconstruction_v_proj": {
+      "results": {
+        "naive_wanda_rtn": {
+          "relative_output_mse": 0.07668201625347137,
+          "hessian_objective": 0.02025429904460907,
+          "sparsity_pct": 50.0,
+          "weight_bits": 4.0,
+          "compression_factor": 8.0
+        },
+        "obr_rtn": {
+          "relative_output_mse": 0.02258412353694439,
+          "hessian_objective": 0.003640986979007721,
+          "sparsity_pct": 50.0,
+          "weight_bits": 4.0,
+          "compression_factor": 8.0
+        }
+      }
+    },
+    "qwen25_15b_layer_reconstruction_o_proj": {
+      "results": {
+        "naive_wanda_rtn": {
+          "relative_output_mse": 0.06904217600822449,
+          "hessian_objective": 0.027629727497696877,
+          "sparsity_pct": 50.0,
+          "weight_bits": 4.0,
+          "compression_factor": 8.0
+        },
+        "obr_rtn": {
+          "relative_output_mse": 0.023463808000087738,
+          "hessian_objective": 0.006282223854213953,
+          "sparsity_pct": 50.0,
+          "weight_bits": 4.0,
+          "compression_factor": 8.0
+        }
+      }
+    },
+    "qwen25_15b_layer_reconstruction_gate_proj": {
+      "results": {
+        "naive_wanda_rtn": {
+          "relative_output_mse": 0.07775730639696121,
+          "hessian_objective": 0.058024417608976364,
+          "sparsity_pct": 50.0,
+          "weight_bits": 4.0,
+          "compression_factor": 8.0
+        },
+        "obr_rtn": {
+          "relative_output_mse": 0.022510403767228127,
+          "hessian_objective": 0.009634976275265217,
+          "sparsity_pct": 50.0,
+          "weight_bits": 4.0,
+          "compression_factor": 8.0
+        }
+      }
+    },
+    "qwen25_15b_layer_reconstruction_up_proj": {
+      "results": {
+        "naive_wanda_rtn": {
+          "relative_output_mse": 0.07710705697536469,
+          "hessian_objective": 0.038988105952739716,
+          "sparsity_pct": 50.0,
+          "weight_bits": 4.0,
+          "compression_factor": 8.0
+        },
+        "obr_rtn": {
+          "relative_output_mse": 0.02282004989683628,
+          "hessian_objective": 0.006872252095490694,
+          "sparsity_pct": 50.0,
+          "weight_bits": 4.0,
+          "compression_factor": 8.0
+        }
+      }
+    },
+    "qwen25_15b_layer_reconstruction_down_proj": {
+      "results": {
+        "naive_wanda_rtn": {
+          "relative_output_mse": 0.08061964809894562,
+          "hessian_objective": 0.04400361701846123,
+          "sparsity_pct": 50.0,
+          "weight_bits": 4.0,
+          "compression_factor": 8.0
+        },
+        "obr_rtn": {
+          "relative_output_mse": 0.024118421599268913,
+          "hessian_objective": 0.007618242874741554,
           "sparsity_pct": 50.0,
           "weight_bits": 4.0,
           "compression_factor": 8.0
