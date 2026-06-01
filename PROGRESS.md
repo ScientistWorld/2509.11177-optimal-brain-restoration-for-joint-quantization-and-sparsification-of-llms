@@ -5,6 +5,7 @@
 - Paper analysis is complete enough to implement the core algorithm: WANDA mask, Hessian approximation, pruning compensation, quantization compensation, and final RTN quantization.
 - Workspace scripts, briefing files, scoring files, and method/eval separation are in place.
 - `python validate.py --reference-only` passes on the login node.
+- Audit confirmed that `eval/` reads method artifacts and does not import from `method/`.
 
 ## Results
 
@@ -19,6 +20,7 @@
 ## Issues
 
 - The login-node Python environment does not have `torch`, so local smoke execution could not run. Dependencies are declared in `environment/setup.sh` for the container overlay.
+- Audit found the WANDA activation statistic was not using the RMS-style activation scale used by WANDA. This was fixed in `method/obr_core.py`.
 
 ## Deviations from Paper
 

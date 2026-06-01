@@ -40,7 +40,7 @@ def wanda_mask(
     """Return a 1=retain, 0=prune WANDA mask."""
     if not 0.0 <= sparsity < 1.0:
         raise ValueError("sparsity must be in [0, 1)")
-    activation_scale = torch.linalg.vector_norm(calibration_x.float(), dim=0).sqrt()
+    activation_scale = torch.sqrt(torch.mean(calibration_x.float().pow(2), dim=0).clamp_min(1e-12))
     metric = weight.abs() * activation_scale.reshape(1, -1)
     mask = torch.ones_like(weight, dtype=torch.bool)
     if prune_n:
