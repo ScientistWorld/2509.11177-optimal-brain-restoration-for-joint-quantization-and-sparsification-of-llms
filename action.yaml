@@ -2,4 +2,4 @@ action: submit
 gpus: 0
 test: true
 milestone: core_claim_plus
-notes: "CPU refresh: rerun method/evaluate/train/test and strict post-design validation so scores.json includes the current evaluator metrics."
+notes: "Final verification refresh: rerun method/evaluate/train/test in the container so scores.json is regenerated with the current evaluator schema."
