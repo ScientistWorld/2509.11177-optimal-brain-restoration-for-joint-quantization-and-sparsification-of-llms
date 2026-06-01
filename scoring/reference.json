@@ -7,31 +7,38 @@
       "metrics": {
         "avg_zero_shot_accuracy": {
           "higher_is_better": true,
-          "coefficient": 0.7
+          "coefficient": 0.7,
+          "description": "Average zero-shot task accuracy reported for the full-model reference setting."
         },
         "wiki2_perplexity": {
           "higher_is_better": false,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "WikiText2 perplexity in the full-model reference setting."
         },
         "sparsity_pct": {
           "higher_is_better": true,
-          "coefficient": 0.2
+          "coefficient": 0.2,
+          "description": "Percent of weights removed in the full-model reference setting."
         },
         "weight_bits": {
           "higher_is_better": false,
-          "coefficient": -0.2
+          "coefficient": -0.2,
+          "description": "Weight quantization bit width in the full-model reference setting."
         },
         "activation_bits": {
           "higher_is_better": false,
-          "coefficient": -0.1
+          "coefficient": -0.1,
+          "description": "Activation quantization bit width in the full-model reference setting."
         },
         "kv_bits": {
           "higher_is_better": false,
-          "coefficient": -0.1
+          "coefficient": -0.1,
+          "description": "KV-cache quantization bit width in the full-model reference setting."
         },
         "compression_factor": {
           "higher_is_better": true,
-          "coefficient": 0.2
+          "coefficient": 0.2,
+          "description": "Nominal model compression factor implied by sparsity and quantization."
         }
       },
       "results": {
@@ -84,23 +91,43 @@
       "metrics": {
         "relative_output_mse": {
           "higher_is_better": false,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Mean relative squared error of the compressed layer output on held-out probes."
+        },
+        "relative_output_mse_p95": {
+          "higher_is_better": false,
+          "coefficient": 0.35,
+          "description": "Ninety-fifth percentile per-output relative squared error, penalizing methods that hide large errors in a few rows."
         },
         "hessian_objective": {
           "higher_is_better": false,
-          "coefficient": 0.5
+          "coefficient": 0.5,
+          "description": "Layer reconstruction loss under the empirical Hessian estimated from calibration activations."
         },
         "sparsity_pct": {
           "higher_is_better": true,
-          "coefficient": 0.2
+          "coefficient": 0.05,
+          "description": "Measured percentage of zero weights in the compressed tensor."
+        },
+        "sparsity_error_pct": {
+          "higher_is_better": false,
+          "coefficient": -0.3,
+          "description": "Absolute deviation from the target 50% sparsity constraint."
         },
         "weight_bits": {
           "higher_is_better": false,
-          "coefficient": -0.2
+          "coefficient": -0.05,
+          "description": "Declared weight quantization bit width for the compressed tensor."
+        },
+        "weight_bits_error": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Absolute deviation from the target 4-bit weight constraint."
         },
         "compression_factor": {
           "higher_is_better": true,
-          "coefficient": 0.2
+          "coefficient": 0.1,
+          "description": "Nominal compression factor implied by measured sparsity and declared weight bits."
         }
       },
       "results": {
@@ -129,23 +156,43 @@
       "metrics": {
         "relative_output_mse": {
           "higher_is_better": false,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Mean relative squared error of the compressed layer output on held-out probes."
+        },
+        "relative_output_mse_p95": {
+          "higher_is_better": false,
+          "coefficient": 0.35,
+          "description": "Ninety-fifth percentile per-output relative squared error, penalizing methods that hide large errors in a few rows."
         },
         "hessian_objective": {
           "higher_is_better": false,
-          "coefficient": 0.5
+          "coefficient": 0.5,
+          "description": "Layer reconstruction loss under the empirical Hessian estimated from calibration activations."
         },
         "sparsity_pct": {
           "higher_is_better": true,
-          "coefficient": 0.2
+          "coefficient": 0.05,
+          "description": "Measured percentage of zero weights in the compressed tensor."
+        },
+        "sparsity_error_pct": {
+          "higher_is_better": false,
+          "coefficient": -0.3,
+          "description": "Absolute deviation from the target 50% sparsity constraint."
         },
         "weight_bits": {
           "higher_is_better": false,
-          "coefficient": -0.2
+          "coefficient": -0.05,
+          "description": "Declared weight quantization bit width for the compressed tensor."
+        },
+        "weight_bits_error": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Absolute deviation from the target 4-bit weight constraint."
         },
         "compression_factor": {
           "higher_is_better": true,
-          "coefficient": 0.2
+          "coefficient": 0.1,
+          "description": "Nominal compression factor implied by measured sparsity and declared weight bits."
         }
       },
       "results": {
@@ -174,23 +221,43 @@
       "metrics": {
         "relative_output_mse": {
           "higher_is_better": false,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Mean relative squared error of the compressed layer output on held-out probes."
+        },
+        "relative_output_mse_p95": {
+          "higher_is_better": false,
+          "coefficient": 0.35,
+          "description": "Ninety-fifth percentile per-output relative squared error, penalizing methods that hide large errors in a few rows."
         },
         "hessian_objective": {
           "higher_is_better": false,
-          "coefficient": 0.5
+          "coefficient": 0.5,
+          "description": "Layer reconstruction loss under the empirical Hessian estimated from calibration activations."
         },
         "sparsity_pct": {
           "higher_is_better": true,
-          "coefficient": 0.2
+          "coefficient": 0.05,
+          "description": "Measured percentage of zero weights in the compressed tensor."
+        },
+        "sparsity_error_pct": {
+          "higher_is_better": false,
+          "coefficient": -0.3,
+          "description": "Absolute deviation from the target 50% sparsity constraint."
         },
         "weight_bits": {
           "higher_is_better": false,
-          "coefficient": -0.2
+          "coefficient": -0.05,
+          "description": "Declared weight quantization bit width for the compressed tensor."
+        },
+        "weight_bits_error": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Absolute deviation from the target 4-bit weight constraint."
         },
         "compression_factor": {
           "higher_is_better": true,
-          "coefficient": 0.2
+          "coefficient": 0.1,
+          "description": "Nominal compression factor implied by measured sparsity and declared weight bits."
         }
       },
       "results": {
@@ -219,23 +286,43 @@
       "metrics": {
         "relative_output_mse": {
           "higher_is_better": false,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Mean relative squared error of the compressed layer output on held-out probes."
+        },
+        "relative_output_mse_p95": {
+          "higher_is_better": false,
+          "coefficient": 0.35,
+          "description": "Ninety-fifth percentile per-output relative squared error, penalizing methods that hide large errors in a few rows."
         },
         "hessian_objective": {
           "higher_is_better": false,
-          "coefficient": 0.5
+          "coefficient": 0.5,
+          "description": "Layer reconstruction loss under the empirical Hessian estimated from calibration activations."
         },
         "sparsity_pct": {
           "higher_is_better": true,
-          "coefficient": 0.2
+          "coefficient": 0.05,
+          "description": "Measured percentage of zero weights in the compressed tensor."
+        },
+        "sparsity_error_pct": {
+          "higher_is_better": false,
+          "coefficient": -0.3,
+          "description": "Absolute deviation from the target 50% sparsity constraint."
         },
         "weight_bits": {
           "higher_is_better": false,
-          "coefficient": -0.2
+          "coefficient": -0.05,
+          "description": "Declared weight quantization bit width for the compressed tensor."
+        },
+        "weight_bits_error": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Absolute deviation from the target 4-bit weight constraint."
         },
         "compression_factor": {
           "higher_is_better": true,
-          "coefficient": 0.2
+          "coefficient": 0.1,
+          "description": "Nominal compression factor implied by measured sparsity and declared weight bits."
         }
       },
       "results": {
@@ -264,23 +351,43 @@
       "metrics": {
         "relative_output_mse": {
           "higher_is_better": false,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Mean relative squared error of the compressed layer output on held-out probes."
+        },
+        "relative_output_mse_p95": {
+          "higher_is_better": false,
+          "coefficient": 0.35,
+          "description": "Ninety-fifth percentile per-output relative squared error, penalizing methods that hide large errors in a few rows."
         },
         "hessian_objective": {
           "higher_is_better": false,
-          "coefficient": 0.5
+          "coefficient": 0.5,
+          "description": "Layer reconstruction loss under the empirical Hessian estimated from calibration activations."
         },
         "sparsity_pct": {
           "higher_is_better": true,
-          "coefficient": 0.2
+          "coefficient": 0.05,
+          "description": "Measured percentage of zero weights in the compressed tensor."
+        },
+        "sparsity_error_pct": {
+          "higher_is_better": false,
+          "coefficient": -0.3,
+          "description": "Absolute deviation from the target 50% sparsity constraint."
         },
         "weight_bits": {
           "higher_is_better": false,
-          "coefficient": -0.2
+          "coefficient": -0.05,
+          "description": "Declared weight quantization bit width for the compressed tensor."
+        },
+        "weight_bits_error": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Absolute deviation from the target 4-bit weight constraint."
         },
         "compression_factor": {
           "higher_is_better": true,
-          "coefficient": 0.2
+          "coefficient": 0.1,
+          "description": "Nominal compression factor implied by measured sparsity and declared weight bits."
         }
       },
       "results": {
@@ -309,23 +416,43 @@
       "metrics": {
         "relative_output_mse": {
           "higher_is_better": false,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Mean relative squared error of the compressed layer output on held-out probes."
+        },
+        "relative_output_mse_p95": {
+          "higher_is_better": false,
+          "coefficient": 0.35,
+          "description": "Ninety-fifth percentile per-output relative squared error, penalizing methods that hide large errors in a few rows."
         },
         "hessian_objective": {
           "higher_is_better": false,
-          "coefficient": 0.5
+          "coefficient": 0.5,
+          "description": "Layer reconstruction loss under the empirical Hessian estimated from calibration activations."
         },
         "sparsity_pct": {
           "higher_is_better": true,
-          "coefficient": 0.2
+          "coefficient": 0.05,
+          "description": "Measured percentage of zero weights in the compressed tensor."
+        },
+        "sparsity_error_pct": {
+          "higher_is_better": false,
+          "coefficient": -0.3,
+          "description": "Absolute deviation from the target 50% sparsity constraint."
         },
         "weight_bits": {
           "higher_is_better": false,
-          "coefficient": -0.2
+          "coefficient": -0.05,
+          "description": "Declared weight quantization bit width for the compressed tensor."
+        },
+        "weight_bits_error": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Absolute deviation from the target 4-bit weight constraint."
         },
         "compression_factor": {
           "higher_is_better": true,
-          "coefficient": 0.2
+          "coefficient": 0.1,
+          "description": "Nominal compression factor implied by measured sparsity and declared weight bits."
         }
       },
       "results": {
@@ -354,23 +481,43 @@
       "metrics": {
         "relative_output_mse": {
           "higher_is_better": false,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Mean relative squared error of the compressed layer output on held-out probes."
+        },
+        "relative_output_mse_p95": {
+          "higher_is_better": false,
+          "coefficient": 0.35,
+          "description": "Ninety-fifth percentile per-output relative squared error, penalizing methods that hide large errors in a few rows."
         },
         "hessian_objective": {
           "higher_is_better": false,
-          "coefficient": 0.5
+          "coefficient": 0.5,
+          "description": "Layer reconstruction loss under the empirical Hessian estimated from calibration activations."
         },
         "sparsity_pct": {
           "higher_is_better": true,
-          "coefficient": 0.2
+          "coefficient": 0.05,
+          "description": "Measured percentage of zero weights in the compressed tensor."
+        },
+        "sparsity_error_pct": {
+          "higher_is_better": false,
+          "coefficient": -0.3,
+          "description": "Absolute deviation from the target 50% sparsity constraint."
         },
         "weight_bits": {
           "higher_is_better": false,
-          "coefficient": -0.2
+          "coefficient": -0.05,
+          "description": "Declared weight quantization bit width for the compressed tensor."
+        },
+        "weight_bits_error": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Absolute deviation from the target 4-bit weight constraint."
         },
         "compression_factor": {
           "higher_is_better": true,
-          "coefficient": 0.2
+          "coefficient": 0.1,
+          "description": "Nominal compression factor implied by measured sparsity and declared weight bits."
         }
       },
       "results": {

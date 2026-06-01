@@ -47,16 +47,23 @@ def layer_metrics(
     y_diff = probe_x @ diff.T
     denom = torch.mean(y.pow(2)).clamp_min(1e-12)
     rel_mse = torch.mean(y_diff.pow(2)) / denom
+    row_denom = torch.mean(y.pow(2), dim=0).clamp_min(1e-12)
+    row_rel_mse = torch.mean(y_diff.pow(2), dim=0) / row_denom
+    rel_mse_p95 = torch.quantile(row_rel_mse, 0.95)
     hessian = hessian_from_activations(calibration_x)
     h_loss = torch.einsum("oi,ij,oj->", diff, hessian, diff) / original.shape[0]
     sparsity = (compressed == 0).float().mean()
+    sparsity_pct = float(sparsity.item() * 100.0)
     if not 45.0 <= float(sparsity.item() * 100.0) <= 55.0:
         raise ValueError(f"Expected about 50% sparsity, got {float(sparsity.item() * 100.0):.2f}%")
     return {
         "relative_output_mse": float(rel_mse.item()),
+        "relative_output_mse_p95": float(rel_mse_p95.item()),
         "hessian_objective": float(h_loss.item()),
-        "sparsity_pct": float(sparsity.item() * 100.0),
+        "sparsity_pct": sparsity_pct,
+        "sparsity_error_pct": abs(sparsity_pct - 50.0),
         "weight_bits": float(bits),
+        "weight_bits_error": abs(float(bits) - 4.0),
         "compression_factor": float(16.0 / (bits * (1.0 - sparsity.item()))),
     }
 
