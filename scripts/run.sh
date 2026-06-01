@@ -2,6 +2,5 @@
 set -euo pipefail
 
 cd /home/user
-scripts/method.sh
-scripts/evaluate.sh
-python validate.py --compare
+bash scripts/evaluate_train.sh
+bash scripts/evaluate_test.sh

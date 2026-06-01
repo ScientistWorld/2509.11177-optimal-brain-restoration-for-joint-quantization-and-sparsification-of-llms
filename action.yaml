@@ -1,9 +1,4 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
-# Do NOT sleep, poll, or wait. The system reads this file
-# only after your turn ends.
-action: done
+action: submit
 gpus: 0
 test: false
-milestone: core_claim_plus
-notes: "Improvements: added p95 row-output error plus explicit sparsity and weight-bit constraint-error metrics to train/test/root evaluators; updated reference metric coefficients and descriptions; wrote DESIGN_NOTES.md. Notes: static checks passed; runner should execute evaluators to confirm new score keys."
+notes: "Run split train/test evaluators against existing OBR layer benchmark artifact and populate scores_train/scores_test."
