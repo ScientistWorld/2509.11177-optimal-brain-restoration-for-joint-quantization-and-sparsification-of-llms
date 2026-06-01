@@ -15,9 +15,9 @@
           "compression_factor": 8.0
         },
         "obr_rtn": {
-          "relative_output_mse": 0.026186570525169373,
-          "relative_output_mse_p95": 0.039070047438144684,
-          "hessian_objective": 0.062497060745954514,
+          "relative_output_mse": 0.026192277669906616,
+          "relative_output_mse_p95": 0.03906983509659767,
+          "hessian_objective": 0.06251736730337143,
           "sparsity_pct": 51.59505009651184,
           "sparsity_error_pct": 1.5950500965118408,
           "weight_bits": 4.0,
@@ -40,8 +40,8 @@
           "compression_factor": 8.0
         },
         "obr_rtn": {
-          "relative_output_mse": 0.02716011554002762,
-          "relative_output_mse_p95": 0.04313718155026436,
+          "relative_output_mse": 0.02716010995209217,
+          "relative_output_mse_p95": 0.04313723370432854,
           "hessian_objective": 0.10045790672302246,
           "sparsity_pct": 51.71305537223816,
           "sparsity_error_pct": 1.7130553722381592,
@@ -65,8 +65,8 @@
           "compression_factor": 8.0
         },
         "obr_rtn": {
-          "relative_output_mse": 0.02684767358005047,
-          "relative_output_mse_p95": 0.04057371988892555,
+          "relative_output_mse": 0.026847677305340767,
+          "relative_output_mse_p95": 0.04057382419705391,
           "hessian_objective": 0.010413783602416515,
           "sparsity_pct": 51.75272822380066,
           "sparsity_error_pct": 1.7527282238006592,
@@ -90,9 +90,9 @@
           "compression_factor": 8.0
         },
         "obr_rtn": {
-          "relative_output_mse": 0.025752197951078415,
-          "relative_output_mse_p95": 0.03855006769299507,
-          "hessian_objective": 0.01612669788300991,
+          "relative_output_mse": 0.025752179324626923,
+          "relative_output_mse_p95": 0.03855009377002716,
+          "hessian_objective": 0.016126684844493866,
           "sparsity_pct": 51.58589482307434,
           "sparsity_error_pct": 1.5858948230743408,
           "weight_bits": 4.0,
@@ -115,9 +115,9 @@
           "compression_factor": 8.0
         },
         "obr_rtn": {
-          "relative_output_mse": 0.026786165311932564,
-          "relative_output_mse_p95": 0.04320290684700012,
-          "hessian_objective": 0.027069224044680595,
+          "relative_output_mse": 0.02678615227341652,
+          "relative_output_mse_p95": 0.04320245981216431,
+          "hessian_objective": 0.0270692128688097,
           "sparsity_pct": 51.59505009651184,
           "sparsity_error_pct": 1.5950500965118408,
           "weight_bits": 4.0,
@@ -141,8 +141,8 @@
         },
         "obr_rtn": {
           "relative_output_mse": 0.026445474475622177,
-          "relative_output_mse_p95": 0.04086275026202202,
-          "hessian_objective": 0.018912874162197113,
+          "relative_output_mse_p95": 0.04086260497570038,
+          "hessian_objective": 0.018912876024842262,
           "sparsity_pct": 51.63472294807434,
           "sparsity_error_pct": 1.6347229480743408,
           "weight_bits": 4.0,
@@ -165,9 +165,9 @@
           "compression_factor": 8.0
         },
         "obr_rtn": {
-          "relative_output_mse": 0.02657943218946457,
-          "relative_output_mse_p95": 0.043815188109874725,
-          "hessian_objective": 0.02105468511581421,
+          "relative_output_mse": 0.02657945081591606,
+          "relative_output_mse_p95": 0.04381516948342323,
+          "hessian_objective": 0.021054690703749657,
           "sparsity_pct": 51.666259765625,
           "sparsity_error_pct": 1.666259765625,
           "weight_bits": 4.0,
