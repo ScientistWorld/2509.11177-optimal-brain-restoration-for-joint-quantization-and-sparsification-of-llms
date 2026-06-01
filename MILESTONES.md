@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -14,5 +14,10 @@
 - Scored seven Qwen2.5-1.5B projection weight-slice experiments against direct WANDA+RTN at identical W4 and 50% sparsity constraints.
 - OBR_RTN improved held-out relative output MSE on every slice while preserving the compression constraints.
 
+### [2026-06-01 06:57] - core_claim_plus
+- Job `b744d78e-86e` completed successfully in the container.
+- The method wrote compressed tensor artifacts, `eval/` recomputed metrics from those tensors, and `python validate.py --compare` passed.
+- Restored `core_claim_plus`: OBR_RTN outperformed direct WANDA+RTN on seven attention/MLP projection slices while satisfying the W4 and approximately 50% sparsity constraints.
+
 ## Stop Justification
-- Continuing audit in progress; not stopped.
+- Stopping at `core_claim_plus`: the artifact-based evaluator is validated, the core OBR compensation claim is reproduced across seven scaled layer settings, and higher milestones would require full-model activation/KV quantization plus language-model evaluation.

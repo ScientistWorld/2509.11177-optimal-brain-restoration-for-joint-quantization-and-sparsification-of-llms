@@ -9,6 +9,7 @@
 - Audit confirmed that `eval/` reads method artifacts and does not import from `method/`.
 - The first container benchmark completed successfully and produced real `scores.json` values from method artifacts.
 - The expanded seven-layer benchmark completed successfully and `python validate.py --compare` passes.
+- Job `b744d78e-86e` revalidated the corrected tensor-artifact pipeline in the container: `method/` wrote compressed weights, `eval/` recomputed scores independently, and all structure checks passed.
 
 ## Results
 
@@ -21,11 +22,11 @@
 - `qwen25_15b_layer_reconstruction_up_proj`: naive MSE `0.07711`; OBR_RTN MSE `0.02282`.
 - `qwen25_15b_layer_reconstruction_down_proj`: naive MSE `0.08062`; OBR_RTN MSE `0.02412`.
 - Across all seven slices, OBR_RTN reduced average relative output MSE from `0.07722` to `0.02324` and average Hessian objective by about 82%, while preserving 4-bit weights, 50% sparsity, and 8x compression.
+- Recomputed OBR_RTN sparsity is `51.06%` to `51.86%` because the final RTN step can quantize additional small compensated weights to exact zero. This remains within the evaluator's 45-55% constraint window and increases the measured compression factor slightly above 8x.
 - These results support `core_claim_plus` at scaled layer level: OBR-style compensation improves reconstruction error over direct pruning plus quantization under the same compression constraints on both attention and MLP projection slices.
 
 ## Remaining
 
-- Run the updated tensor-artifact pipeline in the container and refresh `scoring/scores.json`.
 - Full-model perplexity and zero-shot accuracy remain out of scope for the current scaled reproduction.
 - Higher milestones would require adding activation/KV quantization, rotation, and full-model language-model evaluation.
 
