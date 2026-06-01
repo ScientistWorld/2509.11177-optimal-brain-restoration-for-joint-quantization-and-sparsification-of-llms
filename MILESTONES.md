@@ -23,3 +23,4 @@
 - Average Hessian objective reduction was about 82%, with the weakest layer still improving by about 77%.
 
 ## Stop Justification
+- Completed at milestone `core_claim_plus`.
