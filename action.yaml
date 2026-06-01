@@ -1,4 +1,4 @@
-action: submit
+action: done
 gpus: 0
 test: false
-notes: "Re-run split evaluators after fixing train/test probes to share artifact covariance while using independent samples."
+notes: "Covariance-matched activation split; 112 train values, 112 test values; obr_rtn mean relative_output_mse 0.02654 train vs 0.02644 test, naive 0.07900 vs 0.07906; no nulls or method mismatches."

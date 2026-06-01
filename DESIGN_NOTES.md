@@ -17,7 +17,15 @@
 
 ## Runtime Concerns For Next Iteration
 
-- The new p95 and constraint-error metrics were added by static edit only; the runner should execute train and test evaluators and confirm the new keys appear in both score files.
+- Resolved: job `4ccce8e7-a9b` executed both split evaluators and confirmed the p95 and constraint-error keys appear in both score files for every scored method.
+- Resolved: the first run changed the full synthetic activation covariance between train and test, which made the proposed method lose to the naive baseline on every reconstruction metric. The split evaluators now keep the artifact covariance fixed and draw independent train/test samples, making the held-out slice anti-shortcut rather than a domain-shift stress test.
 - `weight_bits` and `weight_bits_error` still use the method artifact's declared bit width. This matches the current artifact interface, but a stronger future design would verify representable quantization levels from the tensor or require explicit quantized integer artifacts.
-- The held-out split currently changes only the deterministic activation seed. That should catch direct overfit to visible probes, but it is not a domain-shift stress test. If later runtime results show train/test gaps are too small for shortcut methods, add a matched-difficulty activation perturbation in test.
+- The held-out split changes only the deterministic activation sample seed while preserving the artifact covariance. This should catch direct overfit to visible probes, but it is not a domain-shift stress test. If later runtime results show train/test gaps are too small for shortcut methods, add a matched-difficulty activation perturbation in test.
 - The full-model paper table remains in `reference.json` as reference context, but the train/test evaluators score the seven scaled layer-reconstruction experiments only.
+
+## Final Split Run
+
+- Job `4ccce8e7-a9b` completed with exit code 0 on CPU and wrote `scoring/scores_train.json` plus `scoring/scores_test.json`.
+- Train and test contain the same seven layer-reconstruction experiments, the same two methods, and 112 numeric metric values per split with no nulls.
+- Mean relative output MSE for `obr_rtn` is 0.02654 on train and 0.02644 on test, versus 0.07900 and 0.07906 for `naive_wanda_rtn`.
+- Mean p95 row relative output MSE for `obr_rtn` is 0.04132 on train and 0.04210 on test, versus 0.13433 and 0.13591 for `naive_wanda_rtn`.
