@@ -1,0 +1,152 @@
+{
+  "slice": "test",
+  "experiments": {
+    "qwen25_15b_layer_reconstruction_q_proj": {
+      "slice": "test",
+      "results": {
+        "naive_wanda_rtn": {
+          "relative_output_mse": 0.08161872858462758,
+          "relative_output_mse_p95": 0.13101252554452741,
+          "hessian_objective": 0.18299224406704717,
+          "sparsity_pct": 50.0
+        },
+        "paper_ablation_alpha_0.25": {
+          "relative_output_mse": 0.017177071681686782,
+          "relative_output_mse_p95": 0.027913856759524736,
+          "hessian_objective": 0.04025328759334621,
+          "sparsity_pct": 50.030517578125
+        }
+      },
+      "failures": {}
+    },
+    "qwen25_15b_layer_reconstruction_k_proj": {
+      "slice": "test",
+      "results": {
+        "naive_wanda_rtn": {
+          "relative_output_mse": 0.07668474556746598,
+          "relative_output_mse_p95": 0.12596704738877973,
+          "hessian_objective": 0.27509484534440964,
+          "sparsity_pct": 50.0
+        },
+        "paper_ablation_alpha_0.25": {
+          "relative_output_mse": 0.016682919398053147,
+          "relative_output_mse_p95": 0.026872378025749703,
+          "hessian_objective": 0.06251747949371256,
+          "sparsity_pct": 50.0244140625
+        }
+      },
+      "failures": {}
+    },
+    "qwen25_15b_layer_reconstruction_v_proj": {
+      "slice": "test",
+      "results": {
+        "naive_wanda_rtn": {
+          "relative_output_mse": 0.07724843046681099,
+          "relative_output_mse_p95": 0.13138715387499558,
+          "hessian_objective": 0.028919939087341463,
+          "sparsity_pct": 50.0
+        },
+        "paper_ablation_alpha_0.25": {
+          "relative_output_mse": 0.017154529399721077,
+          "relative_output_mse_p95": 0.02690446656587641,
+          "hessian_objective": 0.00670734347142998,
+          "sparsity_pct": 50.029500325520836
+        }
+      },
+      "failures": {}
+    },
+    "qwen25_15b_layer_reconstruction_o_proj": {
+      "slice": "test",
+      "results": {
+        "naive_wanda_rtn": {
+          "relative_output_mse": 0.08100499060515223,
+          "relative_output_mse_p95": 0.13481356453513105,
+          "hessian_objective": 0.0462975256140414,
+          "sparsity_pct": 50.0
+        },
+        "paper_ablation_alpha_0.25": {
+          "relative_output_mse": 0.01733324985688234,
+          "relative_output_mse_p95": 0.02602249865273662,
+          "hessian_objective": 0.010358193527632327,
+          "sparsity_pct": 50.0396728515625
+        }
+      },
+      "failures": {}
+    },
+    "qwen25_15b_layer_reconstruction_gate_proj": {
+      "slice": "test",
+      "results": {
+        "naive_wanda_rtn": {
+          "relative_output_mse": 0.0765310591730207,
+          "relative_output_mse_p95": 0.13793180022935336,
+          "hessian_objective": 0.0778628784389499,
+          "sparsity_pct": 50.0
+        },
+        "paper_ablation_alpha_0.25": {
+          "relative_output_mse": 0.01665130396767493,
+          "relative_output_mse_p95": 0.0260918092660217,
+          "hessian_objective": 0.017686187476881294,
+          "sparsity_pct": 50.022379557291664
+        }
+      },
+      "failures": {}
+    },
+    "qwen25_15b_layer_reconstruction_up_proj": {
+      "slice": "test",
+      "results": {
+        "naive_wanda_rtn": {
+          "relative_output_mse": 0.07915961358604921,
+          "relative_output_mse_p95": 0.12981788898354726,
+          "hessian_objective": 0.053778271238024394,
+          "sparsity_pct": 50.0
+        },
+        "paper_ablation_alpha_0.25": {
+          "relative_output_mse": 0.017285113432769242,
+          "relative_output_mse_p95": 0.02847304155724794,
+          "hessian_objective": 0.012259293054874406,
+          "sparsity_pct": 50.035603841145836
+        }
+      },
+      "failures": {}
+    },
+    "qwen25_15b_layer_reconstruction_down_proj": {
+      "slice": "test",
+      "results": {
+        "naive_wanda_rtn": {
+          "relative_output_mse": 0.08078446968203314,
+          "relative_output_mse_p95": 0.13526746422842556,
+          "hessian_objective": 0.05894088323719073,
+          "sparsity_pct": 50.0
+        },
+        "paper_ablation_alpha_0.25": {
+          "relative_output_mse": 0.017846985920350587,
+          "relative_output_mse_p95": 0.02768008585822607,
+          "hessian_objective": 0.013586371091596543,
+          "sparsity_pct": 50.029500325520836
+        }
+      },
+      "failures": {}
+    }
+  },
+  "_evaluation": {
+    "probe_samples_per_experiment": 32768,
+    "operating_point": {
+      "min_sparsity_pct": 50.0,
+      "max_levels_per_row": 16,
+      "shape": [
+        192,
+        512
+      ]
+    },
+    "baseline": "naive_wanda_rtn is computed by the evaluator",
+    "failure_floor": "a failed experiment scores as an all-zero layer; reconstruction metrics are capped there",
+    "methods": [
+      "paper_ablation_alpha_0.25"
+    ],
+    "failed_experiments": {
+      "paper_ablation_alpha_0.25": 0
+    },
+    "submission_errors": [],
+    "notes": []
+  }
+}
