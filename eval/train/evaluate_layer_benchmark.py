@@ -3,7 +3,7 @@
 
 Everything on the comparison side is fixed in this file: the source weight
 slices (SHA-256 verified), the orthogonal preprocessing, the activation
-distribution, the held-out probe draw, the operating point (at least 50%
+distribution, the visible train probe draw, the operating point (at least 50%
 zeros and a per-row uniform grid of at most 16 levels including zero), the
 comparison baseline, and the failure floor.
 

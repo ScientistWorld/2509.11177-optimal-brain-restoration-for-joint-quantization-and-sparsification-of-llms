@@ -1,3 +1,6 @@
+> Superseded in part by `HARDENING.md` (iteration 11): the evaluator
+> interface, metrics, calibration size and scores described below predate it.
+
 # Design Notes
 
 ## Checked

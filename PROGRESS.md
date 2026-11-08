@@ -65,3 +65,9 @@
 
 - The paper evaluates full LLM perplexity and zero-shot accuracy after W4A4KV4 plus 50% sparsity. This benchmark scales the validation to real Qwen2.5-1.5B weight slices and synthetic calibration activations, measuring layer-output reconstruction instead of full language modeling. The OBR algorithmic steps are preserved.
 - Activation/KV quantization is not included in the first benchmark. The implemented method covers deterministic Hadamard rotation and the paper's core weight-side OBR compensation for joint pruning and quantization.
+
+## Iteration 11 (hardening)
+
+- Scoring rebuilt so better reconstructions rank higher and constraint
+  violations score as failures. Details, before/after scores and leftovers:
+  `HARDENING.md`. Replay harness: `redteam/hardening_replay/replay.py`.

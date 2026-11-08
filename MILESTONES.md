@@ -4,6 +4,23 @@
 
 ## Progress Log
 
+### [2026-11-08 05:40] - core_claim_plus (hardening)
+- Hardened the hidden test (see `HARDENING.md`):
+  - constraints are now evaluator gates (>= 50% zeros, per-row 16-level INT4
+    grid read from the tensor) instead of rewarded metrics;
+  - failures score at the all-zero-layer floor;
+  - eval fixes the source (SHA-256), preprocessing, probes and baseline;
+  - methods are enumerated from `outputs/*/artifact.json`;
+  - the never-scored paper-table experiment moved to `_paper_reported_*`.
+- Fixed the setup to paper-scale calibration (32,768 vectors per layer, 64 per
+  input dimension). OBR_RTN reference: test relative output MSE 0.01580 vs
+  0.07900 for the fixed WANDA+RTN baseline. Train agrees (0.01580).
+- Replay job `6cbcc87e-4e4`:
+  - better variants rank +0.0085 (about 40x the calibration-redraw spread);
+  - weaker variants rank below the reference;
+  - all major red-team shortcuts now score the failure floor, abort, or tie
+    only by submitting the reference's own tensors.
+
 ### [2026-06-01 08:00] - core_claim_plus
 - Final verification refresh job `5cb30d9e-6fa` completed with exit code 0.
 - The container reran the method, main evaluation, visible train evaluation,

@@ -1,3 +1,12 @@
+> **Historical (pre-hardening).** Everything in this directory except
+> `hardening_replay/` was run against the gym *before* the hardening iteration.
+> `candidates.py`/`execute.py` target the old interface (artifact-controlled
+> model path, seeds and bit width; `eval.train.make_matched_activations`) and no
+> longer run against the current evaluators. Their saved scores are the
+> "before" evidence in `HARDENING.md`. The current replay of every variant and
+> shortcut through the hardened hidden test is `hardening_replay/replay.py`
+> (results in `hardening_replay/results.json`).
+
 # Benchmark audit runs
 
 Run `bash redteam/run_all.sh` in the supplied research container. Each child

@@ -2,17 +2,32 @@
 
 Large language model deployment is limited by memory traffic and matrix
 multiplication cost. The problem is to compress pretrained transformer linear
-weights so they are both low-bit and sparse while preserving the layer behavior
-that downstream language modeling depends on.
+weights so they are both low-bit and sparse (4-bit weights with at least 50%
+zeros, an operating point that sparse low-bit GEMM kernels can execute) while
+preserving the layer behavior that downstream language modeling depends on.
+This is a post-training problem: no retraining, only a calibration set.
 
-The reusable benchmark in this workspace evaluates compressed linear layers
-from Qwen2.5-1.5B-Instruct. A method receives the same pretrained weight slices,
-calibration activations, fixed preprocessing metadata, target weight bit width,
-and target sparsity. It must write compressed weight tensors to an artifact that
-`scripts/evaluate.sh` can score. The evaluator recomputes all metrics from those
-tensors and does not accept method-reported reconstruction scores as ground
-truth.
+The benchmark uses seven real weight matrices from Qwen2.5-1.5B-Instruct layer
+0 (attention q/k/v/o and MLP gate/up/down projections), each cut to a fixed
+192 x 512 block. `data/layer_benchmark.py` provides, per layer:
 
-Success means reducing held-out output reconstruction error relative to the
-provided simple compression baseline while satisfying the compression
-constraints: 4-bit weights and approximately 50% sparsity.
+- the fixed source weight slice (read from the pinned checkpoint fetched by
+  `scripts/download.sh`),
+- a fixed orthogonal preprocessing (random-sign Walsh-Hadamard transform)
+  applied to both weights and activations; the evaluator scores the
+  compressed weight in this preprocessed basis,
+- the fixed calibration set: 32,768 activation vectors per layer
+  (`calibration_activations`), 64 vectors per input dimension.
+
+A method must write compressed weight tensors (one per layer) that satisfy the
+operating point:
+
+- every row is `s_r * k` with a per-row float scale `s_r` and integer codes `k`
+  spanning at most 16 consecutive levels that include 0 (signed or zero-point
+  INT4 with one scale per output row); store the dequantized values as float32,
+- at least 50% of the entries of each 192 x 512 tensor are exactly zero.
+
+Success means lower held-out layer-output reconstruction error than the
+provided simple compression baseline at that operating point. Held-out
+evaluation activations are independent draws from the same distribution as the
+calibration set; only the evaluator produces them.

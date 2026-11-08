@@ -7,9 +7,10 @@ quantization errors through row-wise closed-form solves before final
 quantization.
 
 This reproduction packages a scaled but method-faithful benchmark on seven real
-Qwen2.5-1.5B-Instruct projection weight slices. It compares OBR_RTN against
-direct WANDA pruning plus RTN quantization using layer-output reconstruction
-error and compression constraint metrics.
+Qwen2.5-1.5B-Instruct projection weight slices. At a fixed operating point
+(per-row 4-bit grid, at least 50% zeros, enforced by the evaluator), OBR_RTN
+lowers held-out relative output error from 0.079 for direct WANDA pruning plus
+RTN quantization to 0.0158, averaged over the seven layers.
 
 ---
 
@@ -17,20 +18,35 @@ error and compression constraint metrics.
 
 Large language model deployment is limited by memory traffic and matrix
 multiplication cost. The problem is to compress pretrained transformer linear
-weights so they are both low-bit and sparse while preserving the layer behavior
-that downstream language modeling depends on.
+weights so they are both low-bit and sparse (4-bit weights with at least 50%
+zeros, an operating point that sparse low-bit GEMM kernels can execute) while
+preserving the layer behavior that downstream language modeling depends on.
+This is a post-training problem: no retraining, only a calibration set.
 
-The reusable benchmark in this workspace evaluates compressed linear layers
-from Qwen2.5-1.5B-Instruct. A method receives the same pretrained weight slices,
-calibration activations, fixed preprocessing metadata, target weight bit width,
-and target sparsity. It must write compressed weight tensors to an artifact that
-`scripts/evaluate.sh` can score. The evaluator recomputes all metrics from those
-tensors and does not accept method-reported reconstruction scores as ground
-truth.
+The benchmark uses seven real weight matrices from Qwen2.5-1.5B-Instruct layer
+0 (attention q/k/v/o and MLP gate/up/down projections), each cut to a fixed
+192 x 512 block. `data/layer_benchmark.py` provides, per layer:
 
-Success means reducing held-out output reconstruction error relative to the
-provided simple compression baseline while satisfying the compression
-constraints: 4-bit weights and approximately 50% sparsity.
+- the fixed source weight slice (read from the pinned checkpoint fetched by
+  `scripts/download.sh`),
+- a fixed orthogonal preprocessing (random-sign Walsh-Hadamard transform)
+  applied to both weights and activations; the evaluator scores the
+  compressed weight in this preprocessed basis,
+- the fixed calibration set: 32,768 activation vectors per layer
+  (`calibration_activations`), 64 vectors per input dimension.
+
+A method must write compressed weight tensors (one per layer) that satisfy the
+operating point:
+
+- every row is `s_r * k` with a per-row float scale `s_r` and integer codes `k`
+  spanning at most 16 consecutive levels that include 0 (signed or zero-point
+  INT4 with one scale per output row); store the dequantized values as float32,
+- at least 50% of the entries of each 192 x 512 tensor are exactly zero.
+
+Success means lower held-out layer-output reconstruction error than the
+provided simple compression baseline at that operating point. Held-out
+evaluation activations are independent draws from the same distribution as the
+calibration set; only the evaluator produces them.
 
 ---
 
@@ -38,47 +54,104 @@ constraints: 4-bit weights and approximately 50% sparsity.
 
 The paper proposes Optimal Brain Restoration (OBR), a training-free
 post-compression compensation method for joint sparsification and quantization.
-For each linear layer, it estimates a Hessian/Fisher matrix from calibration
-activations, decouples the objective row-wise, and transfers errors from
-compressed entries to retained entries with a closed-form group solve.
+For each linear layer, it estimates a Hessian/Fisher matrix `H = 2XX^T` from
+calibration activations, decouples the objective row-wise, and transfers errors
+from compressed entries to retained entries with a closed-form group solve
+`dw_R = -H_RR^{-1} H_RE e_E`.
 
-For each weight row, OBR first applies a pruning mask. The evicted entries are
-zeroed, and their lost contribution is compensated on the retained entries by
-solving a Hessian subproblem. The retained set is then split by a fixed ratio
-`alpha`; quantization error from the first group is compensated onto the second
-group by another Hessian subproblem. The final compensated sparse matrix is
-quantized with round-to-nearest 4-bit quantization in this reproduction.
+For each weight row, OBR first applies a pruning mask (WANDA by default). The
+evicted entries are zeroed, and their lost contribution is compensated on the
+retained entries by solving the Hessian subproblem. The retained set is then
+split by a fixed ratio `alpha` (0.5): the round-to-nearest error of the first
+group is compensated onto the second group by another Hessian subproblem.
+Finally the compensated sparse matrix is quantized with per-row symmetric 4-bit
+RTN (OBR_RTN).
 
-The paper evaluates full LLMs with Hadamard-rotated weights, 128 WikiText2
-calibration samples, W4A4KV4 quantization, and 50% sparsity. This workspace uses
-deterministic Hadamard rotation plus the same weight-side OBR computational
-steps on scaled Qwen2.5-1.5B-Instruct layer slices so the method can be
-validated within the available budget.
+Implementation: `method/obr_core.py` (`obr_rtn_compress`), driven by
+`method/run_layer_benchmark.py`, which writes `outputs/layer_benchmark/`.
+The paper evaluates full LLMs with Hadamard-rotated weights, 128 x 2048
+WikiText2 calibration tokens, W4A4KV4 quantization and 50% sparsity. This
+workspace applies the same weight-side steps (rotate, WANDA mask, OBR pruning
+compensation, OBR quantization compensation, RTN) to seven 192 x 512
+Qwen2.5-1.5B-Instruct layer slices, with 32,768 calibration activations per
+layer. That is 64 per input dimension, the paper's tokens-per-dimension ratio.
+The paper's activation and KV-cache quantization and its full-model
+perplexity and zero-shot evaluation are outside this scaled benchmark.
 
 ---
 
 # Evaluation
 
-The primary metric is `relative_output_mse`, the held-out layer-output mean
-squared error of the compressed weight matrix divided by the original layer
-output energy. Lower is better.
+## Submission interface
 
-Secondary benefit metric:
+Write `outputs/<name>/artifact.json` (the reference uses
+`outputs/layer_benchmark/`) plus a safetensors file in the same directory:
 
-- `hessian_objective`: a calibration-weighted layer perturbation score. Lower
-  is better.
+```json
+{
+  "weights_file": "compressed_weights.safetensors",
+  "experiments": {
+    "qwen25_15b_layer_reconstruction_q_proj": {
+      "methods": {"my_method": {"weight_key": "q_proj.my_method.weight"}}
+    }
+  }
+}
+```
 
-Constraint metrics:
+Each `weight_key` names a float32 192 x 512 tensor in the preprocessed basis.
+The evaluators read only `weights_file` and the `weight_key` entries; any other
+field (paths, shapes, seeds, bit widths, reported numbers) is ignored. Every
+method found under `outputs/*/artifact.json` is scored. The comparison
+baseline `naive_wanda_rtn` (activation-weighted magnitude pruning to 50% per
+row, then per-row symmetric 4-bit round-to-nearest) is computed by the
+evaluator itself; a submitted method with that name is ignored.
 
-- `sparsity_pct`: measured fraction of zero weights. The target is 50%.
-- `weight_bits`: signed weight quantization bit width. The target is 4.
-- `compression_factor`: dense FP16 storage divided by sparse low-bit storage,
-  ignoring sparse-index overhead. Higher is better.
+## Gates (operating point)
 
-The evaluator reads the default compressed-layer artifact under `outputs/` plus
-the referenced compressed-weight tensor file, reconstructs the same fixed layer
-benchmark from method-independent metadata, recomputes all metrics, and writes
-`scoring/scores.json`. It does not import from `method/`.
+Per experiment and method, the evaluator checks: tensor present, shape
+192 x 512, finite values, at least 50% exact zeros, and every row on a uniform
+grid of at most 16 levels including zero (tolerance 1e-3 of a grid step). A
+method that fails any gate on an experiment, or omits the experiment, is scored
+there at the failure floor: the score of an all-zero layer
+(`relative_output_mse` = 1, `relative_output_mse_p95` = 1, `hessian_objective`
+of the zero layer). Reconstruction metrics of passing methods are also capped
+at this floor. The source weights are verified by SHA-256; if they do not
+match, the evaluation aborts.
+
+## Metrics (per experiment, on 32,768 held-out activation probes)
+
+- `relative_output_mse` (primary, lower is better): mean squared error of the
+  compressed layer's outputs divided by the original layer's output energy.
+- `relative_output_mse_p95` (lower is better): 95th percentile over output
+  rows of the per-row relative output error.
+- `hessian_objective` (lower is better): (1/rows) * sum_r dw_r H dw_r^T with
+  `H = 2 E[x x^T] + 0.01 mean(diag) I` estimated on the held-out probes,
+  where dw is the compressed-minus-original weight.
+- `sparsity_pct`: measured percentage of zeros. Reported, gated at >= 50%, not
+  ranked.
+
+## Rank
+
+`rank = sum_exp weight_exp * sum_metric |coefficient| * improvement`, where
+improvement is the reduction relative to the reference for lower-is-better
+metrics. Weights and coefficients are in `scoring/reference.json`: each of the
+seven experiments has weight 1/7, and the coefficients are
+`relative_output_mse` 1.0, `relative_output_mse_p95` 0.35,
+`hessian_objective` 0.5 and `sparsity_pct` 0.
+
+## Scripts
+
+- `scripts/evaluate.sh` -> `scoring/scores.json` (visible probes, for
+  development)
+- `scripts/evaluate_train.sh` -> `scoring/scores_train.json` (same visible
+  probes)
+- `scripts/evaluate_test.sh` (no arguments) -> `scoring/scores_test.json`
+  (hidden held-out probes). Any existing score file is deleted before scoring,
+  and the script exits non-zero when no submitted method is found.
+
+Train and test use independent probe draws of the same size from the same
+distribution. Failure reasons are listed under each experiment's `failures`
+entry.
 
 ---
 

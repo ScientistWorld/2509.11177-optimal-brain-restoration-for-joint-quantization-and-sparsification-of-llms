@@ -1,30 +1,34 @@
 # Experiments
 
-`qwen25_15b_layer_reconstruction_q_proj`,
-`qwen25_15b_layer_reconstruction_k_proj`,
-`qwen25_15b_layer_reconstruction_v_proj`, and
-`qwen25_15b_layer_reconstruction_o_proj` measure whether compressed attention
-projection slices preserve held-out layer outputs better than the provided
-simple compression baseline at the same compression level.
+All seven experiments ask the same question on a different real weight matrix:
+at a fixed compression operating point (4-bit weights on a per-row uniform
+grid, at least 50% zeros), how well does the compressed linear layer preserve
+its outputs on held-out activations, compared with a simple
+prune-then-round baseline? Each experiment has weight 1/7.
 
-`qwen25_15b_layer_reconstruction_gate_proj`,
-`qwen25_15b_layer_reconstruction_up_proj`, and
-`qwen25_15b_layer_reconstruction_down_proj` repeat the same test on MLP
-projection slices, giving future agents a second layer family to optimize
-against.
+- `qwen25_15b_layer_reconstruction_q_proj`, `..._k_proj`, `..._v_proj`,
+  `..._o_proj`: attention projection slices of Qwen2.5-1.5B-Instruct layer 0.
+- `qwen25_15b_layer_reconstruction_gate_proj`, `..._up_proj`,
+  `..._down_proj`: MLP projection slices of the same layer, a second layer
+  family with different weight statistics.
 
-All experiments are scored from compressed tensor artifacts, not by rerunning a
-method inside the evaluator and not by trusting method-reported metric values.
+Each experiment reports the mean relative output error (primary), its 95th
+percentile over output rows (so error cannot hide in a few rows), the
+second-order layer loss on held-out activations, and the measured sparsity.
+Sparsity is a gate, not a reward: compression cannot be traded for accuracy,
+and a run that breaks the operating point scores as an all-zero layer on that
+experiment.
 
-The completed seven-layer run supports the benchmark: at 4-bit weights and 50%
-sparsity, the reproduced method improved relative output MSE on every target
-slice. Averaged across the seven experiments, relative output MSE dropped from
-0.0787 to 0.0264 while the calibration-weighted perturbation score dropped from
-0.1018 to 0.0163, preserving the compression constraints.
+Reference results on the hidden test (mean over the seven layers):
 
-The finalized train/test split keeps the same problem distribution while using
-independent activation samples. On the visible train slice, mean relative output
-MSE is 0.0790 for the simple baseline and 0.0265 for the reproduced method; on
-the held-out test slice, it is 0.0791 and 0.0264. The close train/test agreement
-is the baseline signal future improve-mode agents should preserve while
-reducing the reconstruction errors.
+| method | relative_output_mse | p95 | hessian_objective | sparsity % |
+|---|---:|---:|---:|---:|
+| `naive_wanda_rtn` (fixed baseline, computed by the evaluator) | 0.07900 | 0.1323 | 0.1034 | 50.00 |
+| `obr_rtn` (reference) | 0.01580 | 0.0247 | 0.0217 | 50.04 |
+
+The reference improves on the baseline on every layer, and the visible train
+split agrees with the hidden test to four decimals (0.01580 on both). The
+reference is not at a bound of any ranked metric: an error-free layer would
+rank about +0.035 above it, and better reconstructions at the same operating
+point are known to exist (variants reaching 0.0120 mean error were run during
+hardening).

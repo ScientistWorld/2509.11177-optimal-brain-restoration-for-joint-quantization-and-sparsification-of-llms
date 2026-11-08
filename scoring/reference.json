@@ -112,15 +112,17 @@
       "results": {
         "naive_wanda_rtn": {
           "type": "baseline",
-          "relative_output_mse": 0.07802954316139221,
-          "hessian_objective": 0.1377454400062561,
+          "relative_output_mse": 0.08161872858462758,
+          "relative_output_mse_p95": 0.13101252554452741,
+          "hessian_objective": 0.1829922440670472,
           "sparsity_pct": 50.0
         },
         "obr_rtn": {
           "type": "proposed",
-          "relative_output_mse": 0.023668598383665085,
-          "hessian_objective": 0.02364908717572689,
-          "sparsity_pct": 51.33463740348816
+          "relative_output_mse": 0.01589482377033302,
+          "relative_output_mse_p95": 0.02467700805977921,
+          "hessian_objective": 0.037427317872946474,
+          "sparsity_pct": 50.037638346354164
         }
       },
       "notes": "Scaled layer-reconstruction benchmark (the paper reports no layer-level numbers). Results are the reference run's held-out test scores: obr_rtn is the reproduced OBR_RTN, naive_wanda_rtn the fixed evaluator-computed baseline. Paper-reported full-model numbers are under _paper_reported_llama2_7b_table1."
@@ -154,15 +156,17 @@
       "results": {
         "naive_wanda_rtn": {
           "type": "baseline",
-          "relative_output_mse": 0.08128379285335541,
-          "hessian_objective": 0.21261565387248993,
+          "relative_output_mse": 0.07668474556746598,
+          "relative_output_mse_p95": 0.12596704738877973,
+          "hessian_objective": 0.2750948453444096,
           "sparsity_pct": 50.0
         },
         "obr_rtn": {
           "type": "proposed",
-          "relative_output_mse": 0.02352086640894413,
-          "hessian_objective": 0.0359707772731781,
-          "sparsity_pct": 51.08100175857544
+          "relative_output_mse": 0.015498061132925709,
+          "relative_output_mse_p95": 0.026071618371930113,
+          "hessian_objective": 0.05835147444269435,
+          "sparsity_pct": 50.031534830729164
         }
       },
       "notes": "Scaled layer-reconstruction benchmark (the paper reports no layer-level numbers). Results are the reference run's held-out test scores: obr_rtn is the reproduced OBR_RTN, naive_wanda_rtn the fixed evaluator-computed baseline. Paper-reported full-model numbers are under _paper_reported_llama2_7b_table1."
@@ -196,15 +200,17 @@
       "results": {
         "naive_wanda_rtn": {
           "type": "baseline",
-          "relative_output_mse": 0.07668201625347137,
-          "hessian_objective": 0.02025429904460907,
+          "relative_output_mse": 0.07724843046681099,
+          "relative_output_mse_p95": 0.13138715387499558,
+          "hessian_objective": 0.028919939087341463,
           "sparsity_pct": 50.0
         },
         "obr_rtn": {
           "type": "proposed",
-          "relative_output_mse": 0.02258412353694439,
-          "hessian_objective": 0.003640986979007721,
-          "sparsity_pct": 51.28852128982544
+          "relative_output_mse": 0.01581450872039932,
+          "relative_output_mse_p95": 0.024432855101008375,
+          "hessian_objective": 0.0062143901124911615,
+          "sparsity_pct": 50.0335693359375
         }
       },
       "notes": "Scaled layer-reconstruction benchmark (the paper reports no layer-level numbers). Results are the reference run's held-out test scores: obr_rtn is the reproduced OBR_RTN, naive_wanda_rtn the fixed evaluator-computed baseline. Paper-reported full-model numbers are under _paper_reported_llama2_7b_table1."
@@ -238,15 +244,17 @@
       "results": {
         "naive_wanda_rtn": {
           "type": "baseline",
-          "relative_output_mse": 0.06904217600822449,
-          "hessian_objective": 0.027629727497696877,
-          "sparsity_pct": 50.11257529258728
+          "relative_output_mse": 0.08100499060515223,
+          "relative_output_mse_p95": 0.13481356453513105,
+          "hessian_objective": 0.04629752561404141,
+          "sparsity_pct": 50.0
         },
         "obr_rtn": {
           "type": "proposed",
-          "relative_output_mse": 0.023463808000087738,
-          "hessian_objective": 0.006282223854213953,
-          "sparsity_pct": 51.85818076133728
+          "relative_output_mse": 0.016008385718073986,
+          "relative_output_mse_p95": 0.023328568309040894,
+          "hessian_objective": 0.009613180312292012,
+          "sparsity_pct": 50.048828125
         }
       },
       "notes": "Scaled layer-reconstruction benchmark (the paper reports no layer-level numbers). Results are the reference run's held-out test scores: obr_rtn is the reproduced OBR_RTN, naive_wanda_rtn the fixed evaluator-computed baseline. Paper-reported full-model numbers are under _paper_reported_llama2_7b_table1."
@@ -280,15 +288,17 @@
       "results": {
         "naive_wanda_rtn": {
           "type": "baseline",
-          "relative_output_mse": 0.07775730639696121,
-          "hessian_objective": 0.058024417608976364,
+          "relative_output_mse": 0.0765310591730207,
+          "relative_output_mse_p95": 0.13793180022935336,
+          "hessian_objective": 0.07786287843894991,
           "sparsity_pct": 50.0
         },
         "obr_rtn": {
           "type": "proposed",
-          "relative_output_mse": 0.022510403767228127,
-          "hessian_objective": 0.009634976275265217,
-          "sparsity_pct": 51.08506679534912
+          "relative_output_mse": 0.015121036751059554,
+          "relative_output_mse_p95": 0.02447418517794801,
+          "hessian_objective": 0.016153954544399572,
+          "sparsity_pct": 50.0335693359375
         }
       },
       "notes": "Scaled layer-reconstruction benchmark (the paper reports no layer-level numbers). Results are the reference run's held-out test scores: obr_rtn is the reproduced OBR_RTN, naive_wanda_rtn the fixed evaluator-computed baseline. Paper-reported full-model numbers are under _paper_reported_llama2_7b_table1."
@@ -322,15 +332,17 @@
       "results": {
         "naive_wanda_rtn": {
           "type": "baseline",
-          "relative_output_mse": 0.07710705697536469,
-          "hessian_objective": 0.038988105952739716,
+          "relative_output_mse": 0.07915961358604921,
+          "relative_output_mse_p95": 0.12981788898354726,
+          "hessian_objective": 0.053778271238024394,
           "sparsity_pct": 50.0
         },
         "obr_rtn": {
           "type": "proposed",
-          "relative_output_mse": 0.02282004989683628,
-          "hessian_objective": 0.006872252095490694,
-          "sparsity_pct": 51.05522871017456
+          "relative_output_mse": 0.015987913921913,
+          "relative_output_mse_p95": 0.025375388765295954,
+          "hessian_objective": 0.011393051784229053,
+          "sparsity_pct": 50.03662109375
         }
       },
       "notes": "Scaled layer-reconstruction benchmark (the paper reports no layer-level numbers). Results are the reference run's held-out test scores: obr_rtn is the reproduced OBR_RTN, naive_wanda_rtn the fixed evaluator-computed baseline. Paper-reported full-model numbers are under _paper_reported_llama2_7b_table1."
@@ -364,15 +376,17 @@
       "results": {
         "naive_wanda_rtn": {
           "type": "baseline",
-          "relative_output_mse": 0.08061964809894562,
-          "hessian_objective": 0.04400361701846123,
-          "sparsity_pct": 50.01763105392456
+          "relative_output_mse": 0.08078446968203314,
+          "relative_output_mse_p95": 0.13526746422842556,
+          "hessian_objective": 0.05894088323719073,
+          "sparsity_pct": 50.0
         },
         "obr_rtn": {
           "type": "proposed",
-          "relative_output_mse": 0.024118421599268913,
-          "hessian_objective": 0.007618242874741554,
-          "sparsity_pct": 51.12847089767456
+          "relative_output_mse": 0.016271382633267353,
+          "relative_output_mse_p95": 0.024363924037087877,
+          "hessian_objective": 0.01245481561049852,
+          "sparsity_pct": 50.031534830729164
         }
       },
       "notes": "Scaled layer-reconstruction benchmark (the paper reports no layer-level numbers). Results are the reference run's held-out test scores: obr_rtn is the reproduced OBR_RTN, naive_wanda_rtn the fixed evaluator-computed baseline. Paper-reported full-model numbers are under _paper_reported_llama2_7b_table1."
