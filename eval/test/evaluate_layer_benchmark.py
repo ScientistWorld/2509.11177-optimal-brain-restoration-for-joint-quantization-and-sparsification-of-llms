@@ -14,7 +14,14 @@ widths, scores) is ignored. A method that is missing an experiment, writes a
 tensor of the wrong shape, non-finite values, too few zeros, or values off a
 16-level per-row grid is scored at the failure floor (the score of an all-zero
 layer) for that experiment, and reconstruction metrics are capped at that
-floor.
+floor. A tensor that passes is scored after projection onto its validated
+grid (``step_r * k`` with integer codes), so deviations inside the grid
+tolerance carry no information into the score.
+
+The activation generator below exists only in this directory. The public
+calibration statistic in ``data/calibration/`` and the visible train-probe
+statistic in ``eval/train/`` are produced from it by
+``build_public_statistics.py``.
 """
 
 from __future__ import annotations
@@ -143,10 +150,22 @@ def second_moment(x: torch.Tensor) -> torch.Tensor:
     return moment / x.shape[0]
 
 
-def wanda_rtn_baseline(weight: torch.Tensor, calibration: torch.Tensor) -> torch.Tensor:
-    """Fixed comparison baseline: WANDA mask at 50% per row, then per-row symmetric 4-bit RTN."""
+def calibration_second_moment(exp_index: int, signs: torch.Tensor) -> torch.Tensor:
+    """float64 E[x x^T] of the fixed calibration set in the preprocessed basis."""
+    calibration = rotate(
+        draw_activations(CALIBRATION_SAMPLES, exp_index, BENCHMARK_SEED + CALIBRATION_SEED_OFFSET + exp_index), signs
+    )
+    return second_moment(calibration)
+
+
+def wanda_rtn_baseline(weight: torch.Tensor, calibration_mean_square: torch.Tensor) -> torch.Tensor:
+    """Fixed comparison baseline: WANDA mask at 50% per row, then per-row symmetric 4-bit RTN.
+
+    ``calibration_mean_square`` is the float32 diagonal of the calibration
+    second moment, the same vector a method reads from the public statistic.
+    """
     w = weight.float()
-    activation_scale = torch.sqrt(calibration.float().pow(2).mean(dim=0).clamp_min(1e-12))
+    activation_scale = torch.sqrt(calibration_mean_square.float().clamp_min(1e-12))
     metric = w.abs() * activation_scale.view(1, -1)
     prune_idx = torch.topk(metric, int(COLS * MIN_ZERO_FRACTION), dim=1, largest=False).indices
     mask = torch.ones_like(w, dtype=torch.bool)
@@ -160,28 +179,43 @@ def wanda_rtn_baseline(weight: torch.Tensor, calibration: torch.Tensor) -> torch
 # ── Operating-point checks ──────────────────────────────────────────────────
 
 
-def grid_violation(compressed: torch.Tensor) -> str | None:
-    """None if every row is s_r * k with integer k spanning at most 16 levels including 0."""
+def grid_projection(compressed: torch.Tensor) -> tuple[torch.Tensor | None, str | None]:
+    """Check the per-row 4-bit grid and return the tensor projected onto it.
+
+    A row passes if, for some m in 1..15, every value is step * k with
+    step = (smallest nonzero |value|) / m, integer k (within GRID_TOLERANCE of
+    a grid step), and the codes together with 0 span at most 16 levels. The
+    returned float64 tensor replaces each value by step * k on the coarsest
+    passing grid of its row: what a per-row scale plus 4-bit codes can store.
+    """
     values = compressed.double()
+    rows = values.shape[0]
     nonzero = values != 0
     empty = ~nonzero.any(dim=1)
     smallest = values.abs().masked_fill(~nonzero, float("inf")).min(dim=1).values
     smallest = torch.where(empty, torch.ones_like(smallest), smallest)
-    multiples = torch.arange(1, MAX_GRID_LEVELS, dtype=torch.float64).view(-1, 1, 1)
-    codes = values.unsqueeze(0) * multiples / smallest.view(1, -1, 1)
+    multiples = torch.arange(1, MAX_GRID_LEVELS, dtype=torch.float64)
+    codes = values.unsqueeze(0) * multiples.view(-1, 1, 1) / smallest.view(1, -1, 1)
     rounded = torch.round(codes)
     on_grid = ((codes - rounded).abs() <= GRID_TOLERANCE) | ~nonzero.unsqueeze(0)
     integral = on_grid.all(dim=2)
     rounded = rounded.masked_fill(~nonzero.unsqueeze(0), 0.0)
     span = rounded.amax(dim=2).clamp_min(0.0) - rounded.amin(dim=2).clamp_max(0.0) + 1.0
-    row_ok = (integral & (span <= MAX_GRID_LEVELS)).any(dim=0) | empty
-    if bool(row_ok.all()):
-        return None
-    bad_rows = (~row_ok).nonzero().flatten()
-    return (
-        f"{bad_rows.numel()} row(s) (first: {int(bad_rows[0])}) are not on a per-row uniform grid "
-        f"with at most {MAX_GRID_LEVELS} levels including zero (4-bit weights)"
-    )
+    passing = integral & (span <= MAX_GRID_LEVELS)
+    row_ok = passing.any(dim=0) | empty
+    if not bool(row_ok.all()):
+        bad_rows = (~row_ok).nonzero().flatten()
+        return None, (
+            f"{bad_rows.numel()} row(s) (first: {int(bad_rows[0])}) are not on a per-row uniform grid "
+            f"with at most {MAX_GRID_LEVELS} levels including zero (4-bit weights)"
+        )
+    count = multiples.numel()
+    candidates = torch.arange(count).view(-1, 1).expand(count, rows)
+    first = torch.where(passing, candidates, torch.full_like(candidates, count)).amin(dim=0).clamp_max(count - 1)
+    step = smallest / multiples[first]
+    projected = rounded[first, torch.arange(rows)] * step.view(-1, 1)
+    projected[empty] = 0.0
+    return projected, None
 
 
 def reconstruction_metrics(original: torch.Tensor, compressed: torch.Tensor, moment: torch.Tensor,
@@ -214,10 +248,10 @@ def score_tensor(tensor, original: torch.Tensor, moment: torch.Tensor, hessian: 
         return failed, "compressed tensor contains non-finite values"
     if zeros < MIN_ZERO_FRACTION * compressed.numel():
         return failed, f"sparsity {sparsity_pct:.3f}% is below the fixed {100 * MIN_ZERO_FRACTION:.0f}% minimum"
-    violation = grid_violation(compressed)
+    projected, violation = grid_projection(compressed)
     if violation is not None:
         return failed, violation
-    metrics = reconstruction_metrics(original, compressed, moment, hessian)
+    metrics = reconstruction_metrics(original, projected, moment, hessian)
     for name in RECONSTRUCTION_METRICS:
         metrics[name] = min(metrics[name], floor[name])
     metrics["sparsity_pct"] = sparsity_pct
@@ -321,13 +355,10 @@ def main() -> int:
             "sparsity_pct": 100.0,
         }
 
-        calibration = rotate(
-            draw_activations(CALIBRATION_SAMPLES, index, BENCHMARK_SEED + CALIBRATION_SEED_OFFSET + index), signs
-        )
+        calibration_mean_square = calibration_second_moment(index, signs).diagonal().float()
         baseline_metrics, baseline_failure = score_tensor(
-            wanda_rtn_baseline(original, calibration), original64, moment, hessian, floor
+            wanda_rtn_baseline(original, calibration_mean_square), original64, moment, hessian, floor
         )
-        del calibration
         if baseline_failure is not None:
             print(f"FATAL: fixed baseline failed its own checks on {exp_name}: {baseline_failure}", file=sys.stderr)
             return 2
@@ -355,6 +386,7 @@ def main() -> int:
         },
         "baseline": f"{BASELINE_NAME} is computed by the evaluator",
         "failure_floor": "a failed experiment scores as an all-zero layer; reconstruction metrics are capped there",
+        "grid_projection": "passing tensors are scored after projection onto their validated per-row 4-bit grid",
         "methods": sorted(submissions),
         "failed_experiments": failure_counts,
         "submission_errors": submission_errors,

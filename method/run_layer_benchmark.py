@@ -32,17 +32,16 @@ def main() -> None:
     parser.add_argument("--alpha", type=float, default=0.5)
     parser.add_argument("--prune-n", type=int, default=0, help="N in N:M pruning; 0 uses unstructured pruning")
     parser.add_argument("--prune-m", type=int, default=0, help="M in N:M pruning; 0 uses unstructured pruning")
-    parser.add_argument("--calibration-samples", type=int, default=CALIBRATION_SAMPLES)
     args = parser.parse_args()
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
     tensors = {}
     experiments = {}
     for index, _ in enumerate(DEFAULT_TENSORS):
-        layer = benchmark_layer(index, model_dir=args.model_dir, calibration_samples=args.calibration_samples)
+        layer = benchmark_layer(index, model_dir=args.model_dir)
         compressed, _, _ = obr_rtn_compress(
             layer.weight,
-            layer.calibration,
+            layer.calibration_moment,
             bits=args.bits,
             sparsity=args.sparsity,
             alpha=args.alpha,
@@ -70,7 +69,7 @@ def main() -> None:
             "alpha": args.alpha,
             "prune_n": args.prune_n,
             "prune_m": args.prune_m,
-            "calibration_samples": args.calibration_samples,
+            "calibration": f"fixed calibration second moment ({CALIBRATION_SAMPLES} vectors per layer)",
         },
         "note": "Informational config only. The evaluator ignores every field except weights_file and the weight_key entries.",
     }

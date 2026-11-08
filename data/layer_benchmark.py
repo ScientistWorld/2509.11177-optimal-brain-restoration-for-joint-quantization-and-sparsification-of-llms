@@ -6,8 +6,13 @@ A method obtains everything it is allowed to use from here:
   Qwen2.5-1.5B-Instruct layer-0 projection weights),
 * the fixed orthogonal preprocessing (random-sign Hadamard transform) that is
   applied to both weights and activations before compression,
-* the fixed calibration activation set (``CALIBRATION_SAMPLES`` samples per
-  layer).
+* the fixed calibration set of ``CALIBRATION_SAMPLES`` activation vectors per
+  layer, provided as its second-moment matrix E[x x^T] (512 x 512, in the
+  preprocessed basis). The layer-wise squared output error that the benchmark
+  scores depends on the activations only through this matrix, so it carries
+  all the calibration information the objective can use. Raw vectors and the
+  generating distribution are not provided; held-out probes are independent
+  draws from the same distribution that only the hidden evaluator produces.
 
 The evaluators in ``eval/`` keep their own copies of the definitions they need
 and never import this module, so editing this file cannot change how a
@@ -22,20 +27,18 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import torch
+from safetensors.torch import load_file
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 MODEL_DIR = REPO_ROOT / "data" / "downloads" / "Qwen2.5-1.5B-Instruct"
+CALIBRATION_FILE = REPO_ROOT / "data" / "calibration" / "calibration_second_moments.safetensors"
 
-BENCHMARK_SEED = 2509
 ROWS = 192
 COLS = 512
-LATENT_DIM = 32
-NOISE_STD = 0.35
-# 64 calibration samples per input dimension, the same ratio as the paper's
-# 128 x 2048 calibration tokens for 4096-wide Llama-2 layers.
+# The calibration statistic averages 64 vectors per input dimension, the same
+# ratio as the paper's 128 x 2048 calibration tokens for 4096-wide layers.
 CALIBRATION_SAMPLES = 32768
-CALIBRATION_SEED_OFFSET = 40_000
-ROTATION_SEED_OFFSET = 10_000
+ROTATION_SEED_BASE = 12_509
 
 # Operating point enforced by the evaluator.
 TARGET_MIN_SPARSITY = 0.5
@@ -90,31 +93,24 @@ def load_weight_slice(model_dir: Path, tensor_name: str, rows: int = ROWS, cols:
     return read_bf16_slice(model_file, tensor_name, rows, cols)
 
 
-# ── Activation distribution ─────────────────────────────────────────────────
+# ── Fixed calibration statistic ─────────────────────────────────────────────
 
 
-def _activation_mixer(exp_index: int, cols: int) -> torch.Tensor:
-    gen = torch.Generator(device="cpu").manual_seed(BENCHMARK_SEED + exp_index)
-    return torch.randn(LATENT_DIM, cols, generator=gen) / (LATENT_DIM**0.5)
+def calibration_second_moment(exp_index: int) -> torch.Tensor:
+    """E[x x^T] over the fixed calibration set of one experiment (float32, 512 x 512).
 
-
-def _draw_activations(samples: int, cols: int, exp_index: int, sample_seed: int) -> torch.Tensor:
-    """Low-rank-plus-noise activations with unit population variance per column."""
-    mixer = _activation_mixer(exp_index, cols)
-    column_std = torch.sqrt(mixer.pow(2).sum(dim=0) + NOISE_STD**2)
-    gen = torch.Generator(device="cpu").manual_seed(sample_seed)
-    latent = torch.randn(samples, LATENT_DIM, generator=gen)
-    noise = torch.randn(samples, cols, generator=gen)
-    return ((latent @ mixer + NOISE_STD * noise) / column_std).contiguous()
-
-
-def calibration_activations(exp_index: int, samples: int = CALIBRATION_SAMPLES, cols: int = COLS) -> torch.Tensor:
-    """The fixed calibration set for one experiment (before preprocessing).
-
-    This is the calibration budget of the benchmark. Held-out evaluation
-    probes are independent draws that only the evaluator produces.
+    In the preprocessed basis: x is an activation vector after the fixed
+    orthogonal transform, so ``W_pre @ x`` is the layer output for the
+    preprocessed weight ``W_pre``. Its diagonal is the per-column mean square
+    of the calibration activations. This is the whole calibration budget.
     """
-    return _draw_activations(samples, cols, exp_index, BENCHMARK_SEED + CALIBRATION_SEED_OFFSET + exp_index)
+    if not CALIBRATION_FILE.is_file():
+        raise FileNotFoundError(f"calibration statistic missing: {CALIBRATION_FILE}")
+    name = experiment_name(DEFAULT_TENSORS[exp_index])
+    moment = load_file(str(CALIBRATION_FILE), device="cpu")[name]
+    if tuple(moment.shape) != (COLS, COLS):
+        raise ValueError(f"{name}: calibration statistic has shape {tuple(moment.shape)}")
+    return moment.float().contiguous()
 
 
 # ── Fixed orthogonal preprocessing ──────────────────────────────────────────
@@ -151,7 +147,7 @@ def preprocessing_signs(cols: int, seed: int) -> torch.Tensor:
 
 
 def experiment_signs(exp_index: int, cols: int = COLS) -> torch.Tensor:
-    return preprocessing_signs(cols, BENCHMARK_SEED + ROTATION_SEED_OFFSET + exp_index)
+    return preprocessing_signs(cols, ROTATION_SEED_BASE + exp_index)
 
 
 def apply_fixed_preprocessing(x: torch.Tensor, signs: torch.Tensor) -> torch.Tensor:
@@ -170,16 +166,12 @@ class BenchmarkLayer:
     tensor_name: str
     experiment: str
     weight: torch.Tensor  # preprocessed (rotated) source weight, ROWS x COLS
-    calibration: torch.Tensor  # preprocessed calibration activations, samples x COLS
+    calibration_moment: torch.Tensor  # E[x x^T] of the calibration set, preprocessed basis, COLS x COLS
 
 
-def benchmark_layer(
-    exp_index: int,
-    model_dir: Path = MODEL_DIR,
-    calibration_samples: int = CALIBRATION_SAMPLES,
-) -> BenchmarkLayer:
+def benchmark_layer(exp_index: int, model_dir: Path = MODEL_DIR) -> BenchmarkLayer:
     tensor_name = DEFAULT_TENSORS[exp_index]
     signs = experiment_signs(exp_index)
     weight = apply_fixed_preprocessing(load_weight_slice(model_dir, tensor_name), signs)
-    calibration = apply_fixed_preprocessing(calibration_activations(exp_index, samples=calibration_samples), signs)
-    return BenchmarkLayer(exp_index, tensor_name, experiment_name(tensor_name), weight, calibration)
+    return BenchmarkLayer(exp_index, tensor_name, experiment_name(tensor_name), weight,
+                          calibration_second_moment(exp_index))

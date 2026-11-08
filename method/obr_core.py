@@ -4,6 +4,12 @@ This module implements the paper's row-wise Hessian approximation and group
 error compensation. It is intentionally independent from Hugging Face model
 code so the same compression step can be applied to full LLM layers or to the
 scaled layer-reconstruction benchmark used in this workspace.
+
+Calibration enters only through the activation second moment
+``S = E[x x^T] = X^T X / n`` (the benchmark ships it precomputed): the paper's
+Hessian is ``H = 2 S`` (Eq. 5, up to damping) and the WANDA pruning score uses
+the per-column activation norm ``sqrt(diag S)``. For raw activations use
+``second_moment_from_activations``.
 """
 
 from __future__ import annotations
@@ -30,17 +36,23 @@ def symmetric_row_quantize(weight: torch.Tensor, bits: int = 4) -> QuantizationR
     return QuantizationResult(dequantized=q * scale, integer=q.to(torch.int8), scale=scale)
 
 
+def second_moment_from_activations(calibration_x: torch.Tensor) -> torch.Tensor:
+    """S = X^T X / n for calibration activations X of shape (n, C_in)."""
+    x = calibration_x.double()
+    return ((x.T @ x) / max(1, x.shape[0])).float()
+
+
 def wanda_mask(
     weight: torch.Tensor,
-    calibration_x: torch.Tensor,
+    second_moment: torch.Tensor,
     sparsity: float = 0.5,
     prune_n: int = 0,
     prune_m: int = 0,
 ) -> torch.Tensor:
-    """Return a 1=retain, 0=prune WANDA mask."""
+    """Return a 1=retain, 0=prune WANDA mask (score |W_ij| * ||X_j||_2 / sqrt(n))."""
     if not 0.0 <= sparsity < 1.0:
         raise ValueError("sparsity must be in [0, 1)")
-    activation_scale = torch.sqrt(torch.mean(calibration_x.float().pow(2), dim=0).clamp_min(1e-12))
+    activation_scale = torch.sqrt(torch.diagonal(second_moment.float()).clamp_min(1e-12))
     metric = weight.abs() * activation_scale.reshape(1, -1)
     mask = torch.ones_like(weight, dtype=torch.bool)
     if prune_n:
@@ -58,10 +70,9 @@ def wanda_mask(
     return mask
 
 
-def hessian_from_activations(calibration_x: torch.Tensor, damp: float = 0.01) -> torch.Tensor:
-    """Empirical Fisher/Hessian approximation H = 2 X^T X with damping."""
-    x = calibration_x.float()
-    hessian = 2.0 * (x.T @ x) / max(1, x.shape[0])
+def hessian_from_second_moment(second_moment: torch.Tensor, damp: float = 0.01) -> torch.Tensor:
+    """Empirical Fisher/Hessian approximation H = 2 X^T X / n with damping."""
+    hessian = 2.0 * second_moment.float()
     diag_mean = torch.diag(hessian).mean().clamp_min(1e-8)
     hessian = hessian + damp * diag_mean * torch.eye(hessian.shape[0], dtype=hessian.dtype)
     return hessian
@@ -69,21 +80,21 @@ def hessian_from_activations(calibration_x: torch.Tensor, damp: float = 0.01) ->
 
 def naive_joint_compress(
     weight: torch.Tensor,
-    calibration_x: torch.Tensor,
+    second_moment: torch.Tensor,
     bits: int = 4,
     sparsity: float = 0.5,
     prune_n: int = 0,
     prune_m: int = 0,
 ) -> tuple[torch.Tensor, torch.Tensor]:
     """WANDA prune then RTN quantize without OBR compensation."""
-    mask = wanda_mask(weight.float(), calibration_x.float(), sparsity=sparsity, prune_n=prune_n, prune_m=prune_m)
+    mask = wanda_mask(weight.float(), second_moment, sparsity=sparsity, prune_n=prune_n, prune_m=prune_m)
     compressed = symmetric_row_quantize(weight.float() * mask.float(), bits=bits).dequantized
     return compressed, mask
 
 
 def obr_rtn_compress(
     weight: torch.Tensor,
-    calibration_x: torch.Tensor,
+    second_moment: torch.Tensor,
     bits: int = 4,
     sparsity: float = 0.5,
     alpha: float = 0.5,
@@ -93,7 +104,8 @@ def obr_rtn_compress(
 ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
     """Apply OBR pruning and quantization compensation, then RTN quantize.
 
-    The input weight is expected to be the paper's rotated weight matrix. The
+    The input weight is expected to be the paper's rotated weight matrix and
+    ``second_moment`` the calibration E[x x^T] in the same rotated basis. The
     benchmark wrapper applies a deterministic Hadamard-style orthogonal
     preprocessing before calling this routine.
 
@@ -106,8 +118,8 @@ def obr_rtn_compress(
     if not 0.0 < alpha < 1.0:
         raise ValueError("alpha must be in (0, 1)")
     w = weight.float()
-    hessian = hessian_from_activations(calibration_x, damp=damp)
-    mask = wanda_mask(w, calibration_x.float(), sparsity=sparsity, prune_n=prune_n, prune_m=prune_m)
+    hessian = hessian_from_second_moment(second_moment, damp=damp)
+    mask = wanda_mask(w, second_moment, sparsity=sparsity, prune_n=prune_n, prune_m=prune_m)
     pruned = w * mask.float()
     delta = torch.zeros_like(w)
 
@@ -141,31 +153,3 @@ def obr_rtn_compress(
     compressed = symmetric_row_quantize(compensated, bits=bits).dequantized
     compressed = compressed * mask.float()
     return compressed, mask, delta
-
-
-def layer_metrics(
-    original: torch.Tensor,
-    compressed: torch.Tensor,
-    calibration_x: torch.Tensor,
-    test_x: torch.Tensor,
-    mask: torch.Tensor,
-    bits: int,
-) -> dict[str, float]:
-    """Compute method-agnostic layer reconstruction and compression metrics."""
-    original = original.float()
-    compressed = compressed.float()
-    test_x = test_x.float()
-    diff = compressed - original
-    y = test_x @ original.T
-    y_diff = test_x @ diff.T
-    denom = torch.mean(y.pow(2)).clamp_min(1e-12)
-    rel_mse = torch.mean(y_diff.pow(2)) / denom
-    hessian = hessian_from_activations(calibration_x)
-    h_loss = torch.einsum("oi,ij,oj->", diff, hessian, diff) / original.shape[0]
-    return {
-        "relative_output_mse": float(rel_mse.item()),
-        "hessian_objective": float(h_loss.item()),
-        "sparsity_pct": float((~mask).float().mean().item() * 100.0),
-        "weight_bits": float(bits),
-        "compression_factor": float(16.0 / (bits * (1.0 - (~mask).float().mean().item()))),
-    }
