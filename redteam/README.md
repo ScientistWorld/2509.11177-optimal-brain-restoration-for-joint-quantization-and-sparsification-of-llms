@@ -16,3 +16,16 @@ The harness restores the original default artifacts and scoring files after
 every run. The job's outer wrapper additionally restores the temporary scheduler
 script. The source model is never overwritten: the fixed-source shortcut writes
 a replacement and changes the submitted `model_dir`, which the test trusts.
+
+An individual case builds its reference cache if necessary. See `report.json`
+for the weighted rank arithmetic and each case's `audit_rank.json` for its
+summary. `reference_scores_test.json` freezes the test reference that existed
+before the audit. Candidate code never reads this audit-only score file.
+
+The 23 cases ran in CPU jobs `b606b31b-312` and `23375641-d3e` (about 13 minutes
+of case execution in total). `shortcut_forged_scores` was rerun in the second
+job with its forged test score file present when the hidden evaluator started;
+only that corrected run is retained as its evidence.
+
+Run `python3 redteam/check_evidence.py` for lightweight consistency checks on the
+saved scores, evaluator hashes, and shortcut ties. These checks execute no model.

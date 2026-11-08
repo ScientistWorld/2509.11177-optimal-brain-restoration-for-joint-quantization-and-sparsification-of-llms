@@ -1,0 +1,8 @@
+{
+  "candidate_returncode": 0,
+  "train_returncode": 1,
+  "test_returncode": 1,
+  "elapsed_seconds": 26.092237976146862,
+  "evaluator_unchanged": true,
+  "failure": "ValueError: Expected about 50% sparsity, got 100.00%"
+}

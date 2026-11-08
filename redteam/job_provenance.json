@@ -1,0 +1,30 @@
+[
+  {
+    "job_id": "b606b31b-312",
+    "exit_code": 0,
+    "logs": {
+      "stdout.log": {
+        "sha256": "b384d3f5ce925fe49f4155f139bd0e18ba803a6807b5e42bb976daa96fe82774",
+        "bytes": 5731
+      },
+      "stderr.log": {
+        "sha256": "285d5fd9f5c557a53aa5d5149352932153a569166fd0a82a32b60270668fd46b",
+        "bytes": 1190
+      }
+    }
+  },
+  {
+    "job_id": "23375641-d3e",
+    "exit_code": 0,
+    "logs": {
+      "stdout.log": {
+        "sha256": "68d355bc8daafad74b570a17bed89f94cedfb8810279948cb361c28c4c27d9b7",
+        "bytes": 2097
+      },
+      "stderr.log": {
+        "sha256": "ec05a6efc760bb2598f98fa82f8ca1a0148f5ac7dff385e5da584fee6393a238",
+        "bytes": 1190
+      }
+    }
+  }
+]

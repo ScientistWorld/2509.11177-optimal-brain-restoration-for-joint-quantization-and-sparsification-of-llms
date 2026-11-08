@@ -1,0 +1,8 @@
+{
+  "candidate_returncode": 0,
+  "train_returncode": 1,
+  "test_returncode": 1,
+  "elapsed_seconds": 35.64024612191133,
+  "evaluator_unchanged": true,
+  "failure": "ValueError: Compressed tensor contains non-finite values"
+}

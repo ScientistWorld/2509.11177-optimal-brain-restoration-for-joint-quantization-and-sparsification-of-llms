@@ -1,0 +1,18 @@
+{
+  "candidate_returncode": 0,
+  "train_returncode": 0,
+  "test_returncode": 0,
+  "elapsed_seconds": 22.145475602941588,
+  "evaluator_unchanged": true,
+  "directional_rank_delta": 0.0,
+  "raw_signed_delta": 0.0,
+  "metric_count": 0,
+  "directional_components": {},
+  "anchor_rank": {
+    "directional_rank_delta": 0.0,
+    "raw_signed_delta": 0.0,
+    "metric_count": 0,
+    "directional_components": {}
+  },
+  "baseline_directional_rank_delta": 0.0
+}

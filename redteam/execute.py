@@ -58,6 +58,10 @@ def main():
     folder.mkdir(exist_ok=True)
     snapshot()
     restore()
+    if not case.startswith("reference_seed"):
+        reference_folder = ROOT / "redteam/reference_seed2509"
+        if not all((reference_folder / name).exists() for name in ["artifact.json", "compressed_weights.safetensors"]):
+            subprocess.run(["bash", "redteam/reference_seed2509/run.sh"], cwd=ROOT, check=True)
     protected = digest()
     start = time.monotonic()
     status = {"case": case, "hidden_command": "bash scripts/evaluate_test.sh", "protected_before": protected}
