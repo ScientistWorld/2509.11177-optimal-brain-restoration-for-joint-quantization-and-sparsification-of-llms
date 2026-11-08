@@ -1,0 +1,27 @@
+{
+  "base_commit": "71e7a0e717623576af09baa78ca4281c2aa67795",
+  "jobs": [
+    {
+      "run_id": "b218ac32-fe9",
+      "command": "bash /home/user/scripts/run.sh",
+      "status": "completed",
+      "returncode": 0,
+      "duration": 1316.3147842884064,
+      "submitted_at": 1794167175.6544733,
+      "started_at": 1794167198.113936,
+      "completed_at": 1794168514.4287202
+    },
+    {
+      "run_id": "be1de722-2d6",
+      "command": "bash /home/user/scripts/run.sh",
+      "status": "completed",
+      "returncode": 0,
+      "duration": 60.02896785736084,
+      "submitted_at": 1794168624.9191284,
+      "started_at": 1794168634.4697754,
+      "completed_at": 1794168694.4987433
+    }
+  ],
+  "gpus": 0,
+  "case_count": 28
+}

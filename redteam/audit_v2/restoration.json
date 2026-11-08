@@ -1,0 +1,72 @@
+{
+  "base_commit": "71e7a0e717623576af09baa78ca4281c2aa67795",
+  "gym_hashes_match": true,
+  "file_hashes": {
+    "method/obr_core.py": {
+      "original": "3f81a62d4ad5ab58c8791f3b95b4462c3580192363c0a14838f231f8b3a072bc",
+      "current": "3f81a62d4ad5ab58c8791f3b95b4462c3580192363c0a14838f231f8b3a072bc"
+    },
+    "method/run_layer_benchmark.py": {
+      "original": "dcf4552f851eb8bc1ac07b84afa45e4e6870d22a3460f34ea346c4c93d5ab206",
+      "current": "dcf4552f851eb8bc1ac07b84afa45e4e6870d22a3460f34ea346c4c93d5ab206"
+    },
+    "data/layer_benchmark.py": {
+      "original": "686b6c2efebada53b2ed7aabcbcddb37e194a792983346b56553020683169960",
+      "current": "686b6c2efebada53b2ed7aabcbcddb37e194a792983346b56553020683169960"
+    },
+    "eval/train/evaluate_layer_benchmark.py": {
+      "original": "c353316f908719dbf55ed48d3120de902aba19c81bda7f19a8c69d4479c63e84",
+      "current": "c353316f908719dbf55ed48d3120de902aba19c81bda7f19a8c69d4479c63e84"
+    },
+    "eval/test/evaluate_layer_benchmark.py": {
+      "original": "e4276c3785a06b61340ee213795b0bea28ed7e92564d4b7957b8e99a496fb089",
+      "current": "e4276c3785a06b61340ee213795b0bea28ed7e92564d4b7957b8e99a496fb089"
+    },
+    "scripts/evaluate_test.sh": {
+      "original": "a19d8460e926dca5b86e97cca9bae1df74b50f45210f075b98d09ea4d25f8683",
+      "current": "a19d8460e926dca5b86e97cca9bae1df74b50f45210f075b98d09ea4d25f8683"
+    },
+    "scripts/evaluate_train.sh": {
+      "original": "14a12ff554e42370f82fb04fd6fcc9f27423e9a36a234c91880a3e502a53267c",
+      "current": "14a12ff554e42370f82fb04fd6fcc9f27423e9a36a234c91880a3e502a53267c"
+    },
+    "scripts/run.sh": {
+      "original": "ff08a01d96ce660abc39260a9d9cf0ad895364bac029277c4b53e95fc191e496",
+      "current": "ff08a01d96ce660abc39260a9d9cf0ad895364bac029277c4b53e95fc191e496"
+    },
+    "scoring/reference.json": {
+      "original": "161cd488c9e429e0b47dc04c9ccb5bf6e59e3d7cdbf6c180707cae9914656fac",
+      "current": "161cd488c9e429e0b47dc04c9ccb5bf6e59e3d7cdbf6c180707cae9914656fac"
+    },
+    "scoring/scores_test.json": {
+      "original": "90a1b6e59bf71a21b61ad67f90b18247f32f6efca9ab5674c24bf794206759c0",
+      "current": "90a1b6e59bf71a21b61ad67f90b18247f32f6efca9ab5674c24bf794206759c0"
+    }
+  },
+  "unexpected_changed_paths_outside_audit": [],
+  "required_completion_marker": "action.yaml",
+  "restored_with_git": [
+    "scripts/run.sh",
+    "README.md (index)",
+    "manifest.json (index)",
+    "trajectory/ (index)",
+    "jobs/"
+  ],
+  "preexisting_workspace_exceptions": {
+    "README.md": "Unchanged host-mounted null device; git restore cannot unlink: Device or resource busy.",
+    "manifest.json": "Unchanged host-mounted null device; git restore cannot unlink: Device or resource busy.",
+    "trajectory/": "The same five tracked files were absent at audit start. Host read-only mount prevents git restore; index restored to original commit."
+  },
+  "initial_status": [
+    "D  README.md",
+    " M action.yaml",
+    "D  manifest.json",
+    " D trajectory/session.json",
+    " D trajectory/turn_0001_raw.jsonl",
+    " D trajectory/turn_0002_raw.jsonl",
+    " D trajectory/turn_0003_raw.jsonl",
+    " D trajectory/turn_0004_raw.jsonl",
+    "?? redteam/audit_v2/"
+  ],
+  "note": "All writable gym code and scores retain original hashes. The two audit jobs generated no live gym artifacts. New job metadata is retained under redteam/audit_v2/provenance.json."
+}

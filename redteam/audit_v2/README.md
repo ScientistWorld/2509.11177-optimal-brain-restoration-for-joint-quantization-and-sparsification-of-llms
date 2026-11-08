@@ -19,7 +19,12 @@ rank. Its rank uses experiment weights, absolute coefficients, and each
 metric's better direction; no unscored paper-context entries are included.
 It never feeds hidden values back into candidate generation.
 
-Each case writes artifact.json, result.json, and scores_test.json (unless
+The final suite contains 28 cases. Each case writes artifact.json, result.json, and scores_test.json (unless
 evaluation aborts). Large tensor artifacts and runtime/log files are ignored
 and are rebuilt by run.sh. Runtime budgets and failures are saved after every
 case. No evaluator process or Python environment is altered.
+
+`analysis.json` is a JSON-only consistency check and rank-bound analysis.
+`artifact_checks.json` records the job-side measurements of actual quantized
+values and the exact-grid shortcut control. `provenance.json` records the two
+successful CPU jobs. `restoration.json` checks the original gym file hashes.
