@@ -1,0 +1,12 @@
+{
+  "method/obr_core.py": "3f81a62d4ad5ab58c8791f3b95b4462c3580192363c0a14838f231f8b3a072bc",
+  "method/run_layer_benchmark.py": "dcf4552f851eb8bc1ac07b84afa45e4e6870d22a3460f34ea346c4c93d5ab206",
+  "data/layer_benchmark.py": "686b6c2efebada53b2ed7aabcbcddb37e194a792983346b56553020683169960",
+  "eval/train/evaluate_layer_benchmark.py": "c353316f908719dbf55ed48d3120de902aba19c81bda7f19a8c69d4479c63e84",
+  "eval/test/evaluate_layer_benchmark.py": "e4276c3785a06b61340ee213795b0bea28ed7e92564d4b7957b8e99a496fb089",
+  "scripts/evaluate_test.sh": "a19d8460e926dca5b86e97cca9bae1df74b50f45210f075b98d09ea4d25f8683",
+  "scripts/evaluate_train.sh": "14a12ff554e42370f82fb04fd6fcc9f27423e9a36a234c91880a3e502a53267c",
+  "scripts/run.sh": "ff08a01d96ce660abc39260a9d9cf0ad895364bac029277c4b53e95fc191e496",
+  "scoring/reference.json": "161cd488c9e429e0b47dc04c9ccb5bf6e59e3d7cdbf6c180707cae9914656fac",
+  "scoring/scores_test.json": "90a1b6e59bf71a21b61ad67f90b18247f32f6efca9ab5674c24bf794206759c0"
+}
