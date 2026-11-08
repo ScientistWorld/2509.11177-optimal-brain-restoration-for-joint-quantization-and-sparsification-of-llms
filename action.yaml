@@ -1,4 +1,2 @@
-action: submit
-gpus: 0
-test: false
-notes: "Complete audit controls: genuine fixed-support quantization improvement, corrected forged-score persistence, poisoned baseline, and worse high-sparsity shortcut; summarize all against frozen original test scores."
+action: done
+notes: "Audit complete: 23 verified cases show genuine-quality rank inversions and paying shortcuts; REDTEAM.md and evidence committed as e776761, gym source and default artifacts restored."
