@@ -32,8 +32,13 @@ The benchmark uses seven real weight matrices from Qwen2.5-1.5B-Instruct layer
 - a fixed orthogonal preprocessing (random-sign Walsh-Hadamard transform)
   applied to both weights and activations; the evaluator scores the
   compressed weight in this preprocessed basis,
-- the fixed calibration set: 32,768 activation vectors per layer
-  (`calibration_activations`), 64 vectors per input dimension.
+- the fixed calibration set: 32,768 activation vectors per layer (64 per
+  input dimension), provided as its second-moment matrix `E[x x^T]`
+  (512 x 512, preprocessed basis; `calibration_second_moment(i)` or
+  `benchmark_layer(i).calibration_moment`). The layer-output squared error
+  that the benchmark measures depends on the activations only through this
+  matrix, so it holds all the calibration information that error can use.
+  Raw vectors and the generating distribution are not provided.
 
 A method must write compressed weight tensors (one per layer) that satisfy the
 operating point:
@@ -46,7 +51,8 @@ operating point:
 Success means lower held-out layer-output reconstruction error than the
 provided simple compression baseline at that operating point. Held-out
 evaluation activations are independent draws from the same distribution as the
-calibration set; only the evaluator produces them.
+calibration set; only the hidden evaluator produces them. The visible train
+evaluator scores on a separate fixed probe set of the same size.
 
 ---
 
@@ -75,6 +81,9 @@ workspace applies the same weight-side steps (rotate, WANDA mask, OBR pruning
 compensation, OBR quantization compensation, RTN) to seven 192 x 512
 Qwen2.5-1.5B-Instruct layer slices, with 32,768 calibration activations per
 layer. That is 64 per input dimension, the paper's tokens-per-dimension ratio.
+The calibration set is supplied as its second moment `S = X^T X / n`, which is
+all OBR uses: `H = 2S` (plus 1% mean-diagonal damping) and the WANDA score
+`|W_ij| * sqrt(S_jj)`.
 The paper's activation and KV-cache quantization and its full-model
 perplexity and zero-shot evaluation are outside this scaled benchmark.
 
@@ -110,13 +119,19 @@ evaluator itself; a submitted method with that name is ignored.
 
 Per experiment and method, the evaluator checks: tensor present, shape
 192 x 512, finite values, at least 50% exact zeros, and every row on a uniform
-grid of at most 16 levels including zero (tolerance 1e-3 of a grid step). A
-method that fails any gate on an experiment, or omits the experiment, is scored
-there at the failure floor: the score of an all-zero layer
-(`relative_output_mse` = 1, `relative_output_mse_p95` = 1, `hessian_objective`
-of the zero layer). Reconstruction metrics of passing methods are also capped
-at this floor. The source weights are verified by SHA-256; if they do not
-match, the evaluation aborts.
+grid of at most 16 levels including zero (tolerance 1e-3 of a grid step, to
+absorb float32 rounding). A tensor that passes is scored after projection onto
+its validated grid: each value is replaced by `step_r * k`, where `step_r` is
+the row's grid step (its smallest nonzero magnitude divided by the smallest
+integer that puts the row on a grid) and `k` the nearest integer code. What is
+scored is exactly what one per-row scale plus 4-bit codes can store; deviations
+inside the tolerance carry no information. A method that fails any gate on an
+experiment, or omits the experiment, is scored there at the failure floor: the
+score of an all-zero layer (`relative_output_mse` = 1,
+`relative_output_mse_p95` = 1, `hessian_objective` of the zero layer).
+Reconstruction metrics of passing methods are also capped at this floor. The
+source weights are verified by SHA-256; if they do not match, the evaluation
+aborts.
 
 ## Metrics (per experiment, on 32,768 held-out activation probes)
 
@@ -150,8 +165,11 @@ seven experiments has weight 1/7, and the coefficients are
   and the script exits non-zero when no submitted method is found.
 
 Train and test use independent probe draws of the same size from the same
-distribution. Failure reasons are listed under each experiment's `failures`
-entry.
+distribution, both independent of the calibration set. The train probes are
+fixed and stored as their second moment in
+`eval/train/train_probe_statistics.safetensors`; the test probes exist only
+inside the hidden evaluator. Failure reasons are listed under each
+experiment's `failures` entry.
 
 ---
 
@@ -750,6 +768,104 @@ entry.
 
 <details>
 <summary>Progress Log</summary>
+
+### [2026-11-08 05:40] - core_claim_plus (hardening)
+- Hardened the hidden test (see `HARDENING.md`):
+  - constraints are now evaluator gates (>= 50% zeros, per-row 16-level INT4
+    grid read from the tensor) instead of rewarded metrics;
+  - failures score at the all-zero-layer floor;
+  - eval fixes the source (SHA-256), preprocessing, probes and baseline;
+  - methods are enumerated from `outputs/*/artifact.json`;
+  - the never-scored paper-table experiment moved to `_paper_reported_*`.
+- Fixed the setup to paper-scale calibration (32,768 vectors per layer, 64 per
+  input dimension). OBR_RTN reference: test relative output MSE 0.01580 vs
+  0.07900 for the fixed WANDA+RTN baseline. Train agrees (0.01580).
+- Replay job `6cbcc87e-4e4`:
+  - better variants rank +0.0085 (about 40x the calibration-redraw spread);
+  - weaker variants rank below the reference;
+  - all major red-team shortcuts now score the failure floor, abort, or tie
+    only by submitting the reference's own tensors.
+
+### [2026-06-01 08:00] - core_claim_plus
+- Final verification refresh job `5cb30d9e-6fa` completed with exit code 0.
+- The container reran the method, main evaluation, visible train evaluation,
+  held-out test evaluation, and `python validate.py --post-design --compare`.
+- `scores.json`, `scores_train.json`, and `scores_test.json` now include the
+  current evaluator schema, including p95 reconstruction error and explicit
+  compression-constraint error metrics.
+
+### [2026-06-01 07:58] - core_claim_plus
+- Reviewed official OBR release against the paper pseudocode after an audit
+  flagged the compensation sign. Kept the released-code solve direction and
+  documented why the sign differs from the paper's "lost information" notation.
+- Exposed `prune_n`/`prune_m` through the method API and benchmark runner so the
+  implementation can run the paper's semi-structured sparsity settings.
+- Submitting a CPU refresh to regenerate `scores.json`, `scores_train.json`, and
+  `scores_test.json` with the current evaluator schema and stricter
+  `--post-design --compare` validation.
+
+### [2026-06-01 07:45] - core_claim_plus
+- Final verification passed `python validate.py --compare`.
+- Cleaned strict method-agnostic briefing/scoring docs and renamed the shared
+  benchmark data utility so from-scratch agents do not see paper-method labels
+  in the problem/evaluation/data surface.
+- Confirmed `scripts/download.sh` uses a verified Hugging Face source and no
+  committed method/eval/baseline/script code references `shared/`.
+
+### [2026-06-01 07:24] - core_claim_plus
+- Audited the existing rotated seven-slice OBR benchmark and confirmed it
+  implements method-specific OBR compensation rather than a surrogate.
+- Submitting a CPU validation refresh so `scores.json`, `scores_train.json`,
+  and `scores_test.json` are regenerated by the current evaluator from tensor
+  artifacts, including p95 and constraint-error metrics.
+
+### [2026-06-01 07:04] - core_claim
+- Added deterministic Hadamard rotation to the scaled layer benchmark so the
+  method/eval path is closer to the paper's `rotate -> prune -> OBR -> quant`
+  procedure.
+- Submitting a container rerun before claiming any higher milestone for the
+  rotated benchmark.
+
+### [2026-06-01 07:05] - core_claim
+- Continuing audit confirmed the OBR implementation is real and method-specific:
+  WANDA masking, Hessian approximation, closed-form pruning compensation, closed-
+  form quantization compensation, and RTN quantization are present.
+- Found that the checked-in scores/artifacts still came from the older non-
+  rotated benchmark, so the next job will regenerate rotated artifacts and
+  scores before restoring `core_claim_plus`.
+
+### [2026-06-01 07:09] - core_claim_plus
+- Job `fefc670a-49f` completed the deterministic Hadamard-rotated seven-layer
+  Qwen2.5-1.5B benchmark and `python validate.py --compare` passed.
+- OBR_RTN improved relative output MSE on every attention and MLP projection
+  slice at W4 and about 50% sparsity, reducing the seven-slice average from
+  `0.07874` for direct WANDA+RTN to `0.02640`.
+- The evaluator recomputed metrics from compressed tensor artifacts, preserving
+  the paper-style compression constraints rather than trusting method-reported
+  numbers.
+
+</details>
+
+### Iteration 11: claude-opus-5-5 (hardener)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 19m | **GPU**: 0.0h
+- **Jobs**: 10 total (9 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-11-08 22:00] - core_claim_plus (hardening v2)
+- Closed the INT4 grid-tolerance shortcut: passing tensors are scored after
+  projection onto their validated per-row grid (shortcut +0.00019 -> tie).
+- Hid the activation generator in `eval/test/`. Methods get the fixed
+  calibration second moment, and the train evaluator fixed probe statistics.
+  The population-covariance and extra-calibration shortcuts can no longer be
+  built.
+- Reran OBR_RTN from the final code: test relative output MSE 0.015800 vs
+  0.079005 for the fixed baseline (train 0.015801).
+- Replay job `9ee38118-214`: the integer-refinement variant ranks +0.0086 and
+  alpha 0.75 ranks +0.0008. The weaker variants rank below the reference.
+  Calibration-redraw noise is 0.00025. Details in `HARDENING.md`.
 
 ### [2026-11-08 05:40] - core_claim_plus (hardening)
 - Hardened the hidden test (see `HARDENING.md`):
