@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
-gpus: 0
-test: false
+action: done
 milestone: core_claim_plus
-notes: ""
+notes: "Replaced the invalid 'pending' placeholder with a valid action. No new job submitted this turn and no source changes made. The reproduction claim is unchanged: in REDTEAM.md, OBR+RTN beats the WANDA+RTN baseline on all 7 Qwen2.5-1.5B layer slices across 3 seeds (mean test MSE 0.0264 vs 0.0791). The scoring problems REDTEAM.md found are still open and were not hardened this turn: lower-is-better constraint-error metrics have negative coefficients, bit-width is trusted from declarations, model_dir is chosen by the submission, and experiment coverage and test dimensions are not enforced."
