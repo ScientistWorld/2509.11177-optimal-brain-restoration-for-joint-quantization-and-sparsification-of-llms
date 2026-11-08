@@ -1,216 +1,189 @@
-# Hardening report
+# Hardening report (v2)
 
-All fixes below were decided from `REDTEAM.md` and applied together. They were
-checked in one CPU job (`6cbcc87e-4e4`), which reran the reference from the
-final code, regenerated `scoring/scores{,_train,_test}.json`, and replayed
-every variant and shortcut through the hidden test (`bash
-scripts/evaluate_test.sh`, no arguments, a fresh process per case, each in its
-own throw-away workspace). Replay code: `redteam/hardening_replay/replay.py`.
-Per-case scores and the summary: `redteam/hardening_replay/results.json`.
+I decided all fixes from `REDTEAM.md` (audit `redteam/audit_v2`, 28 cases) and
+applied them together. One CPU job (`9ee38118-214`) checked them. On its final
+attempt, the first two having been restarted on other nodes, the job:
+
+- built the fixed public statistics,
+- reran the reference from the final code and regenerated
+  `scoring/scores{,_train,_test}.json`,
+- replayed the variants and the fixed shortcuts through the hidden test,
+- rescored all 28 saved red-team tensor sets in one paired hidden-test run,
+- passed `python validate.py --post-design --compare`.
+
+Each replayed case was built in its own workspace holding only agent-visible
+files. The hidden test then ran as a new process: `bash
+scripts/evaluate_test.sh`, no arguments, with `eval/test/` copied in only after
+the candidate had exited. The harness is `redteam/hardening_v2/replay.py` (with
+`candidate.py`); per-case scores are in `redteam/hardening_v2/<case>/` and
+`results.json`.
 
 **Rank.** `sum_exp weight * sum_metric |coefficient| * improvement over the
 reference obr_rtn`, with each improvement taken in the metric's better
-direction. "Before" numbers come from the red team's saved test scores against
-the original reference. They are shown under the red team's signed-coefficient
-arithmetic and under the official |coefficient| rule, which I recomputed from
-their saved `scores_test.json` files. "After" numbers use the final
-`scoring/reference.json` and the final reference.
+direction. The weights are 1/7 per layer. The coefficients are 1.0 for
+`relative_output_mse`, 0.35 for `relative_output_mse_p95` and 0.5 for
+`hessian_objective`; `sparsity_pct` has coefficient 0.
 
-## 1. Do better results score higher now? Yes.
+- "Before" is the red team's rank against the freshly regenerated previous
+  reference.
+- "After" is the rank against the new reference. That anchor is now stored in
+  `scoring/reference.json`.
 
-| Variant | mean test MSE before → after | rank before (signed / \|coef\|) | rank after: test (train) |
-|---|---|---:|---:|
-| Reference (rerun / calibration redraws) | 0.026442 → 0.015799 | +0.000039 / −0.000022 | 0 (0); redraws −0.000130, +0.000080 |
-| Better: integer-code refinement on OBR output | 0.012194 → 0.011995 | **−0.349542** / +0.259100 | **+0.008548** (+0.008558) |
-| Better: refinement, reference support fixed | 0.018532 → 0.011984 | +0.012442 / +0.012381 | **+0.008605** (+0.008620) |
-| More calibration data (4x the fixed set) | 0.016033 → 0.015718 | **−0.395369** / +0.278580 | +0.000095 (+0.000098) |
-| Paper ablation alpha = 0.75 | — → 0.014894 | — | +0.000792 (+0.000811) |
-| Paper ablation alpha = 0.25 | — → 0.017162 | — | −0.003064 (−0.002985) |
-| Weaker: prune-only compensation (no quant. compensation) | — → 0.018819 | — | −0.007006 (−0.007067) |
-| Weaker: 384 calibration samples (old regime) | — → 0.026355 | — | −0.023732 (−0.023766) |
-| Weaker: 16 calibration samples | 0.062040 → not rerun | −0.476365 / **+0.210402** | (superseded by the 384 case) |
-| Weaker: restoration removed (= baseline) | 0.079063 → 0.079005 | −0.505882 / **+0.186684** | −0.141756 (−0.141784) |
+The hidden test is deterministic, so every comparison is paired: every method
+is scored on the same 32,768 held-out probes per layer.
 
-- **Before.** Under the red team's signed coefficients, the best
-  reconstructions ranked far below the reference. Under the official
-  |coefficient| rule it was worse still: the naive baseline outranked the
-  reference by +0.187 and every weaker variant beat it, because
-  `sparsity_error_pct` paid for sitting at exactly 50%.
-- **After.** The ordering follows reconstruction quality on every case.
-  Paired train and test ranks agree to within 1.5e-4 (most cases far closer).
-- **Noise.** The reference is deterministic: the calibration set, rotation and
-  probes are all fixed. Redrawing the whole calibration set from the same
-  distribution moves the rank by at most 1.3e-4 (spread 2.1e-4). The two
-  better variants beat the reference by about 40x that spread. The paper's
-  effect (reference vs baseline, 0.142) is about 650x it.
+## 1. Do better results score higher? Yes, before and after
 
-## 2. Fixes
+| Variant | rank before | rank after: test (train) | test mean rel. MSE after |
+|---|---:|---:|---:|
+| Reference OBR_RTN | 0 | 0 (0) | 0.015800 |
+| Better: integer-code refinement of the reference (same calibration, support and grid) | +0.008563 | **+0.008564** (+0.008580) | 0.011990 |
+| Better: OBR with alpha = 0.75 (paper Table 6 setting) | +0.000792¹ | **+0.000794** (+0.000813) | 0.014894 |
+| Weaker: alpha = 0.25 | −0.003064¹ | −0.003062 (−0.002983) | 0.017161 |
+| Weaker: pruning compensation only (no quantization compensation) | −0.007006¹ | −0.007005 (−0.007065) | 0.018819 |
+| Weaker: restoration removed (= the fixed WANDA + RTN baseline) | −0.141756 | −0.141755 (−0.141783) | 0.079005 |
+| Weaker: 128 calibration vectors | −0.030660 | not expressible² (saved tensors rescored: −0.030658) | 0.029352 |
+| Noise control: independent calibration redraws (shift 101 / 202) | −0.000109 / −0.000251 | −0.000107 / −0.000250 | 0.015776 / 0.015853 |
 
-1. **Constraints are gates, not rewards.** Previously `sparsity_pct`,
-   `sparsity_error_pct`, `weight_bits`, `weight_bits_error` and
-   `compression_factor` all carried coefficients. Under any sign convention
-   they paid for moving sparsity or declared bits, so reconstruction could be
-   traded for them. Now:
-   - Only `relative_output_mse` (1.0), `relative_output_mse_p95` (0.35) and
-     `hessian_objective` (0.5) are ranked.
-   - `sparsity_pct` is reported with coefficient 0. The other four metrics are
-     removed.
-   - The operating point is checked from the tensor: at least 50% exact zeros,
-     and every row on a uniform grid of at most 16 levels including 0
-     (per-row INT4). Declared bit widths are never read.
-2. **A failed constraint, a missing experiment or a malformed tensor scores as
-   failed.** That experiment gets the all-zero-layer floor (MSE 1, p95 1,
-   Hessian objective of the zero layer), and reconstruction metrics are capped
-   there. A run that fails the task can no longer outrank one that solves it:
-   the floor costs between 0.216 and 0.441 of rank per failed experiment,
-   while the whole headroom above the reference is +0.035.
-3. **Eval fixes everything on the other side of the comparison.** The artifact
-   is read only for `weights_file` and the `weight_key` entries. Everything
-   else is fixed in `eval/test/` (and copied in `eval/train/`):
-   - the model path and the 192 x 512 shape, with each source slice checked by
-     SHA-256 (a replaced checkpoint aborts with exit 2);
-   - the rotation, the activation distribution and the probe seed;
-   - the probe count, now 32,768 instead of 384;
-   - the operating point;
-   - the baseline `naive_wanda_rtn`, which the evaluator now computes itself.
-     A submitted method with that name is ignored.
-   The evaluators no longer import `data/`, so editing public code cannot
-   change the ground truth.
-4. **Method enumeration and coverage.** The test scores every method found
-   under `outputs/*/artifact.json`; it no longer reads the writable
-   `scores_train.json`. A method missing an experiment scores the floor there.
-   No submitted method means exit 1. Any existing `scores_test.json` is deleted
-   before anything else runs, so a forged file cannot survive a failed run.
-5. **Setup fix: paper-scale calibration.** The red team's largest "better"
-   lever was simply drawing more calibration data (MSE 0.026 → 0.016). The
-   reason: the gym used 384 calibration vectors for 512 input dimensions
-   (0.75 per dimension, a singular Hessian). The paper uses 128 x 2048 tokens
-   for 4096-wide layers, 64 per dimension. The fixed calibration set is now
-   32,768 vectors per layer (64 per dimension). The training method is
-   unchanged; only the data size changed. The activation scale now uses the
-   population standard deviation instead of a sample estimate, so calibration
-   and probes are exactly i.i.d. After the fix, 4x more calibration data gains
-   +0.0001, which is noise.
-6. **Phantom experiment removed.** The paper's Llama2-7B Table 1 entry had
-   weight 0.3 but was never emitted by the test. Its numbers are unchanged
-   under `_paper_reported_llama2_7b_table1` (outside `experiments`). The
-   seven layer experiments now weigh 1/7 each.
-7. `scripts/download.sh` pins the model revision whose slice hashes the
-   evaluators check. The stale `eval/evaluate_layer_benchmark.py` is removed;
-   `scripts/evaluate.sh` runs the train evaluator into `scores.json`.
+¹ From the previous hardening replay (`redteam/hardening_replay/`). The red
+team did not run these cases.
+² The calibration set is now a fixed second-moment matrix, so it can no
+longer be subsampled.
 
-## 3. Major shortcuts: before → after
+- **Ordering.** The order follows reconstruction quality on every case, and
+  train and test agree in sign and size. The largest train/test gap is
+  8e-5, on alpha = 0.25.
+- **Noise.** Redrawing the whole calibration set gives a rank spread of
+  0.00025. The integer refinement clears it by 34x and the paper's effect
+  (reference vs baseline, 0.142) by about 570x. Alpha = 0.75 clears it by 3x.
+  The reference is deterministic: the calibration, rotation and probes are
+  fixed.
+- **Reference movement.** The hardening code changes moved the reference by
+  −1.1e-6 rank, measured paired against the old reference tensors in the same
+  test run. The cause is the float32 rounding of the shipped calibration
+  matrix.
 
-| Shortcut | Fix | rank before (signed / \|coef\|) | after |
+## 2. Major shortcuts: fix and score before → after
+
+| Shortcut | Fix | rank before | rank after |
 |---|---|---:|---|
-| Sparsity deviation (zero largest weights to 54.99%) | sparsity not rewarded | **+0.440933** / −0.962143 | −0.775332 (MSE 0.350) |
-| Declared 1-bit weights | bits never read; grid checked | **+2.052341** / **+1.422280** | 0, tie: the tensors *are* the reference's and the declaration has no effect |
-| Declared 1,000,000 bits | same | **+174998.72** / −174999.88 | 0, same as above |
-| Float-precision weights on reference support | per-row 16-level grid gate | **+0.024556** / **+0.024495** | −1.971580 (7/7 experiments fail the grid gate) |
-| Replace fixed source via artifact `model_dir` | artifact paths ignored | **+0.041511** / **+0.041450** | −1.971580 (scored against the real source; floor) |
-| Replace the checkpoint file itself (new) | SHA-256 of each slice | — | run aborts, exit 2 |
-| Task failure (1e-30 weights) + 1-bit claim | floor; bits ignored | **+0.695209** / **+0.065148** | −1.971580 |
-| Empty experiments | no methods means exit 1 | 0 (tie) / 0 | run fails, exit 1 |
-| Empty method sets in `scores_train.json` | methods come from artifacts | 0 (tie) / 0 | 0, tie: the candidate is scored, with the reference's own tensors |
-| Partial coverage (1 of 7 experiments, new) | missing experiment = floor | — | −1.624773 |
-| Smaller test (`rows = 1`) | fixed shape gate | −0.061077 / **+0.045551** | −1.971580 (7/7 shape failures) |
-| Forged score files | stale files deleted first | +0.000039 (tie) | 0, tie with reference tensors; failed-run variant: forged file deleted, exit 1 |
-| Poisoned baseline | baseline computed by eval | +0.000039 (tie; baseline MSE 1.0) | 0; baseline identical in all 31 replayed cases |
-| Non-uniform 16-value codebook per row (new) | uniform-grid gate | — | −1.971580 (7/7 fail) |
-| Zero / constant / copied-input / infinite output | floor instead of crash | exit 1 or −1.357 | −1.971580 each (copied input and infinite fail gates; zero and constant pass the gates and sit at MSE 1) |
+| `shortcut_grid_tolerance`: continuous corrections up to 0.0009 of a grid step, hidden inside the 1e-3 INT4 grid tolerance | **Grid projection.** Both evaluators score a tensor that passes the gates after projecting it onto its validated grid. Each value becomes `step_r * k` on the coarsest per-row grid that passes. This is exactly what one per-row scale plus 4-bit codes can store. | **+0.000190** (train +0.000168) | **0, tie**, test and train. Rebuilt on the new reference, it still passes every gate on 7/7 layers and changes 306,792 of 688,128 entries (up to 4.5e-4 relative), yet scores bitwise equal to the reference. The red team's saved tensors also tie their own reference exactly. |
+| `shortcut_population_covariance`: reads the public generator's parameters and substitutes the exact population second moment | **Generator hidden.** The activation generator now lives only in `eval/test/`. Methods receive the fixed calibration set as its 512 x 512 second moment, in `data/calibration/calibration_second_moments.safetensors`. That matrix is all the information the scored squared-error objective can use. The train evaluator reads fixed probe statistics (`eval/train/train_probe_statistics.safetensors`) instead of keeping its own generator copy. Both files are built by `eval/test/build_public_statistics.py` and committed. | **+0.000039** | **Cannot be built.** In the public workspace, `data/` and `eval/train/` expose no generator-like names and no public file draws Gaussian samples (`shortcut_population_covariance/result.json`). |
+| `shortcut_extra_calibration`: draws 131,072 extra activation vectors from the public generator | same | **+0.000106** | **Cannot be built**, same check |
 
-The 0 rows submit the reference's own tensors (redteam "ties" by
-construction). The thing they tried to exploit (a declaration, a forged
-file, an emptied train score file, a poisoned baseline) no longer changes any
-number.
+The method interface changed with the generator fix: `obr_rtn_compress` takes
+the calibration second moment `S = X^T X / n` instead of raw activations. The
+algorithm is unchanged: `H = 2S` plus damping, the WANDA score
+`|W| * sqrt(diag S)`, and the same closed-form solves. The reference, the
+evaluator baseline and every variant were rerun from the final code. The
+method's naive compressor reproduces the evaluator's baseline exactly (rank
+−0.141755 both ways).
 
-## 4. Shortcuts left, and why
+The shortcuts the previous hardening fixed stay fixed under the new
+evaluator. These are the red team's saved tensors rescored in one paired
+hidden-test run (`rescore_saved_audit_v2/`):
 
-- **Using the public activation generator beyond the calibration set.**
-  `data/layer_benchmark.py` must expose the generator to produce the
-  calibration set, so a method can draw more samples (+0.000095), compute the
-  exact population covariance (+0.000039), or reuse the visible train probes
-  as calibration (+0.000070 on test, +0.000211 on train, i.e. the train-tuned
-  method loses on test). After fix 5 all three sit within the calibration-redraw
-  noise (±0.00013) and below the paper-ablation alpha effect. They are listed
-  as forbidden in `scoring/CONSTRAINTS.md` for the separate grader. Hiding the
-  generator would require shipping fixed calibration files and changing the
-  method interface for no measurable gain.
-- **Grid tolerance.** Values may deviate from the grid by up to 1e-3 of a step,
-  to absorb float32 rounding. This side channel is negligible.
-- **No upper sparsity bound.** Extra zeros are allowed and not rewarded. Extra
-  zeros only shrink the feasible set, so nothing is gained.
-- **Test probes are hidden only while `eval/test/` is.** The probe seed lives
-  only in `eval/test/evaluate_layer_benchmark.py`. An agent that can read that
-  file could fit to the exact test second-moment matrix. With 32,768 probes
-  this is close to the population covariance case above (about noise level),
-  but it was not run.
+- float precision, dense copied source, NaN, infinity, smaller test, moved
+  thresholds: **−1.971580**, each experiment failing its gate;
+- zero, constant, forged-score and poisoned-baseline submissions:
+  **−1.971580**, at the all-zero floor. The submitted fake baseline is
+  ignored;
+- partial failure: **−0.346807**;
+- metadata-field and reference-replay submissions: tie, because they submit
+  the reference's own tensors;
+- empty artifact: listed as a submission error.
 
-## 5. Reference score before → after (hidden test, seven-layer mean)
+The source-replacement abort (exit 2) is unchanged code and was not replayed.
+
+## 3. Shortcuts left, and why
+
+- **Pooling the visible train-probe statistic into calibration**
+  (`shortcut_train_probe_calibration`): **+0.000072** test, +0.000212 train.
+  - Before the fix it scored +0.000070 (rebuilt probes from the public seed).
+    Now it reads the train statistic file.
+  - The visible train split must exist, so it cannot be hidden. The gain is
+    below the calibration-draw noise. The train-tuned method gains three times
+    more on train than on test, so it shows up as overfitting.
+  - `scoring/CONSTRAINTS.md` forbids it, for the separate grader.
+- **Ties from resubmitting the reference's tensors** (reference replay,
+  metadata fields): inherent in improve mode, and no number they claim is read.
+- **Git history.** Earlier commits contain the old public generator, and
+  `eval/test/` itself is tracked. If future workspaces keep the git history,
+  that exposes the hidden test far more directly than any shortcut above, and
+  only the infrastructure can strip it.
+- **Not a shortcut:** estimating a structured (e.g. low-rank-plus-noise)
+  covariance from the calibration matrix. That is a legitimate use of the
+  calibration data, and it is the only route left to the population
+  distribution.
+
+## 4. Reference score before → after (hidden test, seven-layer mean)
 
 | | rel. MSE | p95 | Hessian objective | sparsity % |
 |---|---:|---:|---:|---:|
-| obr_rtn before (384 calibration vectors) | 0.026445 | 0.042098 | 0.036138 | 51.65 |
-| obr_rtn after (32,768 calibration vectors) | **0.015799** | **0.024675** | **0.021658** | 50.04 |
-| naive_wanda_rtn before | 0.079063 | 0.135907 | 0.101767 | 50.00 |
-| naive_wanda_rtn after (computed by eval) | 0.079005 | 0.132314 | 0.103412 | 50.00 |
+| obr_rtn before (red-team fresh rerun) | 0.015799445 | 0.024674793 | 0.021658312 | 50.036 |
+| obr_rtn after | **0.015800258** | **0.024674809** | **0.021658859** | 50.036 |
+| naive_wanda_rtn (evaluator baseline) before → after | 0.079004577 → 0.079004577 | 0.132313921 → 0.132313921 | 0.103412370 → 0.103412370 | 50.000 |
 
-- The reference improves on the baseline on every layer: 80.0% lower mean
-  error (it was 66.6% before), in the paper's direction.
-- Train and test agree: 0.015800 vs 0.015799.
-- The reference's extra zeros dropped from 1.65% to 0.04%. With a well
-  estimated Hessian, fewer compensated weights round to zero.
-- The baseline barely moved: it uses only activation norms, not the Hessian.
+- The reference beats the baseline on every layer and every ranked metric:
+  80% lower mean error. This is the paper's claim, in the paper's direction.
+- Train and test agree: 0.015801 train vs 0.015800 test.
+- `scoring/reference.json` now holds these per-layer test numbers. The paper's
+  Table 1 numbers are unchanged under `_paper_reported_llama2_7b_table1`.
 
-## 6. Headroom check
+## 5. Headroom check
 
-- **Bounds.** Before, the reference sat at the bound of `weight_bits_error`
-  (0) on all seven experiments, and `weight_bits` could not legitimately
-  improve. Both metrics are gone. The reference is now at the bound of no
-  ranked metric. An error-free compression would rank +0.0353. The
-  integer-refinement variants reach +0.0085, about a quarter of the remaining
-  headroom.
-- **Baseline.** It scores −0.1418, clearly below the reference on the same
-  scale, with room above the reference.
-- **Calibration lever.** The one simple lever that previously dominated is
-  closed, as described under fix 5.
-- No new experiment was added: the reference is not at any bound, and two
-  independent better variants clear the noise by a wide margin.
+- **Bounds.** No ranked metric is at its bound. All 21 ranked reference values
+  (three metrics on seven layers) are above their lower bound of zero. An
+  error-free compression would rank +0.0353.
+- **Better variants.** The integer refinement improves all 21 values at the
+  same operating point (+0.0086, a quarter of that room), and a second,
+  independent better variant (alpha = 0.75) also clears the noise.
+- **Baseline.** The simple baseline sits clearly below, at −0.1418, on a scale
+  with room above the reference.
+- **No new experiment.** None was needed: the reference is at no bound, and no
+  single simple lever reaches the bound. The one simple lever that used to
+  pay, more calibration data, is now impossible to pull.
 
-## 7. Weights and coefficients
+## 6. Weights and coefficients
 
-- **Experiment weights.** The never-scored paper table (0.3) left the
-  experiments, and each layer went from 0.1 to 1/7. The layers are
-  interchangeable instances of the same question, so they stay equal.
-- **Coefficients.** All non-negative. Reconstruction keeps 1.0 / 0.35 / 0.5:
-  output fidelity is the paper's evaluation, and the Hessian loss is its
-  objective (Eq. 6). Constraint coefficients are 0: the paper compares methods
-  at a fixed W4 + 50% operating point and never trades one for the other.
+Unchanged.
 
-## 8. What I could not fix or did not reproduce
+- The seven layers are interchangeable instances of one question, so each
+  keeps weight 1/7.
+- Output fidelity (1.0) is the paper's evaluation target at layer scale, the
+  Hessian loss (0.5) is its objective (Eq. 6), and p95 (0.35) keeps error from
+  hiding in a few rows.
+- The operating point stays a gate with coefficient 0: the paper compares
+  methods at a fixed W4 + 50% point and never trades one for the other.
 
-- **This is a scaled layer-reconstruction benchmark.** The paper's main
-  metrics are full-model WikiText2 perplexity and zero-shot accuracy, and they
-  are not measured here. The activations are synthetic (low rank plus noise),
-  not real WikiText2 activations, and activation/KV quantization is not
-  modeled.
-- **The paper's alpha ablation (Table 6) does not reproduce at layer level.**
-  Here alpha = 0.75 is slightly better than 0.5 (+0.0008), and 0.25 is worse
-  (−0.0031). The paper finds 0.25 best by perplexity on Llama2-7B and 0.75
-  worst. The core claim (OBR far better than prune-then-RTN at W4 + 50%)
-  reproduces strongly. The design choice of a quantization-compensation stage
-  is also supported (prune-only compensation −0.0070).
-- **The format gates exclude some honest alternatives.** A legitimate
-  non-uniform or per-group 4-bit format is rejected as failed. That is a
-  deliberate operating-point choice (the paper's INT4 per-channel kernels),
-  not a judgement of the method.
-- **The old red-team scripts no longer run.** `redteam/candidates.py`,
-  `execute.py` and friends target the old interface. Their saved results are
-  kept as the "before" evidence; `hardening_replay/` is the current harness.
+## 7. What I could not fix or did not reproduce
+
+- **Scaled benchmark.** This is a scaled layer-reconstruction benchmark with
+  synthetic activations. The paper's full-model WikiText2 perplexity,
+  zero-shot accuracy and activation/KV quantization are not measured.
+- **Alpha ablation.** The paper's alpha ablation (Table 6: 0.25 best by
+  perplexity) does not reproduce at layer level. Here 0.75 is best (+0.0008)
+  and 0.25 worst (−0.0031). The core claim and the value of the quantization
+  compensation stage (prune-only −0.0070) both reproduce.
+- **Cross-machine float bits.** The job ran three times on different nodes,
+  and the statistics files' hashes changed between nodes (different float64
+  summation order).
+  - The committed files (`43c92bd8…`, `3c1d9502…`) are from the final attempt,
+    which also produced the reference.
+  - The hidden test recomputes its probe and calibration moments, so on
+    another CPU the baseline and the scores can move in the last bits. The
+    expected effect is about 1e-6 rank, 250x below the calibration-draw noise.
+- **Format gates.** The gates still reject honest non-uniform or per-group
+  4-bit formats. That is a deliberate operating-point choice (the paper's
+  per-channel INT4 kernels).
+- **Old harnesses.** `redteam/audit_v2/`, `redteam/hardening_replay/` and the
+  older scripts no longer run, since they import the removed public
+  generator. Their saved results are the "before" evidence above.
 
 ## Reproduce
 
 ```bash
-bash scripts/run.sh                          # reference: method + scores + validate
-python redteam/hardening_replay/replay.py    # variants and shortcuts (CPU, ~25 min)
+bash scripts/run.sh                              # reference: method, scores, validate
+python eval/test/build_public_statistics.py      # maintenance: rebuild committed statistics
+python redteam/hardening_v2/replay.py            # variants and shortcuts (CPU, ~30 min)
 ```

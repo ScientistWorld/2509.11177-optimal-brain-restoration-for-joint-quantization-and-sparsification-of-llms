@@ -16,8 +16,13 @@ The benchmark uses seven real weight matrices from Qwen2.5-1.5B-Instruct layer
 - a fixed orthogonal preprocessing (random-sign Walsh-Hadamard transform)
   applied to both weights and activations; the evaluator scores the
   compressed weight in this preprocessed basis,
-- the fixed calibration set: 32,768 activation vectors per layer
-  (`calibration_activations`), 64 vectors per input dimension.
+- the fixed calibration set: 32,768 activation vectors per layer (64 per
+  input dimension), provided as its second-moment matrix `E[x x^T]`
+  (512 x 512, preprocessed basis; `calibration_second_moment(i)` or
+  `benchmark_layer(i).calibration_moment`). The layer-output squared error
+  that the benchmark measures depends on the activations only through this
+  matrix, so it holds all the calibration information that error can use.
+  Raw vectors and the generating distribution are not provided.
 
 A method must write compressed weight tensors (one per layer) that satisfy the
 operating point:
@@ -30,4 +35,5 @@ operating point:
 Success means lower held-out layer-output reconstruction error than the
 provided simple compression baseline at that operating point. Held-out
 evaluation activations are independent draws from the same distribution as the
-calibration set; only the evaluator produces them.
+calibration set; only the hidden evaluator produces them. The visible train
+evaluator scores on a separate fixed probe set of the same size.

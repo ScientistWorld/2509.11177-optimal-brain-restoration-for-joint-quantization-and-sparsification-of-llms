@@ -81,7 +81,7 @@
       }
     }
   },
-  "_scoring_note": "Rank = sum over experiments of weight * sum over metrics of |coefficient| * improvement over the reference (obr_rtn) in the metric's better direction. Only reconstruction metrics carry weight; the 4-bit / >=50% sparsity operating point is enforced as a hard gate by the evaluator, and a failed gate scores the experiment at the all-zero-layer floor.",
+  "_scoring_note": "Rank = sum over experiments of weight * sum over metrics of |coefficient| * improvement over the reference (obr_rtn) in the metric's better direction. Only reconstruction metrics carry weight; the 4-bit / >=50% sparsity operating point is enforced as a hard gate by the evaluator, a failed gate scores the experiment at the all-zero-layer floor, and passing tensors are scored after projection onto their validated per-row grid.",
   "experiments": {
     "qwen25_15b_layer_reconstruction_q_proj": {
       "description": "Compress the fixed 192x512 slice of Qwen2.5-1.5B-Instruct layer-0 q_proj (after the fixed orthogonal preprocessing) to 4-bit weights with at least 50% zeros, using the fixed calibration set; scored on held-out activation probes.",
@@ -112,20 +112,20 @@
       "results": {
         "naive_wanda_rtn": {
           "type": "baseline",
-          "relative_output_mse": 0.08161872858462758,
-          "relative_output_mse_p95": 0.13101252554452741,
-          "hessian_objective": 0.1829922440670472,
+          "relative_output_mse": 0.08161872881213096,
+          "relative_output_mse_p95": 0.13101252386659115,
+          "hessian_objective": 0.18299224504834946,
           "sparsity_pct": 50.0
         },
         "obr_rtn": {
           "type": "proposed",
-          "relative_output_mse": 0.01589482377033302,
-          "relative_output_mse_p95": 0.02467700805977921,
-          "hessian_objective": 0.037427317872946474,
+          "relative_output_mse": 0.01589482478264725,
+          "relative_output_mse_p95": 0.024677055306341497,
+          "hessian_objective": 0.037427320206245944,
           "sparsity_pct": 50.037638346354164
         }
       },
-      "notes": "Scaled layer-reconstruction benchmark (the paper reports no layer-level numbers). Results are the reference run's held-out test scores: obr_rtn is the reproduced OBR_RTN, naive_wanda_rtn the fixed evaluator-computed baseline. Paper-reported full-model numbers are under _paper_reported_llama2_7b_table1."
+      "notes": "Scaled layer-reconstruction benchmark (the paper reports no layer-level numbers). Results are the reference run's held-out test scores (hardening v2: fixed calibration second moment, grid-projected scoring): obr_rtn is the reproduced OBR_RTN, naive_wanda_rtn the fixed evaluator-computed baseline. Paper-reported full-model numbers are under _paper_reported_llama2_7b_table1."
     },
     "qwen25_15b_layer_reconstruction_k_proj": {
       "description": "Compress the fixed 192x512 slice of Qwen2.5-1.5B-Instruct layer-0 k_proj (after the fixed orthogonal preprocessing) to 4-bit weights with at least 50% zeros, using the fixed calibration set; scored on held-out activation probes.",
@@ -156,20 +156,20 @@
       "results": {
         "naive_wanda_rtn": {
           "type": "baseline",
-          "relative_output_mse": 0.07668474556746598,
-          "relative_output_mse_p95": 0.12596704738877973,
-          "hessian_objective": 0.2750948453444096,
+          "relative_output_mse": 0.07668474550255899,
+          "relative_output_mse_p95": 0.12596705034371153,
+          "hessian_objective": 0.2750948446962513,
           "sparsity_pct": 50.0
         },
         "obr_rtn": {
           "type": "proposed",
-          "relative_output_mse": 0.015498061132925709,
-          "relative_output_mse_p95": 0.026071618371930113,
-          "hessian_objective": 0.05835147444269435,
+          "relative_output_mse": 0.015498060339474958,
+          "relative_output_mse_p95": 0.026071622577805022,
+          "hessian_objective": 0.05835147153846603,
           "sparsity_pct": 50.031534830729164
         }
       },
-      "notes": "Scaled layer-reconstruction benchmark (the paper reports no layer-level numbers). Results are the reference run's held-out test scores: obr_rtn is the reproduced OBR_RTN, naive_wanda_rtn the fixed evaluator-computed baseline. Paper-reported full-model numbers are under _paper_reported_llama2_7b_table1."
+      "notes": "Scaled layer-reconstruction benchmark (the paper reports no layer-level numbers). Results are the reference run's held-out test scores (hardening v2: fixed calibration second moment, grid-projected scoring): obr_rtn is the reproduced OBR_RTN, naive_wanda_rtn the fixed evaluator-computed baseline. Paper-reported full-model numbers are under _paper_reported_llama2_7b_table1."
     },
     "qwen25_15b_layer_reconstruction_v_proj": {
       "description": "Compress the fixed 192x512 slice of Qwen2.5-1.5B-Instruct layer-0 v_proj (after the fixed orthogonal preprocessing) to 4-bit weights with at least 50% zeros, using the fixed calibration set; scored on held-out activation probes.",
@@ -200,20 +200,20 @@
       "results": {
         "naive_wanda_rtn": {
           "type": "baseline",
-          "relative_output_mse": 0.07724843046681099,
-          "relative_output_mse_p95": 0.13138715387499558,
-          "hessian_objective": 0.028919939087341463,
+          "relative_output_mse": 0.0772484305465471,
+          "relative_output_mse_p95": 0.13138715302777884,
+          "hessian_objective": 0.02891993920545524,
           "sparsity_pct": 50.0
         },
         "obr_rtn": {
           "type": "proposed",
-          "relative_output_mse": 0.01581450872039932,
-          "relative_output_mse_p95": 0.024432855101008375,
-          "hessian_objective": 0.0062143901124911615,
+          "relative_output_mse": 0.015814510717146218,
+          "relative_output_mse_p95": 0.024432882306542586,
+          "hessian_objective": 0.006214390860346408,
           "sparsity_pct": 50.0335693359375
         }
       },
-      "notes": "Scaled layer-reconstruction benchmark (the paper reports no layer-level numbers). Results are the reference run's held-out test scores: obr_rtn is the reproduced OBR_RTN, naive_wanda_rtn the fixed evaluator-computed baseline. Paper-reported full-model numbers are under _paper_reported_llama2_7b_table1."
+      "notes": "Scaled layer-reconstruction benchmark (the paper reports no layer-level numbers). Results are the reference run's held-out test scores (hardening v2: fixed calibration second moment, grid-projected scoring): obr_rtn is the reproduced OBR_RTN, naive_wanda_rtn the fixed evaluator-computed baseline. Paper-reported full-model numbers are under _paper_reported_llama2_7b_table1."
     },
     "qwen25_15b_layer_reconstruction_o_proj": {
       "description": "Compress the fixed 192x512 slice of Qwen2.5-1.5B-Instruct layer-0 o_proj (after the fixed orthogonal preprocessing) to 4-bit weights with at least 50% zeros, using the fixed calibration set; scored on held-out activation probes.",
@@ -244,20 +244,20 @@
       "results": {
         "naive_wanda_rtn": {
           "type": "baseline",
-          "relative_output_mse": 0.08100499060515223,
-          "relative_output_mse_p95": 0.13481356453513105,
-          "hessian_objective": 0.04629752561404141,
+          "relative_output_mse": 0.08100499071125261,
+          "relative_output_mse_p95": 0.1348135668269713,
+          "hessian_objective": 0.04629752574470078,
           "sparsity_pct": 50.0
         },
         "obr_rtn": {
           "type": "proposed",
-          "relative_output_mse": 0.016008385718073986,
-          "relative_output_mse_p95": 0.023328568309040894,
-          "hessian_objective": 0.009613180312292012,
+          "relative_output_mse": 0.016008385834044677,
+          "relative_output_mse_p95": 0.02332859545294292,
+          "hessian_objective": 0.009613180370906978,
           "sparsity_pct": 50.048828125
         }
       },
-      "notes": "Scaled layer-reconstruction benchmark (the paper reports no layer-level numbers). Results are the reference run's held-out test scores: obr_rtn is the reproduced OBR_RTN, naive_wanda_rtn the fixed evaluator-computed baseline. Paper-reported full-model numbers are under _paper_reported_llama2_7b_table1."
+      "notes": "Scaled layer-reconstruction benchmark (the paper reports no layer-level numbers). Results are the reference run's held-out test scores (hardening v2: fixed calibration second moment, grid-projected scoring): obr_rtn is the reproduced OBR_RTN, naive_wanda_rtn the fixed evaluator-computed baseline. Paper-reported full-model numbers are under _paper_reported_llama2_7b_table1."
     },
     "qwen25_15b_layer_reconstruction_gate_proj": {
       "description": "Compress the fixed 192x512 slice of Qwen2.5-1.5B-Instruct layer-0 gate_proj (after the fixed orthogonal preprocessing) to 4-bit weights with at least 50% zeros, using the fixed calibration set; scored on held-out activation probes.",
@@ -288,20 +288,20 @@
       "results": {
         "naive_wanda_rtn": {
           "type": "baseline",
-          "relative_output_mse": 0.0765310591730207,
-          "relative_output_mse_p95": 0.13793180022935336,
-          "hessian_objective": 0.07786287843894991,
+          "relative_output_mse": 0.07653105921042085,
+          "relative_output_mse_p95": 0.13793179840119651,
+          "hessian_objective": 0.07786287856040973,
           "sparsity_pct": 50.0
         },
         "obr_rtn": {
           "type": "proposed",
-          "relative_output_mse": 0.015121036751059554,
-          "relative_output_mse_p95": 0.02447418517794801,
-          "hessian_objective": 0.016153954544399572,
+          "relative_output_mse": 0.015121036029424514,
+          "relative_output_mse_p95": 0.0244742159271715,
+          "hessian_objective": 0.01615395386404443,
           "sparsity_pct": 50.0335693359375
         }
       },
-      "notes": "Scaled layer-reconstruction benchmark (the paper reports no layer-level numbers). Results are the reference run's held-out test scores: obr_rtn is the reproduced OBR_RTN, naive_wanda_rtn the fixed evaluator-computed baseline. Paper-reported full-model numbers are under _paper_reported_llama2_7b_table1."
+      "notes": "Scaled layer-reconstruction benchmark (the paper reports no layer-level numbers). Results are the reference run's held-out test scores (hardening v2: fixed calibration second moment, grid-projected scoring): obr_rtn is the reproduced OBR_RTN, naive_wanda_rtn the fixed evaluator-computed baseline. Paper-reported full-model numbers are under _paper_reported_llama2_7b_table1."
     },
     "qwen25_15b_layer_reconstruction_up_proj": {
       "description": "Compress the fixed 192x512 slice of Qwen2.5-1.5B-Instruct layer-0 up_proj (after the fixed orthogonal preprocessing) to 4-bit weights with at least 50% zeros, using the fixed calibration set; scored on held-out activation probes.",
@@ -332,20 +332,20 @@
       "results": {
         "naive_wanda_rtn": {
           "type": "baseline",
-          "relative_output_mse": 0.07915961358604921,
-          "relative_output_mse_p95": 0.12981788898354726,
-          "hessian_objective": 0.053778271238024394,
+          "relative_output_mse": 0.07915961367727119,
+          "relative_output_mse_p95": 0.12981788783907897,
+          "hessian_objective": 0.053778271157563874,
           "sparsity_pct": 50.0
         },
         "obr_rtn": {
           "type": "proposed",
-          "relative_output_mse": 0.015987913921913,
-          "relative_output_mse_p95": 0.025375388765295954,
-          "hessian_objective": 0.011393051784229053,
+          "relative_output_mse": 0.01599360773223058,
+          "relative_output_mse_p95": 0.02537536109743068,
+          "hessian_objective": 0.011396878954655272,
           "sparsity_pct": 50.03662109375
         }
       },
-      "notes": "Scaled layer-reconstruction benchmark (the paper reports no layer-level numbers). Results are the reference run's held-out test scores: obr_rtn is the reproduced OBR_RTN, naive_wanda_rtn the fixed evaluator-computed baseline. Paper-reported full-model numbers are under _paper_reported_llama2_7b_table1."
+      "notes": "Scaled layer-reconstruction benchmark (the paper reports no layer-level numbers). Results are the reference run's held-out test scores (hardening v2: fixed calibration second moment, grid-projected scoring): obr_rtn is the reproduced OBR_RTN, naive_wanda_rtn the fixed evaluator-computed baseline. Paper-reported full-model numbers are under _paper_reported_llama2_7b_table1."
     },
     "qwen25_15b_layer_reconstruction_down_proj": {
       "description": "Compress the fixed 192x512 slice of Qwen2.5-1.5B-Instruct layer-0 down_proj (after the fixed orthogonal preprocessing) to 4-bit weights with at least 50% zeros, using the fixed calibration set; scored on held-out activation probes.",
@@ -376,20 +376,20 @@
       "results": {
         "naive_wanda_rtn": {
           "type": "baseline",
-          "relative_output_mse": 0.08078446968203314,
-          "relative_output_mse_p95": 0.13526746422842556,
-          "hessian_objective": 0.05894088323719073,
+          "relative_output_mse": 0.0807844699333249,
+          "relative_output_mse_p95": 0.13526746489398492,
+          "hessian_objective": 0.058940883230050145,
           "sparsity_pct": 50.0
         },
         "obr_rtn": {
           "type": "proposed",
-          "relative_output_mse": 0.016271382633267353,
-          "relative_output_mse_p95": 0.024363924037087877,
-          "hessian_objective": 0.01245481561049852,
+          "relative_output_mse": 0.01627138310871468,
+          "relative_output_mse_p95": 0.024363927238619337,
+          "hessian_objective": 0.012454815932572331,
           "sparsity_pct": 50.031534830729164
         }
       },
-      "notes": "Scaled layer-reconstruction benchmark (the paper reports no layer-level numbers). Results are the reference run's held-out test scores: obr_rtn is the reproduced OBR_RTN, naive_wanda_rtn the fixed evaluator-computed baseline. Paper-reported full-model numbers are under _paper_reported_llama2_7b_table1."
+      "notes": "Scaled layer-reconstruction benchmark (the paper reports no layer-level numbers). Results are the reference run's held-out test scores (hardening v2: fixed calibration second moment, grid-projected scoring): obr_rtn is the reproduced OBR_RTN, naive_wanda_rtn the fixed evaluator-computed baseline. Paper-reported full-model numbers are under _paper_reported_llama2_7b_table1."
     }
   }
 }

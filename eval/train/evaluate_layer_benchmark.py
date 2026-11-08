@@ -145,7 +145,7 @@ def wanda_rtn_baseline(weight: torch.Tensor, calibration_mean_square: torch.Tens
     """Fixed comparison baseline: WANDA mask at 50% per row, then per-row symmetric 4-bit RTN.
 
     ``calibration_mean_square`` is the float32 diagonal of the calibration
-    second moment, the same vector a method reads from the public statistic.
+    second moment: the diagonal of the public statistic a method reads.
     """
     w = weight.float()
     activation_scale = torch.sqrt(calibration_mean_square.float().clamp_min(1e-12))

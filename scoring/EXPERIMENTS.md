@@ -17,7 +17,9 @@ percentile over output rows (so error cannot hide in a few rows), the
 second-order layer loss on held-out activations, and the measured sparsity.
 Sparsity is a gate, not a reward: compression cannot be traded for accuracy,
 and a run that breaks the operating point scores as an all-zero layer on that
-experiment.
+experiment. Tensors are scored as stored in 4 bits: after projection onto their
+validated per-row grid. Every method works from the same fixed calibration
+statistic, and the held-out activations are never available to it.
 
 Reference results on the hidden test (mean over the seven layers):
 
@@ -30,5 +32,6 @@ The reference improves on the baseline on every layer, and the visible train
 split agrees with the hidden test to four decimals (0.01580 on both). The
 reference is not at a bound of any ranked metric: an error-free layer would
 rank about +0.035 above it, and better reconstructions at the same operating
-point are known to exist (variants reaching 0.0120 mean error were run during
-hardening).
+point are known to exist (a variant reaching 0.0120 mean error, rank +0.0086,
+was run during hardening). Redrawing the calibration set moves the reference
+by at most 0.00025 rank.

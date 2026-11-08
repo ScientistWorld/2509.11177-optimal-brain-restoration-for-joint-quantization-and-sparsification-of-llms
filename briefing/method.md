@@ -23,5 +23,8 @@ workspace applies the same weight-side steps (rotate, WANDA mask, OBR pruning
 compensation, OBR quantization compensation, RTN) to seven 192 x 512
 Qwen2.5-1.5B-Instruct layer slices, with 32,768 calibration activations per
 layer. That is 64 per input dimension, the paper's tokens-per-dimension ratio.
+The calibration set is supplied as its second moment `S = X^T X / n`, which is
+all OBR uses: `H = 2S` (plus 1% mean-diagonal damping) and the WANDA score
+`|W_ij| * sqrt(S_jj)`.
 The paper's activation and KV-cache quantization and its full-model
 perplexity and zero-shot evaluation are outside this scaled benchmark.

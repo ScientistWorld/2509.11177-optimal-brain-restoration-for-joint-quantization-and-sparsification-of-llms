@@ -71,3 +71,13 @@
 - Scoring rebuilt so better reconstructions rank higher and constraint
   violations score as failures. Details, before/after scores and leftovers:
   `HARDENING.md`. Replay harness: `redteam/hardening_replay/replay.py`.
+
+## Iteration 12 (hardening v2)
+
+- Grid-projected scoring and a hidden activation generator. The calibration
+  set ships as a fixed second-moment matrix (`data/calibration/`), and the
+  train probes as fixed statistics (`eval/train/`). Both are built by
+  `eval/test/build_public_statistics.py`.
+- OBR now consumes the calibration second moment. The algorithm is unchanged.
+- Before/after scores, the shortcuts left open and the headroom check are in
+  `HARDENING.md`. The replay harness is `redteam/hardening_v2/replay.py`.

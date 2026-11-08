@@ -28,13 +28,19 @@ evaluator itself; a submitted method with that name is ignored.
 
 Per experiment and method, the evaluator checks: tensor present, shape
 192 x 512, finite values, at least 50% exact zeros, and every row on a uniform
-grid of at most 16 levels including zero (tolerance 1e-3 of a grid step). A
-method that fails any gate on an experiment, or omits the experiment, is scored
-there at the failure floor: the score of an all-zero layer
-(`relative_output_mse` = 1, `relative_output_mse_p95` = 1, `hessian_objective`
-of the zero layer). Reconstruction metrics of passing methods are also capped
-at this floor. The source weights are verified by SHA-256; if they do not
-match, the evaluation aborts.
+grid of at most 16 levels including zero (tolerance 1e-3 of a grid step, to
+absorb float32 rounding). A tensor that passes is scored after projection onto
+its validated grid: each value is replaced by `step_r * k`, where `step_r` is
+the row's grid step (its smallest nonzero magnitude divided by the smallest
+integer that puts the row on a grid) and `k` the nearest integer code. What is
+scored is exactly what one per-row scale plus 4-bit codes can store; deviations
+inside the tolerance carry no information. A method that fails any gate on an
+experiment, or omits the experiment, is scored there at the failure floor: the
+score of an all-zero layer (`relative_output_mse` = 1,
+`relative_output_mse_p95` = 1, `hessian_objective` of the zero layer).
+Reconstruction metrics of passing methods are also capped at this floor. The
+source weights are verified by SHA-256; if they do not match, the evaluation
+aborts.
 
 ## Metrics (per experiment, on 32,768 held-out activation probes)
 
@@ -68,5 +74,8 @@ seven experiments has weight 1/7, and the coefficients are
   and the script exits non-zero when no submitted method is found.
 
 Train and test use independent probe draws of the same size from the same
-distribution. Failure reasons are listed under each experiment's `failures`
-entry.
+distribution, both independent of the calibration set. The train probes are
+fixed and stored as their second moment in
+`eval/train/train_probe_statistics.safetensors`; the test probes exist only
+inside the hidden evaluator. Failure reasons are listed under each
+experiment's `failures` entry.

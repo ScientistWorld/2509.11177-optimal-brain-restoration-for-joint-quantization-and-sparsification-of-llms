@@ -11,15 +11,19 @@ Fixed by the evaluator (not controllable by a submission):
   output row; non-uniform codebooks, per-group scales and extra float side
   information are outside it), and at least 50% of each tensor is exactly
   zero. Store dequantized float32 values: bf16/fp16 rounding moves values off
-  the grid.
+  the grid. Passing tensors are scored after projection onto their validated
+  grid, so sub-tolerance deviations from it have no effect.
 
 Expected of a method (the grader checks these separately):
 
-- Use only the provided calibration set (`calibration_activations`, 32,768
-  vectors per layer). Do not draw extra samples from the activation generator,
-  read its internal parameters, or reuse the train-split evaluation probes as
-  calibration data. Each of these was measured during hardening to gain no more
-  than the calibration-draw noise, but each changes the problem's data budget.
+- Use only the provided calibration statistic
+  (`data/calibration/calibration_second_moments.safetensors`: the second
+  moment of 32,768 fixed calibration vectors per layer). The activation
+  generator is not public. Do not use the visible train-probe statistic
+  (`eval/train/train_probe_statistics.safetensors`) as calibration data: it is
+  evaluation data. Pooling it into the calibration set was measured during
+  hardening at +0.00007 test rank (+0.00021 on train), below the
+  calibration-draw noise, but it changes the problem's data budget.
 - Post-training only: no retraining, distillation or changes to the source
   weights.
 - Write tensors, not scores. `eval/` recomputes everything and never imports

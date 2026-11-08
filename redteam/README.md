@@ -1,3 +1,12 @@
+> **Current harness: `hardening_v2/replay.py`** (results in
+> `hardening_v2/results.json`, summary in `HARDENING.md`). Hardening v2 moved
+> the activation generator into `eval/test/` and changed the calibration
+> interface to a fixed second-moment matrix, so `audit_v2/`,
+> `hardening_replay/` and the older scripts no longer run against the current
+> code. Their saved tensors and scores are the "before" evidence;
+> `hardening_v2/` rescored the saved `audit_v2/` tensors through the current
+> hidden test (`hardening_v2/rescore_saved_audit_v2/`).
+
 > **Historical (pre-hardening).** Everything in this directory except
 > `hardening_replay/` was run against the gym *before* the hardening iteration.
 > `candidates.py`/`execute.py` target the old interface (artifact-controlled

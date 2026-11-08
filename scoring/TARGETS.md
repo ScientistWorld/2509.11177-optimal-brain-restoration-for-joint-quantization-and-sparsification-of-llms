@@ -20,7 +20,8 @@ Constraint metric: `sparsity_pct` is measured and must be at least 50%. Each
 row must also lie on a uniform grid of at most 16 levels including zero
 (4-bit). Both are hard gates checked by the evaluator from the tensors, and
 neither is rewarded. A gate failure, a missing experiment or a malformed tensor
-scores that experiment as an all-zero layer.
+scores that experiment as an all-zero layer. Passing tensors are scored after
+projection onto their validated grid.
 
 Reference (hidden test, seven-layer mean): `relative_output_mse` 0.01580 vs
-0.07900 for the fixed baseline.
+0.07900 for the fixed baseline (train: 0.01580).

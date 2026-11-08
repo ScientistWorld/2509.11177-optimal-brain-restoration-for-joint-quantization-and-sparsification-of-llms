@@ -4,6 +4,19 @@
 
 ## Progress Log
 
+### [2026-11-08 22:00] - core_claim_plus (hardening v2)
+- Closed the INT4 grid-tolerance shortcut: passing tensors are scored after
+  projection onto their validated per-row grid (shortcut +0.00019 -> tie).
+- Hid the activation generator in `eval/test/`. Methods get the fixed
+  calibration second moment, and the train evaluator fixed probe statistics.
+  The population-covariance and extra-calibration shortcuts can no longer be
+  built.
+- Reran OBR_RTN from the final code: test relative output MSE 0.015800 vs
+  0.079005 for the fixed baseline (train 0.015801).
+- Replay job `9ee38118-214`: the integer-refinement variant ranks +0.0086 and
+  alpha 0.75 ranks +0.0008. The weaker variants rank below the reference.
+  Calibration-redraw noise is 0.00025. Details in `HARDENING.md`.
+
 ### [2026-11-08 05:40] - core_claim_plus (hardening)
 - Hardened the hidden test (see `HARDENING.md`):
   - constraints are now evaluator gates (>= 50% zeros, per-row 16-level INT4

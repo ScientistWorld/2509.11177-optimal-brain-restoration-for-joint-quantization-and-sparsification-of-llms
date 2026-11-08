@@ -8,19 +8,24 @@ more samples, and the population distribution behind the held-out probes is
 not public. For the layer-wise squared output error that the benchmark scores,
 E[x x^T] is the complete information the activations carry.
 
-Outputs (committed to git, deterministic):
+Outputs (committed to git):
 
 * ``data/calibration/calibration_second_moments.safetensors``:
   ``<experiment>`` -> float32 512 x 512 E[x x^T] of the fixed calibration set,
-  in the preprocessed (rotated) basis. Its diagonal equals, bit for bit, the
-  calibration mean-square vector the evaluators' fixed baseline uses.
+  in the preprocessed (rotated) basis. Its diagonal is the calibration
+  mean-square vector the evaluators' fixed baseline uses (stored bit for bit
+  for the train evaluator; the hidden test recomputes it, which on a different
+  CPU can differ in the last float bit).
 * ``eval/train/train_probe_statistics.safetensors``:
   ``<experiment>.probe_second_moment`` -> float32 512 x 512 E[x x^T] of the
   visible train probes; ``<experiment>.calibration_mean_square`` -> float32 512
   diagonal of the calibration second moment (for the train-side baseline).
 
 This is a maintenance step, not part of scoring: the hidden test regenerates
-what it needs itself. Usage: ``python eval/test/build_public_statistics.py``.
+what it needs itself. The committed files are fixed data; rebuilding them on
+another CPU can change float64 summation order and hence the last bits (the
+reference rank moves by about 1e-6). Usage:
+``python eval/test/build_public_statistics.py``.
 """
 
 from __future__ import annotations
