@@ -1,4 +1,2 @@
-action: submit
-gpus: 0
-test: false
-notes: "Control test: round away INT4 tolerance shortcut payload; measure extra precision and verify seed artifacts are identical."
+action: done
+notes: "Completed 28-case gym audit; verified quality ordering and documented INT4 tolerance and data-budget shortcuts in REDTEAM.md."
