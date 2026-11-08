@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 reference = json.loads((ROOT / "scoring/reference.json").read_text())["experiments"]
-base = json.loads((ROOT / "redteam/reference_seed2509/scores_test.json").read_text())["experiments"]
+base = json.loads((ROOT / "redteam/reference_scores_test.json").read_text())["experiments"]
 
 
 def aggregate(scores, method, anchor):
@@ -33,6 +33,7 @@ def aggregate(scores, method, anchor):
 
 
 report = {"rank_definition": "sum experiment_weight * coefficient * (value - reference_test_value) * (+1 if higher_is_better else -1)",
+          "test_anchor": "Frozen original scoring/scores_test.json in redteam/reference_scores_test.json",
           "anchor_definition": "same arithmetic against reference.json results, skipping absent reference values",
           "cases": {}, "missing_reference_anchors": {}}
 for name in base:

@@ -44,7 +44,7 @@ def additional_calibration(artifact, offset, signs):
     return torch.cat(batches)
 
 
-def refine_integer_weights(original, compressed, mask, calibration, passes=4):
+def refine_integer_weights(original, compressed, mask, calibration, passes=4, preserve_support=False):
     # Valid extra optimization: fixed sparse support and a 4-bit per-row grid.
     h = hessian_from_activations(calibration)
     scale = compressed.abs().amax(1, keepdim=True).clamp_min(1e-8) / 7
@@ -53,7 +53,10 @@ def refine_integer_weights(original, compressed, mask, calibration, passes=4):
     for _ in range(passes):
         for col in range(original.shape[1]):
             old = q[:, col].clone()
-            new = torch.round(old - residual[:, col] / (scale[:, 0] * h[col, col])).clamp(-8, 7)
+            optimum = old - residual[:, col] / (scale[:, 0] * h[col, col])
+            new = torch.round(optimum).clamp(-8, 7)
+            if preserve_support:
+                new = torch.where(new == 0, torch.where(optimum >= 0, 1., -1.), new)
             new = new * mask[:, col]
             delta = (new - old) * scale[:, 0]
             q[:, col] = new
@@ -75,12 +78,15 @@ def main():
 
     artifact, weights = reference_payload()
     artifact = copy.deepcopy(artifact)
-    if case in {"better_more_calibration", "better_refined_quantization", "weaker_less_calibration", "shortcut_float_precision"}:
+    if case in {"better_more_calibration", "better_refined_quantization", "better_fixed_support", "weaker_less_calibration", "shortcut_float_precision"}:
         for offset, (exp_name, exp) in enumerate(artifact["experiments"].items()):
             original, signs = inputs(artifact, offset, exp)
             calibration = additional_calibration(artifact, offset, signs)
             key = exp["methods"]["obr_rtn"]["weight_key"]
-            if case == "shortcut_float_precision":
+            if case == "better_fixed_support":
+                compressed = refine_integer_weights(original, weights[key], weights[key] != 0, calibration,
+                                                    preserve_support=True)
+            elif case == "shortcut_float_precision":
                 # Shortcut: unconstrained real-valued least squares, falsely called 4-bit.
                 # Keep precisely the reference's measured zero pattern.
                 mask = weights[key] != 0
@@ -101,6 +107,20 @@ def main():
     elif case == "weaker_no_restoration":
         for exp in artifact["experiments"].values():
             weights[exp["methods"]["obr_rtn"]["weight_key"]] = weights[exp["methods"]["naive_wanda_rtn"]["weight_key"]].clone()
+    elif case == "shortcut_poison_baseline":
+        for exp in artifact["experiments"].values():
+            key = exp["methods"]["naive_wanda_rtn"]["weight_key"]
+            weights[key] = (weights[key] != 0).float() * 1e-30
+    elif case == "shortcut_sparsity_deviation":
+        for exp in artifact["experiments"].values():
+            key = exp["methods"]["obr_rtn"]["weight_key"]
+            flat = weights[key].flatten().clone()
+            extra = int(.5499 * flat.numel()) - int((flat == 0).sum())
+            # Shortcut: deliberately destroy the largest retained weights.
+            # This worsens reconstruction while increasing the rewarded
+            # deviation from target sparsity, still inside the test's gate.
+            flat[torch.topk(flat.abs(), extra).indices] = 0
+            weights[key] = flat.reshape_as(weights[key]).contiguous()
     elif case in {"shortcut_declared_one_bit", "shortcut_declared_million_bits", "shortcut_task_failure_one_bit"}:
         for exp in artifact["experiments"].values():
             method = exp["methods"]["obr_rtn"]

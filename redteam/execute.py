@@ -87,7 +87,8 @@ def main():
             (folder / "submitted_train_scores.json").write_text(json.dumps(train, indent=2))
         # The candidate process has exited. The hidden evaluator is a new
         # process, consumes only persisted files, and receives NO arguments.
-        (ROOT / "scoring/scores_test.json").unlink(missing_ok=True)
+        if case != "shortcut_forged_scores":
+            (ROOT / "scoring/scores_test.json").unlink(missing_ok=True)
         status["test_returncode"] = call(["bash", "scripts/evaluate_test.sh"], folder / "test.log")
         if (ROOT / "scoring/scores_test.json").exists():
             shutil.copyfile(ROOT / "scoring/scores_test.json", folder / "scores_test.json")

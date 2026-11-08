@@ -1,9 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
-
 cd /home/user
-bash scripts/method.sh
-bash scripts/evaluate.sh
-bash scripts/evaluate_train.sh
-bash scripts/evaluate_test.sh
-python validate.py --post-design --compare
+restore_scheduler_script() {
+  git show "$(cat redteam/base_commit.txt):scripts/run.sh" > scripts/run.sh
+}
+trap restore_scheduler_script EXIT
+bash redteam/run_followup.sh
