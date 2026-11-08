@@ -1,2 +1,8 @@
-action: done
-notes: "Completed 28-case gym audit; verified quality ordering and documented INT4 tolerance and data-budget shortcuts in REDTEAM.md."
+# Once you set action to 'submit' or 'done', STOP immediately.
+# Do NOT sleep, poll, or wait for jobs. The system reads this file
+# only after your turn ends.
+action: submit
+gpus: 0
+test: false
+milestone: core_claim_plus
+notes: "Hardening v2 check: build fixed public calibration/train statistics, rerun OBR_RTN reference + train/test scoring with grid projection, replay variants and shortcuts through the hidden test, rescore saved red-team tensors, validate."

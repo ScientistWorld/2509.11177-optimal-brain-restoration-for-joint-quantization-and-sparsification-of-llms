@@ -1,0 +1,38 @@
+{
+  "case": "weaker_alpha_0.25",
+  "method": "weaker_alpha_0.25",
+  "build_returncode": 0,
+  "test_returncode": 0,
+  "test": {
+    "rank_vs_new_reference": -0.0030621570890307084,
+    "rank_vs_stored_anchor": -0.0030632497532051594,
+    "mean": {
+      "relative_output_mse": 0.017161199237688378,
+      "relative_output_mse_p95": 0.027136891536737658,
+      "hessian_objective": 0.023337833162596962,
+      "sparsity_pct": 50.0302269345238
+    },
+    "failed_experiments": 0,
+    "failure_reasons": {}
+  },
+  "baseline_test_mean": {
+    "relative_output_mse": 0.07900457691335809,
+    "relative_output_mse_p95": 0.13231392074275902,
+    "hessian_objective": 0.10341236966325436,
+    "sparsity_pct": 50.0
+  },
+  "train_returncode": 0,
+  "train": {
+    "rank_vs_new_reference": -0.0029833230446187475,
+    "rank_vs_stored_anchor": -0.0030075108961576027,
+    "mean": {
+      "relative_output_mse": 0.01716085689975835,
+      "relative_output_mse_p95": 0.026943726895753774,
+      "hessian_objective": 0.02336225537305062,
+      "sparsity_pct": 50.0302269345238
+    },
+    "failed_experiments": 0,
+    "failure_reasons": {}
+  },
+  "elapsed_seconds": 136.0
+}

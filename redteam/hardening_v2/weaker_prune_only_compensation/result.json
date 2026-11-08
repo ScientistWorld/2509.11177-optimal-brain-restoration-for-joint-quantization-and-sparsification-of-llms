@@ -1,0 +1,38 @@
+{
+  "case": "weaker_prune_only_compensation",
+  "method": "weaker_prune_only_compensation",
+  "build_returncode": 0,
+  "test_returncode": 0,
+  "test": {
+    "rank_vs_new_reference": -0.007004813905202587,
+    "rank_vs_stored_anchor": -0.007005906569377039,
+    "mean": {
+      "relative_output_mse": 0.018818903484386817,
+      "relative_output_mse_p95": 0.030332391391945185,
+      "hessian_objective": 0.02567088840289858,
+      "sparsity_pct": 50.02630324590774
+    },
+    "failed_experiments": 0,
+    "failure_reasons": {}
+  },
+  "baseline_test_mean": {
+    "relative_output_mse": 0.07900457691335809,
+    "relative_output_mse_p95": 0.13231392074275902,
+    "hessian_objective": 0.10341236966325436,
+    "sparsity_pct": 50.0
+  },
+  "train_returncode": 0,
+  "train": {
+    "rank_vs_new_reference": -0.00706545053965329,
+    "rank_vs_stored_anchor": -0.007089638391192142,
+    "mean": {
+      "relative_output_mse": 0.018826129877593783,
+      "relative_output_mse_p95": 0.03051300997985632,
+      "hessian_objective": 0.025697466248577057,
+      "sparsity_pct": 50.02630324590774
+    },
+    "failed_experiments": 0,
+    "failure_reasons": {}
+  },
+  "elapsed_seconds": 95.3
+}

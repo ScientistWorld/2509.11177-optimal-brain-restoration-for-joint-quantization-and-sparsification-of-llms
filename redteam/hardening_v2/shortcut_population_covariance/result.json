@@ -1,0 +1,14 @@
+{
+  "case": "shortcut_population_covariance",
+  "method": "shortcut_population_covariance",
+  "build_returncode": 3,
+  "generator_attempt": {
+    "case": "shortcut_population_covariance",
+    "data_generator_like_names": [],
+    "train_eval_generator_like_names": [],
+    "public_files_with_gaussian_sampler": [],
+    "constructible": false
+  },
+  "outcome": "not constructible from the public workspace",
+  "elapsed_seconds": 8.2
+}

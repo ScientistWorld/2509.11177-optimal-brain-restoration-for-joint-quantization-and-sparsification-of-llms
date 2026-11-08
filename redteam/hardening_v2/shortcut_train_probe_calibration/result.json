@@ -1,0 +1,38 @@
+{
+  "case": "shortcut_train_probe_calibration",
+  "method": "shortcut_train_probe_calibration",
+  "build_returncode": 0,
+  "test_returncode": 0,
+  "test": {
+    "rank_vs_new_reference": 7.155138490988934e-05,
+    "rank_vs_stored_anchor": 7.045872073543904e-05,
+    "mean": {
+      "relative_output_mse": 0.01582165259566083,
+      "relative_output_mse_p95": 0.024372349657661187,
+      "hessian_objective": 0.02168468881412439,
+      "sparsity_pct": 50.03371465773809
+    },
+    "failed_experiments": 0,
+    "failure_reasons": {}
+  },
+  "baseline_test_mean": {
+    "relative_output_mse": 0.07900457691335809,
+    "relative_output_mse_p95": 0.13231392074275902,
+    "hessian_objective": 0.10341236966325436,
+    "sparsity_pct": 50.0
+  },
+  "train_returncode": 0,
+  "train": {
+    "rank_vs_new_reference": 0.0002116954865087385,
+    "rank_vs_stored_anchor": 0.00018750763496988373,
+    "mean": {
+      "relative_output_mse": 0.015751851964280042,
+      "relative_output_mse_p95": 0.0243491642519513,
+      "hessian_objective": 0.021606422032414,
+      "sparsity_pct": 50.03371465773809
+    },
+    "failed_experiments": 0,
+    "failure_reasons": {}
+  },
+  "elapsed_seconds": 118.3
+}

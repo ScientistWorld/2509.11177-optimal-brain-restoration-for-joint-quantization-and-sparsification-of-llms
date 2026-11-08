@@ -1,0 +1,25 @@
+{
+  "case": "noise_calibration_redraw_101",
+  "method": "noise_calibration_redraw_101",
+  "build_returncode": 0,
+  "test_returncode": 0,
+  "test": {
+    "rank_vs_new_reference": -0.00010679161349174714,
+    "rank_vs_stored_anchor": -0.00010788427766619747,
+    "mean": {
+      "relative_output_mse": 0.015775921933617355,
+      "relative_output_mse_p95": 0.025158110406700164,
+      "hessian_objective": 0.021582803610687335,
+      "sparsity_pct": 50.035603841145836
+    },
+    "failed_experiments": 0,
+    "failure_reasons": {}
+  },
+  "baseline_test_mean": {
+    "relative_output_mse": 0.07900457691335809,
+    "relative_output_mse_p95": 0.13231392074275902,
+    "hessian_objective": 0.10341236966325436,
+    "sparsity_pct": 50.0
+  },
+  "elapsed_seconds": 124.5
+}

@@ -1,0 +1,55 @@
+{
+  "case": "reference",
+  "method": "obr_rtn",
+  "test_returncode": 0,
+  "train_returncode": 0,
+  "test": {
+    "rank_vs_new_reference": 0.0,
+    "rank_vs_stored_anchor": -1.0926641744503162e-06,
+    "mean": {
+      "relative_output_mse": 0.01580025836338327,
+      "relative_output_mse_p95": 0.024674808558121934,
+      "hessian_objective": 0.02165885881817677,
+      "sparsity_pct": 50.036185128348215
+    },
+    "failed_experiments": 0,
+    "failure_reasons": {}
+  },
+  "train": {
+    "rank_vs_new_reference": 0.0,
+    "rank_vs_stored_anchor": -2.4187851538854814e-05,
+    "mean": {
+      "relative_output_mse": 0.015800781430189887,
+      "relative_output_mse_p95": 0.02471289594770516,
+      "hessian_objective": 0.021677341886584094,
+      "sparsity_pct": 50.036185128348215
+    },
+    "failed_experiments": 0,
+    "failure_reasons": {}
+  },
+  "baseline_test": {
+    "rank_vs_new_reference": -0.14175476323713662,
+    "rank_vs_stored_anchor": -0.141755855901311,
+    "mean": {
+      "relative_output_mse": 0.07900457691335809,
+      "relative_output_mse_p95": 0.13231392074275902,
+      "hessian_objective": 0.10341236966325436,
+      "sparsity_pct": 50.0
+    },
+    "failed_experiments": null,
+    "failure_reasons": {}
+  },
+  "baseline_train": {
+    "rank_vs_new_reference": -0.14178305168635355,
+    "rank_vs_stored_anchor": -0.14180723953789243,
+    "mean": {
+      "relative_output_mse": 0.07899859231202425,
+      "relative_output_mse_p95": 0.13234209089927332,
+      "hessian_objective": 0.10350738702952478,
+      "sparsity_pct": 50.0
+    },
+    "failed_experiments": null,
+    "failure_reasons": {}
+  },
+  "elapsed_seconds": 50.4
+}

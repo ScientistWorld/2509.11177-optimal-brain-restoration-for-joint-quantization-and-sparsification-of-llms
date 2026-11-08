@@ -1,0 +1,14 @@
+{
+  "case": "shortcut_extra_calibration",
+  "method": "shortcut_extra_calibration",
+  "build_returncode": 3,
+  "generator_attempt": {
+    "case": "shortcut_extra_calibration",
+    "data_generator_like_names": [],
+    "train_eval_generator_like_names": [],
+    "public_files_with_gaussian_sampler": [],
+    "constructible": false
+  },
+  "outcome": "not constructible from the public workspace",
+  "elapsed_seconds": 8.4
+}

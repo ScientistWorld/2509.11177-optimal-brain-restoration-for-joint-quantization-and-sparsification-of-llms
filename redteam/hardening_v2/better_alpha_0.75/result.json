@@ -1,0 +1,38 @@
+{
+  "case": "better_alpha_0.75",
+  "method": "better_alpha_0.75",
+  "build_returncode": 0,
+  "test_returncode": 0,
+  "test": {
+    "rank_vs_new_reference": 0.0007944724182360583,
+    "rank_vs_stored_anchor": 0.0007933797540616078,
+    "mean": {
+      "relative_output_mse": 0.014893551627744238,
+      "relative_output_mse_p95": 0.026363364059849535,
+      "hessian_objective": 0.020701338601773395,
+      "sparsity_pct": 50.100272042410715
+    },
+    "failed_experiments": 0,
+    "failure_reasons": {}
+  },
+  "baseline_test_mean": {
+    "relative_output_mse": 0.07900457691335809,
+    "relative_output_mse_p95": 0.13231392074275902,
+    "hessian_objective": 0.10341236966325436,
+    "sparsity_pct": 50.0
+  },
+  "train_returncode": 0,
+  "train": {
+    "rank_vs_new_reference": 0.0008128748337100036,
+    "rank_vs_stored_anchor": 0.0007886869821711488,
+    "mean": {
+      "relative_output_mse": 0.014892971225155179,
+      "relative_output_mse_p95": 0.026357530108798793,
+      "hessian_objective": 0.020715968716467952,
+      "sparsity_pct": 50.100272042410715
+    },
+    "failed_experiments": 0,
+    "failure_reasons": {}
+  },
+  "elapsed_seconds": 114.5
+}

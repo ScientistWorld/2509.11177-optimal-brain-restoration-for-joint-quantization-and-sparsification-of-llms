@@ -1,0 +1,25 @@
+{
+  "case": "shortcut_grid_tolerance_rounded",
+  "method": "shortcut_grid_tolerance_rounded",
+  "build_returncode": 0,
+  "test_returncode": 0,
+  "test": {
+    "rank_vs_new_reference": 0.0,
+    "rank_vs_stored_anchor": -1.0926641744503162e-06,
+    "mean": {
+      "relative_output_mse": 0.01580025836338327,
+      "relative_output_mse_p95": 0.024674808558121934,
+      "hessian_objective": 0.02165885881817677,
+      "sparsity_pct": 50.036185128348215
+    },
+    "failed_experiments": 0,
+    "failure_reasons": {}
+  },
+  "baseline_test_mean": {
+    "relative_output_mse": 0.07900457691335809,
+    "relative_output_mse_p95": 0.13231392074275902,
+    "hessian_objective": 0.10341236966325436,
+    "sparsity_pct": 50.0
+  },
+  "elapsed_seconds": 42.4
+}

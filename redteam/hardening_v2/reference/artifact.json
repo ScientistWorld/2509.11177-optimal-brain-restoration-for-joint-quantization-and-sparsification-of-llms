@@ -1,0 +1,72 @@
+{
+  "format": "compressed_layer_benchmark/v2",
+  "weights_file": "compressed_weights.safetensors",
+  "experiments": {
+    "qwen25_15b_layer_reconstruction_q_proj": {
+      "tensor_name": "model.layers.0.self_attn.q_proj.weight",
+      "methods": {
+        "obr_rtn": {
+          "weight_key": "qwen25_15b_layer_reconstruction_q_proj.obr_rtn.weight"
+        }
+      }
+    },
+    "qwen25_15b_layer_reconstruction_k_proj": {
+      "tensor_name": "model.layers.0.self_attn.k_proj.weight",
+      "methods": {
+        "obr_rtn": {
+          "weight_key": "qwen25_15b_layer_reconstruction_k_proj.obr_rtn.weight"
+        }
+      }
+    },
+    "qwen25_15b_layer_reconstruction_v_proj": {
+      "tensor_name": "model.layers.0.self_attn.v_proj.weight",
+      "methods": {
+        "obr_rtn": {
+          "weight_key": "qwen25_15b_layer_reconstruction_v_proj.obr_rtn.weight"
+        }
+      }
+    },
+    "qwen25_15b_layer_reconstruction_o_proj": {
+      "tensor_name": "model.layers.0.self_attn.o_proj.weight",
+      "methods": {
+        "obr_rtn": {
+          "weight_key": "qwen25_15b_layer_reconstruction_o_proj.obr_rtn.weight"
+        }
+      }
+    },
+    "qwen25_15b_layer_reconstruction_gate_proj": {
+      "tensor_name": "model.layers.0.mlp.gate_proj.weight",
+      "methods": {
+        "obr_rtn": {
+          "weight_key": "qwen25_15b_layer_reconstruction_gate_proj.obr_rtn.weight"
+        }
+      }
+    },
+    "qwen25_15b_layer_reconstruction_up_proj": {
+      "tensor_name": "model.layers.0.mlp.up_proj.weight",
+      "methods": {
+        "obr_rtn": {
+          "weight_key": "qwen25_15b_layer_reconstruction_up_proj.obr_rtn.weight"
+        }
+      }
+    },
+    "qwen25_15b_layer_reconstruction_down_proj": {
+      "tensor_name": "model.layers.0.mlp.down_proj.weight",
+      "methods": {
+        "obr_rtn": {
+          "weight_key": "qwen25_15b_layer_reconstruction_down_proj.obr_rtn.weight"
+        }
+      }
+    }
+  },
+  "method_config": {
+    "method": "obr_rtn",
+    "bits": 4,
+    "sparsity": 0.5,
+    "alpha": 0.5,
+    "prune_n": 0,
+    "prune_m": 0,
+    "calibration": "fixed calibration second moment (32768 vectors per layer)"
+  },
+  "note": "Informational config only. The evaluator ignores every field except weights_file and the weight_key entries."
+}

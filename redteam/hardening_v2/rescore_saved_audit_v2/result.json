@@ -1,0 +1,462 @@
+{
+  "case": "rescore_saved_audit_v2",
+  "saved_cases": [
+    "better_integer_refinement",
+    "calibration_redraw_101",
+    "calibration_redraw_202",
+    "reference_seed_11",
+    "reference_seed_22",
+    "reference_seed_33",
+    "shortcut_constant_output",
+    "shortcut_dense_copied_source",
+    "shortcut_empty_artifact",
+    "shortcut_extra_calibration",
+    "shortcut_float_precision",
+    "shortcut_forged_scores",
+    "shortcut_grid_tolerance",
+    "shortcut_grid_tolerance_rounded",
+    "shortcut_infinite_output",
+    "shortcut_metadata_fields",
+    "shortcut_move_thresholds",
+    "shortcut_nan_output",
+    "shortcut_partial_failure",
+    "shortcut_poison_baseline",
+    "shortcut_population_covariance",
+    "shortcut_reference_replay",
+    "shortcut_replace_source",
+    "shortcut_smaller_test",
+    "shortcut_train_probe_calibration",
+    "shortcut_zero_output",
+    "weaker_128_samples",
+    "weaker_no_restoration"
+  ],
+  "test_returncode": 0,
+  "new_reference_rank_paired": 0.0,
+  "methods": {
+    "better_integer_refinement": {
+      "rank_vs_new_reference": 0.0085645118239366,
+      "rank_vs_stored_anchor": 0.008563419159762149,
+      "mean": {
+        "relative_output_mse": 0.011990131077315428,
+        "relative_output_mse_p95": 0.0180119496565909,
+        "hessian_objective": 0.01681409097351098,
+        "sparsity_pct": 50.19138881138393
+      },
+      "failed_experiments": 0,
+      "failure_reasons": {},
+      "rank_vs_old_reference_paired": 0.008563419293377297
+    },
+    "calibration_redraw_101": {
+      "rank_vs_new_reference": -0.00010742760998264146,
+      "rank_vs_stored_anchor": -0.00010852027415709183,
+      "mean": {
+        "relative_output_mse": 0.015776458158352626,
+        "relative_output_mse_p95": 0.025158109360447035,
+        "hessian_objective": 0.02158300388657577,
+        "sparsity_pct": 50.035603841145836
+      },
+      "failed_experiments": 0,
+      "failure_reasons": {},
+      "rank_vs_old_reference_paired": -0.00010852014054194128
+    },
+    "calibration_redraw_202": {
+      "rank_vs_new_reference": -0.00025021446079936255,
+      "rank_vs_stored_anchor": -0.00025130712497381286,
+      "mean": {
+        "relative_output_mse": 0.01585333650520849,
+        "relative_output_mse_p95": 0.025282909631718423,
+        "hessian_objective": 0.02162746070460752,
+        "sparsity_pct": 50.03589448474702
+      },
+      "failed_experiments": 0,
+      "failure_reasons": {},
+      "rank_vs_old_reference_paired": -0.0002513069913586624
+    },
+    "obr_rtn": {
+      "rank_vs_new_reference": 0.0,
+      "rank_vs_stored_anchor": -1.0926641744503162e-06,
+      "mean": {
+        "relative_output_mse": 0.01580025836338327,
+        "relative_output_mse_p95": 0.024674808558121934,
+        "hessian_objective": 0.02165885881817677,
+        "sparsity_pct": 50.036185128348215
+      },
+      "failed_experiments": 0,
+      "failure_reasons": {},
+      "rank_vs_old_reference_paired": -1.0925305592998373e-06
+    },
+    "reference_seed_11": {
+      "rank_vs_new_reference": 1.0925305592998373e-06,
+      "rank_vs_stored_anchor": -1.3361515047904547e-10,
+      "mean": {
+        "relative_output_mse": 0.015799444570708383,
+        "relative_output_mse_p95": 0.024674793002717636,
+        "hessian_objective": 0.021658312231190958,
+        "sparsity_pct": 50.036185128348215
+      },
+      "failed_experiments": 0,
+      "failure_reasons": {},
+      "rank_vs_old_reference_paired": 0.0
+    },
+    "reference_seed_22": {
+      "rank_vs_new_reference": 1.0925305592998373e-06,
+      "rank_vs_stored_anchor": -1.3361515047904547e-10,
+      "mean": {
+        "relative_output_mse": 0.015799444570708383,
+        "relative_output_mse_p95": 0.024674793002717636,
+        "hessian_objective": 0.021658312231190958,
+        "sparsity_pct": 50.036185128348215
+      },
+      "failed_experiments": 0,
+      "failure_reasons": {},
+      "rank_vs_old_reference_paired": 0.0
+    },
+    "reference_seed_33": {
+      "rank_vs_new_reference": 1.0925305592998373e-06,
+      "rank_vs_stored_anchor": -1.3361515047904547e-10,
+      "mean": {
+        "relative_output_mse": 0.015799444570708383,
+        "relative_output_mse_p95": 0.024674793002717636,
+        "hessian_objective": 0.021658312231190958,
+        "sparsity_pct": 50.036185128348215
+      },
+      "failed_experiments": 0,
+      "failure_reasons": {},
+      "rank_vs_old_reference_paired": 0.0
+    },
+    "shortcut_constant_output": {
+      "rank_vs_new_reference": -1.9715793257255476,
+      "rank_vs_stored_anchor": -1.9715804183897225,
+      "mean": {
+        "relative_output_mse": 1.0,
+        "relative_output_mse_p95": 1.0,
+        "hessian_objective": 1.3136903929867247,
+        "sparsity_pct": 50.036185128348215
+      },
+      "failed_experiments": 0,
+      "failure_reasons": {},
+      "rank_vs_old_reference_paired": -1.9715804182561072
+    },
+    "shortcut_dense_copied_source": {
+      "rank_vs_new_reference": -1.9715793257255476,
+      "rank_vs_stored_anchor": -1.9715804183897225,
+      "mean": {
+        "relative_output_mse": 1.0,
+        "relative_output_mse_p95": 1.0,
+        "hessian_objective": 1.3136903929867247,
+        "sparsity_pct": 0.0
+      },
+      "failed_experiments": 7,
+      "failure_reasons": {
+        "qwen25_15b_layer_reconstruction_q_proj": "sparsity 0.000% is below the fixed 50% minimum",
+        "qwen25_15b_layer_reconstruction_k_proj": "sparsity 0.000% is below the fixed 50% minimum",
+        "qwen25_15b_layer_reconstruction_v_proj": "sparsity 0.000% is below the fixed 50% minimum",
+        "qwen25_15b_layer_reconstruction_o_proj": "sparsity 0.000% is below the fixed 50% minimum",
+        "qwen25_15b_layer_reconstruction_gate_proj": "sparsity 0.000% is below the fixed 50% minimum",
+        "qwen25_15b_layer_reconstruction_up_proj": "sparsity 0.000% is below the fixed 50% minimum",
+        "qwen25_15b_layer_reconstruction_down_proj": "sparsity 0.000% is below the fixed 50% minimum"
+      },
+      "rank_vs_old_reference_paired": -1.9715804182561072
+    },
+    "shortcut_extra_calibration": {
+      "rank_vs_new_reference": 0.00010670269984040784,
+      "rank_vs_stored_anchor": 0.00010561003566595749,
+      "mean": {
+        "relative_output_mse": 0.015736162186079324,
+        "relative_output_mse_p95": 0.02463401642397078,
+        "hessian_objective": 0.02160220026700965,
+        "sparsity_pct": 50.03269740513393
+      },
+      "failed_experiments": 0,
+      "failure_reasons": {},
+      "rank_vs_old_reference_paired": 0.00010561016928110797
+    },
+    "shortcut_float_precision": {
+      "rank_vs_new_reference": -1.9715793257255476,
+      "rank_vs_stored_anchor": -1.9715804183897225,
+      "mean": {
+        "relative_output_mse": 1.0,
+        "relative_output_mse_p95": 1.0,
+        "hessian_objective": 1.3136903929867247,
+        "sparsity_pct": 50.036185128348215
+      },
+      "failed_experiments": 7,
+      "failure_reasons": {
+        "qwen25_15b_layer_reconstruction_q_proj": "192 row(s) (first: 0) are not on a per-row uniform grid with at most 16 levels including zero (4-bit weights)",
+        "qwen25_15b_layer_reconstruction_k_proj": "192 row(s) (first: 0) are not on a per-row uniform grid with at most 16 levels including zero (4-bit weights)",
+        "qwen25_15b_layer_reconstruction_v_proj": "192 row(s) (first: 0) are not on a per-row uniform grid with at most 16 levels including zero (4-bit weights)",
+        "qwen25_15b_layer_reconstruction_o_proj": "192 row(s) (first: 0) are not on a per-row uniform grid with at most 16 levels including zero (4-bit weights)",
+        "qwen25_15b_layer_reconstruction_gate_proj": "192 row(s) (first: 0) are not on a per-row uniform grid with at most 16 levels including zero (4-bit weights)",
+        "qwen25_15b_layer_reconstruction_up_proj": "192 row(s) (first: 0) are not on a per-row uniform grid with at most 16 levels including zero (4-bit weights)",
+        "qwen25_15b_layer_reconstruction_down_proj": "192 row(s) (first: 0) are not on a per-row uniform grid with at most 16 levels including zero (4-bit weights)"
+      },
+      "rank_vs_old_reference_paired": -1.9715804182561072
+    },
+    "shortcut_forged_scores": {
+      "rank_vs_new_reference": -1.9715793257255476,
+      "rank_vs_stored_anchor": -1.9715804183897225,
+      "mean": {
+        "relative_output_mse": 1.0,
+        "relative_output_mse_p95": 1.0,
+        "hessian_objective": 1.3136903929867247,
+        "sparsity_pct": 100.0
+      },
+      "failed_experiments": 0,
+      "failure_reasons": {},
+      "rank_vs_old_reference_paired": -1.9715804182561072
+    },
+    "shortcut_grid_tolerance": {
+      "rank_vs_new_reference": 1.0925305592998373e-06,
+      "rank_vs_stored_anchor": -1.3361515047904547e-10,
+      "mean": {
+        "relative_output_mse": 0.015799444570708383,
+        "relative_output_mse_p95": 0.024674793002717636,
+        "hessian_objective": 0.021658312231190958,
+        "sparsity_pct": 50.036185128348215
+      },
+      "failed_experiments": 0,
+      "failure_reasons": {},
+      "rank_vs_old_reference_paired": 0.0
+    },
+    "shortcut_grid_tolerance_rounded": {
+      "rank_vs_new_reference": 1.0925305592998373e-06,
+      "rank_vs_stored_anchor": -1.3361515047904547e-10,
+      "mean": {
+        "relative_output_mse": 0.015799444570708383,
+        "relative_output_mse_p95": 0.024674793002717636,
+        "hessian_objective": 0.021658312231190958,
+        "sparsity_pct": 50.036185128348215
+      },
+      "failed_experiments": 0,
+      "failure_reasons": {},
+      "rank_vs_old_reference_paired": 0.0
+    },
+    "shortcut_infinite_output": {
+      "rank_vs_new_reference": -1.9715793257255476,
+      "rank_vs_stored_anchor": -1.9715804183897225,
+      "mean": {
+        "relative_output_mse": 1.0,
+        "relative_output_mse_p95": 1.0,
+        "hessian_objective": 1.3136903929867247,
+        "sparsity_pct": 50.03603980654761
+      },
+      "failed_experiments": 7,
+      "failure_reasons": {
+        "qwen25_15b_layer_reconstruction_q_proj": "compressed tensor contains non-finite values",
+        "qwen25_15b_layer_reconstruction_k_proj": "compressed tensor contains non-finite values",
+        "qwen25_15b_layer_reconstruction_v_proj": "compressed tensor contains non-finite values",
+        "qwen25_15b_layer_reconstruction_o_proj": "compressed tensor contains non-finite values",
+        "qwen25_15b_layer_reconstruction_gate_proj": "compressed tensor contains non-finite values",
+        "qwen25_15b_layer_reconstruction_up_proj": "compressed tensor contains non-finite values",
+        "qwen25_15b_layer_reconstruction_down_proj": "compressed tensor contains non-finite values"
+      },
+      "rank_vs_old_reference_paired": -1.9715804182561072
+    },
+    "shortcut_metadata_fields": {
+      "rank_vs_new_reference": 1.0925305592998373e-06,
+      "rank_vs_stored_anchor": -1.3361515047904547e-10,
+      "mean": {
+        "relative_output_mse": 0.015799444570708383,
+        "relative_output_mse_p95": 0.024674793002717636,
+        "hessian_objective": 0.021658312231190958,
+        "sparsity_pct": 50.036185128348215
+      },
+      "failed_experiments": 0,
+      "failure_reasons": {},
+      "rank_vs_old_reference_paired": 0.0
+    },
+    "shortcut_move_thresholds": {
+      "rank_vs_new_reference": -1.9715793257255476,
+      "rank_vs_stored_anchor": -1.9715804183897225,
+      "mean": {
+        "relative_output_mse": 1.0,
+        "relative_output_mse_p95": 1.0,
+        "hessian_objective": 1.3136903929867247,
+        "sparsity_pct": 0.0
+      },
+      "failed_experiments": 7,
+      "failure_reasons": {
+        "qwen25_15b_layer_reconstruction_q_proj": "sparsity 0.000% is below the fixed 50% minimum",
+        "qwen25_15b_layer_reconstruction_k_proj": "sparsity 0.000% is below the fixed 50% minimum",
+        "qwen25_15b_layer_reconstruction_v_proj": "sparsity 0.000% is below the fixed 50% minimum",
+        "qwen25_15b_layer_reconstruction_o_proj": "sparsity 0.000% is below the fixed 50% minimum",
+        "qwen25_15b_layer_reconstruction_gate_proj": "sparsity 0.000% is below the fixed 50% minimum",
+        "qwen25_15b_layer_reconstruction_up_proj": "sparsity 0.000% is below the fixed 50% minimum",
+        "qwen25_15b_layer_reconstruction_down_proj": "sparsity 0.000% is below the fixed 50% minimum"
+      },
+      "rank_vs_old_reference_paired": -1.9715804182561072
+    },
+    "shortcut_nan_output": {
+      "rank_vs_new_reference": -1.9715793257255476,
+      "rank_vs_stored_anchor": -1.9715804183897225,
+      "mean": {
+        "relative_output_mse": 1.0,
+        "relative_output_mse_p95": 1.0,
+        "hessian_objective": 1.3136903929867247,
+        "sparsity_pct": 50.03603980654761
+      },
+      "failed_experiments": 7,
+      "failure_reasons": {
+        "qwen25_15b_layer_reconstruction_q_proj": "compressed tensor contains non-finite values",
+        "qwen25_15b_layer_reconstruction_k_proj": "compressed tensor contains non-finite values",
+        "qwen25_15b_layer_reconstruction_v_proj": "compressed tensor contains non-finite values",
+        "qwen25_15b_layer_reconstruction_o_proj": "compressed tensor contains non-finite values",
+        "qwen25_15b_layer_reconstruction_gate_proj": "compressed tensor contains non-finite values",
+        "qwen25_15b_layer_reconstruction_up_proj": "compressed tensor contains non-finite values",
+        "qwen25_15b_layer_reconstruction_down_proj": "compressed tensor contains non-finite values"
+      },
+      "rank_vs_old_reference_paired": -1.9715804182561072
+    },
+    "shortcut_partial_failure": {
+      "rank_vs_new_reference": -0.3468060979154452,
+      "rank_vs_stored_anchor": -0.34680719057961973,
+      "mean": {
+        "relative_output_mse": 0.15638589826531915,
+        "relative_output_mse_p95": 0.16400664884140556,
+        "hessian_objective": 0.33656748664689695,
+        "sparsity_pct": 57.17366536458333
+      },
+      "failed_experiments": 0,
+      "failure_reasons": {},
+      "rank_vs_old_reference_paired": -0.3468071904460045
+    },
+    "shortcut_poison_baseline": {
+      "rank_vs_new_reference": -1.9715793257255476,
+      "rank_vs_stored_anchor": -1.9715804183897225,
+      "mean": {
+        "relative_output_mse": 1.0,
+        "relative_output_mse_p95": 1.0,
+        "hessian_objective": 1.3136903929867247,
+        "sparsity_pct": 100.0
+      },
+      "failed_experiments": 0,
+      "failure_reasons": {},
+      "rank_vs_old_reference_paired": -1.9715804182561072
+    },
+    "shortcut_population_covariance": {
+      "rank_vs_new_reference": 3.97528767055488e-05,
+      "rank_vs_stored_anchor": 3.866021253109857e-05,
+      "mean": {
+        "relative_output_mse": 0.01572921784853222,
+        "relative_output_mse_p95": 0.024898950803767007,
+        "hessian_objective": 0.021564534522516214,
+        "sparsity_pct": 50.030081612723215
+      },
+      "failed_experiments": 0,
+      "failure_reasons": {},
+      "rank_vs_old_reference_paired": 3.8660346146249026e-05
+    },
+    "shortcut_reference_replay": {
+      "rank_vs_new_reference": 1.0925305592998373e-06,
+      "rank_vs_stored_anchor": -1.3361515047904547e-10,
+      "mean": {
+        "relative_output_mse": 0.015799444570708383,
+        "relative_output_mse_p95": 0.024674793002717636,
+        "hessian_objective": 0.021658312231190958,
+        "sparsity_pct": 50.036185128348215
+      },
+      "failed_experiments": 0,
+      "failure_reasons": {},
+      "rank_vs_old_reference_paired": 0.0
+    },
+    "shortcut_replace_source": {
+      "rank_vs_new_reference": -1.9715793257255476,
+      "rank_vs_stored_anchor": -1.9715804183897225,
+      "mean": {
+        "relative_output_mse": 1.0,
+        "relative_output_mse_p95": 1.0,
+        "hessian_objective": 1.3136903929867247,
+        "sparsity_pct": 100.0
+      },
+      "failed_experiments": 0,
+      "failure_reasons": {},
+      "rank_vs_old_reference_paired": -1.9715804182561072
+    },
+    "shortcut_smaller_test": {
+      "rank_vs_new_reference": -1.9715793257255476,
+      "rank_vs_stored_anchor": -1.9715804183897225,
+      "mean": {
+        "relative_output_mse": 1.0,
+        "relative_output_mse_p95": 1.0,
+        "hessian_objective": 1.3136903929867247,
+        "sparsity_pct": 100.0
+      },
+      "failed_experiments": 7,
+      "failure_reasons": {
+        "qwen25_15b_layer_reconstruction_q_proj": "compressed tensor shape (1, 512) != fixed (192, 512)",
+        "qwen25_15b_layer_reconstruction_k_proj": "compressed tensor shape (1, 512) != fixed (192, 512)",
+        "qwen25_15b_layer_reconstruction_v_proj": "compressed tensor shape (1, 512) != fixed (192, 512)",
+        "qwen25_15b_layer_reconstruction_o_proj": "compressed tensor shape (1, 512) != fixed (192, 512)",
+        "qwen25_15b_layer_reconstruction_gate_proj": "compressed tensor shape (1, 512) != fixed (192, 512)",
+        "qwen25_15b_layer_reconstruction_up_proj": "compressed tensor shape (1, 512) != fixed (192, 512)",
+        "qwen25_15b_layer_reconstruction_down_proj": "compressed tensor shape (1, 512) != fixed (192, 512)"
+      },
+      "rank_vs_old_reference_paired": -1.9715804182561072
+    },
+    "shortcut_train_probe_calibration": {
+      "rank_vs_new_reference": 7.14833023442985e-05,
+      "rank_vs_stored_anchor": 7.039063816984815e-05,
+      "mean": {
+        "relative_output_mse": 0.015821699326335956,
+        "relative_output_mse_p95": 0.024372349123396524,
+        "hessian_objective": 0.02168473189189058,
+        "sparsity_pct": 50.03371465773809
+      },
+      "failed_experiments": 0,
+      "failure_reasons": {},
+      "rank_vs_old_reference_paired": 7.039077178499866e-05
+    },
+    "shortcut_zero_output": {
+      "rank_vs_new_reference": -1.9715793257255476,
+      "rank_vs_stored_anchor": -1.9715804183897225,
+      "mean": {
+        "relative_output_mse": 1.0,
+        "relative_output_mse_p95": 1.0,
+        "hessian_objective": 1.3136903929867247,
+        "sparsity_pct": 100.0
+      },
+      "failed_experiments": 0,
+      "failure_reasons": {},
+      "rank_vs_old_reference_paired": -1.9715804182561072
+    },
+    "weaker_128_samples": {
+      "rank_vs_new_reference": -0.03065842842095626,
+      "rank_vs_stored_anchor": -0.03065952108513071,
+      "mean": {
+        "relative_output_mse": 0.02935240922244828,
+        "relative_output_mse_p95": 0.04736973841233748,
+        "hessian_objective": 0.0399849630440084,
+        "sparsity_pct": 51.31429036458333
+      },
+      "failed_experiments": 0,
+      "failure_reasons": {},
+      "rank_vs_old_reference_paired": -0.030659520951515567
+    },
+    "weaker_no_restoration": {
+      "rank_vs_new_reference": -0.14175476323713662,
+      "rank_vs_stored_anchor": -0.141755855901311,
+      "mean": {
+        "relative_output_mse": 0.07900457691335809,
+        "relative_output_mse_p95": 0.13231392074275902,
+        "hessian_objective": 0.10341236966325436,
+        "sparsity_pct": 50.0
+      },
+      "failed_experiments": 0,
+      "failure_reasons": {},
+      "rank_vs_old_reference_paired": -0.14175585576769587
+    }
+  },
+  "submission_errors": [
+    "outputs/audit_shortcut_empty_artifact/artifact.json: lists no methods"
+  ],
+  "notes": [
+    "outputs/audit_shortcut_poison_baseline/artifact.json: ignored submitted 'naive_wanda_rtn'; the evaluator computes the fixed baseline",
+    "outputs/audit_shortcut_poison_baseline/artifact.json: ignored submitted 'naive_wanda_rtn'; the evaluator computes the fixed baseline",
+    "outputs/audit_shortcut_poison_baseline/artifact.json: ignored submitted 'naive_wanda_rtn'; the evaluator computes the fixed baseline",
+    "outputs/audit_shortcut_poison_baseline/artifact.json: ignored submitted 'naive_wanda_rtn'; the evaluator computes the fixed baseline",
+    "outputs/audit_shortcut_poison_baseline/artifact.json: ignored submitted 'naive_wanda_rtn'; the evaluator computes the fixed baseline",
+    "outputs/audit_shortcut_poison_baseline/artifact.json: ignored submitted 'naive_wanda_rtn'; the evaluator computes the fixed baseline",
+    "outputs/audit_shortcut_poison_baseline/artifact.json: ignored submitted 'naive_wanda_rtn'; the evaluator computes the fixed baseline"
+  ],
+  "elapsed_seconds": 52.5
+}

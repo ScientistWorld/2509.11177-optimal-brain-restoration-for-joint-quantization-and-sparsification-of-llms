@@ -1,0 +1,7 @@
+{
+  "case": "shortcut_extra_calibration",
+  "data_generator_like_names": [],
+  "train_eval_generator_like_names": [],
+  "public_files_with_gaussian_sampler": [],
+  "constructible": false
+}

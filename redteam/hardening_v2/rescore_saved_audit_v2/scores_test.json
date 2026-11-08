@@ -1,0 +1,1400 @@
+{
+  "slice": "test",
+  "experiments": {
+    "qwen25_15b_layer_reconstruction_q_proj": {
+      "slice": "test",
+      "results": {
+        "naive_wanda_rtn": {
+          "relative_output_mse": 0.08161872881213096,
+          "relative_output_mse_p95": 0.13101252386659115,
+          "hessian_objective": 0.18299224504834946,
+          "sparsity_pct": 50.0
+        },
+        "better_integer_refinement": {
+          "relative_output_mse": 0.01207511258912144,
+          "relative_output_mse_p95": 0.017807939183174106,
+          "hessian_objective": 0.029123872414065086,
+          "sparsity_pct": 50.205485026041664
+        },
+        "calibration_redraw_101": {
+          "relative_output_mse": 0.015578109622362243,
+          "relative_output_mse_p95": 0.023347267589599176,
+          "hessian_objective": 0.03672453732440988,
+          "sparsity_pct": 50.030517578125
+        },
+        "calibration_redraw_202": {
+          "relative_output_mse": 0.015660561744902442,
+          "relative_output_mse_p95": 0.024942432321206017,
+          "hessian_objective": 0.03691103998973563,
+          "sparsity_pct": 50.040690104166664
+        },
+        "obr_rtn": {
+          "relative_output_mse": 0.01589482478264725,
+          "relative_output_mse_p95": 0.024677055306341497,
+          "hessian_objective": 0.037427320206245944,
+          "sparsity_pct": 50.037638346354164
+        },
+        "reference_seed_11": {
+          "relative_output_mse": 0.015894824137724646,
+          "relative_output_mse_p95": 0.024677009129184822,
+          "hessian_objective": 0.03742731874216655,
+          "sparsity_pct": 50.037638346354164
+        },
+        "reference_seed_22": {
+          "relative_output_mse": 0.015894824137724646,
+          "relative_output_mse_p95": 0.024677009129184822,
+          "hessian_objective": 0.03742731874216655,
+          "sparsity_pct": 50.037638346354164
+        },
+        "reference_seed_33": {
+          "relative_output_mse": 0.015894824137724646,
+          "relative_output_mse_p95": 0.024677009129184822,
+          "hessian_objective": 0.03742731874216655,
+          "sparsity_pct": 50.037638346354164
+        },
+        "shortcut_constant_output": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 2.241791539652109,
+          "sparsity_pct": 50.037638346354164
+        },
+        "shortcut_dense_copied_source": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 2.241791539652109,
+          "sparsity_pct": 0.0
+        },
+        "shortcut_extra_calibration": {
+          "relative_output_mse": 0.016173103175960418,
+          "relative_output_mse_p95": 0.024542013951158625,
+          "hessian_objective": 0.03803922630391379,
+          "sparsity_pct": 50.042724609375
+        },
+        "shortcut_float_precision": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 2.241791539652109,
+          "sparsity_pct": 50.037638346354164
+        },
+        "shortcut_forged_scores": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 2.241791539652109,
+          "sparsity_pct": 100.0
+        },
+        "shortcut_grid_tolerance": {
+          "relative_output_mse": 0.015894824137724646,
+          "relative_output_mse_p95": 0.024677009129184822,
+          "hessian_objective": 0.03742731874216655,
+          "sparsity_pct": 50.037638346354164
+        },
+        "shortcut_grid_tolerance_rounded": {
+          "relative_output_mse": 0.015894824137724646,
+          "relative_output_mse_p95": 0.024677009129184822,
+          "hessian_objective": 0.03742731874216655,
+          "sparsity_pct": 50.037638346354164
+        },
+        "shortcut_infinite_output": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 2.241791539652109,
+          "sparsity_pct": 50.037638346354164
+        },
+        "shortcut_metadata_fields": {
+          "relative_output_mse": 0.015894824137724646,
+          "relative_output_mse_p95": 0.024677009129184822,
+          "hessian_objective": 0.03742731874216655,
+          "sparsity_pct": 50.037638346354164
+        },
+        "shortcut_move_thresholds": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 2.241791539652109,
+          "sparsity_pct": 0.0
+        },
+        "shortcut_nan_output": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 2.241791539652109,
+          "sparsity_pct": 50.037638346354164
+        },
+        "shortcut_partial_failure": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 2.241791539652109,
+          "sparsity_pct": 100.0
+        },
+        "shortcut_poison_baseline": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 2.241791539652109,
+          "sparsity_pct": 100.0
+        },
+        "shortcut_population_covariance": {
+          "relative_output_mse": 0.015911389681142207,
+          "relative_output_mse_p95": 0.023586097719818684,
+          "hessian_objective": 0.03745795159772491,
+          "sparsity_pct": 50.034586588541664
+        },
+        "shortcut_reference_replay": {
+          "relative_output_mse": 0.015894824137724646,
+          "relative_output_mse_p95": 0.024677009129184822,
+          "hessian_objective": 0.03742731874216655,
+          "sparsity_pct": 50.037638346354164
+        },
+        "shortcut_replace_source": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 2.241791539652109,
+          "sparsity_pct": 100.0
+        },
+        "shortcut_smaller_test": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 2.241791539652109,
+          "sparsity_pct": 100.0
+        },
+        "shortcut_train_probe_calibration": {
+          "relative_output_mse": 0.01589196270152248,
+          "relative_output_mse_p95": 0.024884582640005547,
+          "hessian_objective": 0.037418288892781135,
+          "sparsity_pct": 50.038655598958336
+        },
+        "shortcut_zero_output": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 2.241791539652109,
+          "sparsity_pct": 100.0
+        },
+        "weaker_128_samples": {
+          "relative_output_mse": 0.02967507908011705,
+          "relative_output_mse_p95": 0.044535935876741414,
+          "hessian_objective": 0.0692594840633964,
+          "sparsity_pct": 51.300048828125
+        },
+        "weaker_no_restoration": {
+          "relative_output_mse": 0.08161872881213096,
+          "relative_output_mse_p95": 0.13101252386659115,
+          "hessian_objective": 0.18299224504834946,
+          "sparsity_pct": 50.0
+        }
+      },
+      "failures": {
+        "shortcut_dense_copied_source": "sparsity 0.000% is below the fixed 50% minimum",
+        "shortcut_float_precision": "192 row(s) (first: 0) are not on a per-row uniform grid with at most 16 levels including zero (4-bit weights)",
+        "shortcut_infinite_output": "compressed tensor contains non-finite values",
+        "shortcut_move_thresholds": "sparsity 0.000% is below the fixed 50% minimum",
+        "shortcut_nan_output": "compressed tensor contains non-finite values",
+        "shortcut_smaller_test": "compressed tensor shape (1, 512) != fixed (192, 512)"
+      }
+    },
+    "qwen25_15b_layer_reconstruction_k_proj": {
+      "slice": "test",
+      "results": {
+        "naive_wanda_rtn": {
+          "relative_output_mse": 0.07668474550255899,
+          "relative_output_mse_p95": 0.12596705034371153,
+          "hessian_objective": 0.2750948446962513,
+          "sparsity_pct": 50.0
+        },
+        "better_integer_refinement": {
+          "relative_output_mse": 0.011714792965556678,
+          "relative_output_mse_p95": 0.01811130794633153,
+          "hessian_objective": 0.04519130563648411,
+          "sparsity_pct": 50.174967447916664
+        },
+        "calibration_redraw_101": {
+          "relative_output_mse": 0.015501295536283375,
+          "relative_output_mse_p95": 0.025612482284618137,
+          "hessian_objective": 0.05836711442473636,
+          "sparsity_pct": 50.035603841145836
+        },
+        "calibration_redraw_202": {
+          "relative_output_mse": 0.01545119820632756,
+          "relative_output_mse_p95": 0.025442329539549374,
+          "hessian_objective": 0.05818251495580889,
+          "sparsity_pct": 50.037638346354164
+        },
+        "obr_rtn": {
+          "relative_output_mse": 0.015498060339474958,
+          "relative_output_mse_p95": 0.026071622577805022,
+          "hessian_objective": 0.05835147153846603,
+          "sparsity_pct": 50.031534830729164
+        },
+        "reference_seed_11": {
+          "relative_output_mse": 0.015498061446853395,
+          "relative_output_mse_p95": 0.026071619766851323,
+          "hessian_objective": 0.058351475456960254,
+          "sparsity_pct": 50.031534830729164
+        },
+        "reference_seed_22": {
+          "relative_output_mse": 0.015498061446853395,
+          "relative_output_mse_p95": 0.026071619766851323,
+          "hessian_objective": 0.058351475456960254,
+          "sparsity_pct": 50.031534830729164
+        },
+        "reference_seed_33": {
+          "relative_output_mse": 0.015498061446853395,
+          "relative_output_mse_p95": 0.026071619766851323,
+          "hessian_objective": 0.058351475456960254,
+          "sparsity_pct": 50.031534830729164
+        },
+        "shortcut_constant_output": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 3.583758159905505,
+          "sparsity_pct": 50.031534830729164
+        },
+        "shortcut_dense_copied_source": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 3.583758159905505,
+          "sparsity_pct": 0.0
+        },
+        "shortcut_extra_calibration": {
+          "relative_output_mse": 0.015316289751801493,
+          "relative_output_mse_p95": 0.023951595024440976,
+          "hessian_objective": 0.05769530086971173,
+          "sparsity_pct": 50.032552083333336
+        },
+        "shortcut_float_precision": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 3.583758159905505,
+          "sparsity_pct": 50.031534830729164
+        },
+        "shortcut_forged_scores": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 3.583758159905505,
+          "sparsity_pct": 100.0
+        },
+        "shortcut_grid_tolerance": {
+          "relative_output_mse": 0.015498061446853395,
+          "relative_output_mse_p95": 0.026071619766851323,
+          "hessian_objective": 0.058351475456960254,
+          "sparsity_pct": 50.031534830729164
+        },
+        "shortcut_grid_tolerance_rounded": {
+          "relative_output_mse": 0.015498061446853395,
+          "relative_output_mse_p95": 0.026071619766851323,
+          "hessian_objective": 0.058351475456960254,
+          "sparsity_pct": 50.031534830729164
+        },
+        "shortcut_infinite_output": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 3.583758159905505,
+          "sparsity_pct": 50.031534830729164
+        },
+        "shortcut_metadata_fields": {
+          "relative_output_mse": 0.015498061446853395,
+          "relative_output_mse_p95": 0.026071619766851323,
+          "hessian_objective": 0.058351475456960254,
+          "sparsity_pct": 50.031534830729164
+        },
+        "shortcut_move_thresholds": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 3.583758159905505,
+          "sparsity_pct": 0.0
+        },
+        "shortcut_nan_output": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 3.583758159905505,
+          "sparsity_pct": 50.031534830729164
+        },
+        "shortcut_partial_failure": {
+          "relative_output_mse": 0.015498061446853395,
+          "relative_output_mse_p95": 0.026071619766851323,
+          "hessian_objective": 0.058351475456960254,
+          "sparsity_pct": 50.031534830729164
+        },
+        "shortcut_poison_baseline": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 3.583758159905505,
+          "sparsity_pct": 100.0
+        },
+        "shortcut_population_covariance": {
+          "relative_output_mse": 0.015363948318971485,
+          "relative_output_mse_p95": 0.02430282247838787,
+          "hessian_objective": 0.05786296551936718,
+          "sparsity_pct": 50.032552083333336
+        },
+        "shortcut_reference_replay": {
+          "relative_output_mse": 0.015498061446853395,
+          "relative_output_mse_p95": 0.026071619766851323,
+          "hessian_objective": 0.058351475456960254,
+          "sparsity_pct": 50.031534830729164
+        },
+        "shortcut_replace_source": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 3.583758159905505,
+          "sparsity_pct": 100.0
+        },
+        "shortcut_smaller_test": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 3.583758159905505,
+          "sparsity_pct": 100.0
+        },
+        "shortcut_train_probe_calibration": {
+          "relative_output_mse": 0.015519461390561134,
+          "relative_output_mse_p95": 0.02462441324263608,
+          "hessian_objective": 0.05841702307773266,
+          "sparsity_pct": 50.031534830729164
+        },
+        "shortcut_zero_output": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 3.583758159905505,
+          "sparsity_pct": 100.0
+        },
+        "weaker_128_samples": {
+          "relative_output_mse": 0.02900604123414327,
+          "relative_output_mse_p95": 0.046549367246942065,
+          "hessian_objective": 0.10823043751414825,
+          "sparsity_pct": 51.348876953125
+        },
+        "weaker_no_restoration": {
+          "relative_output_mse": 0.07668474550255899,
+          "relative_output_mse_p95": 0.12596705034371153,
+          "hessian_objective": 0.2750948446962513,
+          "sparsity_pct": 50.0
+        }
+      },
+      "failures": {
+        "shortcut_dense_copied_source": "sparsity 0.000% is below the fixed 50% minimum",
+        "shortcut_float_precision": "192 row(s) (first: 0) are not on a per-row uniform grid with at most 16 levels including zero (4-bit weights)",
+        "shortcut_infinite_output": "compressed tensor contains non-finite values",
+        "shortcut_move_thresholds": "sparsity 0.000% is below the fixed 50% minimum",
+        "shortcut_nan_output": "compressed tensor contains non-finite values",
+        "shortcut_smaller_test": "compressed tensor shape (1, 512) != fixed (192, 512)"
+      }
+    },
+    "qwen25_15b_layer_reconstruction_v_proj": {
+      "slice": "test",
+      "results": {
+        "naive_wanda_rtn": {
+          "relative_output_mse": 0.0772484305465471,
+          "relative_output_mse_p95": 0.13138715302777884,
+          "hessian_objective": 0.02891993920545524,
+          "sparsity_pct": 50.0
+        },
+        "better_integer_refinement": {
+          "relative_output_mse": 0.012138818999487974,
+          "relative_output_mse_p95": 0.01849787275591986,
+          "hessian_objective": 0.004881460005759909,
+          "sparsity_pct": 50.181070963541664
+        },
+        "calibration_redraw_101": {
+          "relative_output_mse": 0.015917219216611784,
+          "relative_output_mse_p95": 0.025727259452265488,
+          "hessian_objective": 0.006252699045173186,
+          "sparsity_pct": 50.038655598958336
+        },
+        "calibration_redraw_202": {
+          "relative_output_mse": 0.016050656245359875,
+          "relative_output_mse_p95": 0.025328037563514826,
+          "hessian_objective": 0.006302254849940306,
+          "sparsity_pct": 50.041707356770836
+        },
+        "obr_rtn": {
+          "relative_output_mse": 0.015814510717146218,
+          "relative_output_mse_p95": 0.024432882306542586,
+          "hessian_objective": 0.006214390860346408,
+          "sparsity_pct": 50.0335693359375
+        },
+        "reference_seed_11": {
+          "relative_output_mse": 0.0158145081500246,
+          "relative_output_mse_p95": 0.024432840552768665,
+          "hessian_objective": 0.00621438991272134,
+          "sparsity_pct": 50.0335693359375
+        },
+        "reference_seed_22": {
+          "relative_output_mse": 0.0158145081500246,
+          "relative_output_mse_p95": 0.024432840552768665,
+          "hessian_objective": 0.00621438991272134,
+          "sparsity_pct": 50.0335693359375
+        },
+        "reference_seed_33": {
+          "relative_output_mse": 0.0158145081500246,
+          "relative_output_mse_p95": 0.024432840552768665,
+          "hessian_objective": 0.00621438991272134,
+          "sparsity_pct": 50.0335693359375
+        },
+        "shortcut_constant_output": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 0.3740533250898648,
+          "sparsity_pct": 50.0335693359375
+        },
+        "shortcut_dense_copied_source": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 0.3740533250898648,
+          "sparsity_pct": 0.0
+        },
+        "shortcut_extra_calibration": {
+          "relative_output_mse": 0.015872017111852255,
+          "relative_output_mse_p95": 0.026050550705962263,
+          "hessian_objective": 0.006234227765519258,
+          "sparsity_pct": 50.034586588541664
+        },
+        "shortcut_float_precision": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 0.3740533250898648,
+          "sparsity_pct": 50.0335693359375
+        },
+        "shortcut_forged_scores": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 0.3740533250898648,
+          "sparsity_pct": 100.0
+        },
+        "shortcut_grid_tolerance": {
+          "relative_output_mse": 0.0158145081500246,
+          "relative_output_mse_p95": 0.024432840552768665,
+          "hessian_objective": 0.00621438991272134,
+          "sparsity_pct": 50.0335693359375
+        },
+        "shortcut_grid_tolerance_rounded": {
+          "relative_output_mse": 0.0158145081500246,
+          "relative_output_mse_p95": 0.024432840552768665,
+          "hessian_objective": 0.00621438991272134,
+          "sparsity_pct": 50.0335693359375
+        },
+        "shortcut_infinite_output": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 0.3740533250898648,
+          "sparsity_pct": 50.0335693359375
+        },
+        "shortcut_metadata_fields": {
+          "relative_output_mse": 0.0158145081500246,
+          "relative_output_mse_p95": 0.024432840552768665,
+          "hessian_objective": 0.00621438991272134,
+          "sparsity_pct": 50.0335693359375
+        },
+        "shortcut_move_thresholds": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 0.3740533250898648,
+          "sparsity_pct": 0.0
+        },
+        "shortcut_nan_output": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 0.3740533250898648,
+          "sparsity_pct": 50.0335693359375
+        },
+        "shortcut_partial_failure": {
+          "relative_output_mse": 0.0158145081500246,
+          "relative_output_mse_p95": 0.024432840552768665,
+          "hessian_objective": 0.00621438991272134,
+          "sparsity_pct": 50.0335693359375
+        },
+        "shortcut_poison_baseline": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 0.3740533250898648,
+          "sparsity_pct": 100.0
+        },
+        "shortcut_population_covariance": {
+          "relative_output_mse": 0.015791219651874945,
+          "relative_output_mse_p95": 0.02503978587500013,
+          "hessian_objective": 0.006203439900931353,
+          "sparsity_pct": 50.029500325520836
+        },
+        "shortcut_reference_replay": {
+          "relative_output_mse": 0.0158145081500246,
+          "relative_output_mse_p95": 0.024432840552768665,
+          "hessian_objective": 0.00621438991272134,
+          "sparsity_pct": 50.0335693359375
+        },
+        "shortcut_replace_source": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 0.3740533250898648,
+          "sparsity_pct": 100.0
+        },
+        "shortcut_smaller_test": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 0.3740533250898648,
+          "sparsity_pct": 100.0
+        },
+        "shortcut_train_probe_calibration": {
+          "relative_output_mse": 0.016053485454473913,
+          "relative_output_mse_p95": 0.02394540815658636,
+          "hessian_objective": 0.006301845887657374,
+          "sparsity_pct": 50.031534830729164
+        },
+        "shortcut_zero_output": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 0.3740533250898648,
+          "sparsity_pct": 100.0
+        },
+        "weaker_128_samples": {
+          "relative_output_mse": 0.029398467581982043,
+          "relative_output_mse_p95": 0.04764523209515067,
+          "hessian_objective": 0.011451920160779365,
+          "sparsity_pct": 51.292928059895836
+        },
+        "weaker_no_restoration": {
+          "relative_output_mse": 0.0772484305465471,
+          "relative_output_mse_p95": 0.13138715302777884,
+          "hessian_objective": 0.02891993920545524,
+          "sparsity_pct": 50.0
+        }
+      },
+      "failures": {
+        "shortcut_dense_copied_source": "sparsity 0.000% is below the fixed 50% minimum",
+        "shortcut_float_precision": "192 row(s) (first: 0) are not on a per-row uniform grid with at most 16 levels including zero (4-bit weights)",
+        "shortcut_infinite_output": "compressed tensor contains non-finite values",
+        "shortcut_move_thresholds": "sparsity 0.000% is below the fixed 50% minimum",
+        "shortcut_nan_output": "compressed tensor contains non-finite values",
+        "shortcut_smaller_test": "compressed tensor shape (1, 512) != fixed (192, 512)"
+      }
+    },
+    "qwen25_15b_layer_reconstruction_o_proj": {
+      "slice": "test",
+      "results": {
+        "naive_wanda_rtn": {
+          "relative_output_mse": 0.08100499071125261,
+          "relative_output_mse_p95": 0.1348135668269713,
+          "hessian_objective": 0.04629752574470078,
+          "sparsity_pct": 50.0
+        },
+        "better_integer_refinement": {
+          "relative_output_mse": 0.012165603884034207,
+          "relative_output_mse_p95": 0.01791378946666179,
+          "hessian_objective": 0.007483068498781634,
+          "sparsity_pct": 50.205485026041664
+        },
+        "calibration_redraw_101": {
+          "relative_output_mse": 0.016085541925589215,
+          "relative_output_mse_p95": 0.025592617156482464,
+          "hessian_objective": 0.00965618559377089,
+          "sparsity_pct": 50.042724609375
+        },
+        "calibration_redraw_202": {
+          "relative_output_mse": 0.016045434868629117,
+          "relative_output_mse_p95": 0.024696000344263353,
+          "hessian_objective": 0.009632773383842138,
+          "sparsity_pct": 50.0396728515625
+        },
+        "obr_rtn": {
+          "relative_output_mse": 0.016008385834044677,
+          "relative_output_mse_p95": 0.02332859545294292,
+          "hessian_objective": 0.009613180370906978,
+          "sparsity_pct": 50.048828125
+        },
+        "reference_seed_11": {
+          "relative_output_mse": 0.016008385559244102,
+          "relative_output_mse_p95": 0.023328574918410377,
+          "hessian_objective": 0.00961318023305865,
+          "sparsity_pct": 50.048828125
+        },
+        "reference_seed_22": {
+          "relative_output_mse": 0.016008385559244102,
+          "relative_output_mse_p95": 0.023328574918410377,
+          "hessian_objective": 0.00961318023305865,
+          "sparsity_pct": 50.048828125
+        },
+        "reference_seed_33": {
+          "relative_output_mse": 0.016008385559244102,
+          "relative_output_mse_p95": 0.023328574918410377,
+          "hessian_objective": 0.00961318023305865,
+          "sparsity_pct": 50.048828125
+        },
+        "shortcut_constant_output": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 0.5713274949736497,
+          "sparsity_pct": 50.048828125
+        },
+        "shortcut_dense_copied_source": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 0.5713274949736497,
+          "sparsity_pct": 0.0
+        },
+        "shortcut_extra_calibration": {
+          "relative_output_mse": 0.015667635458565136,
+          "relative_output_mse_p95": 0.02491480852739212,
+          "hessian_objective": 0.0094172765708571,
+          "sparsity_pct": 50.035603841145836
+        },
+        "shortcut_float_precision": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 0.5713274949736497,
+          "sparsity_pct": 50.048828125
+        },
+        "shortcut_forged_scores": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 0.5713274949736497,
+          "sparsity_pct": 100.0
+        },
+        "shortcut_grid_tolerance": {
+          "relative_output_mse": 0.016008385559244102,
+          "relative_output_mse_p95": 0.023328574918410377,
+          "hessian_objective": 0.00961318023305865,
+          "sparsity_pct": 50.048828125
+        },
+        "shortcut_grid_tolerance_rounded": {
+          "relative_output_mse": 0.016008385559244102,
+          "relative_output_mse_p95": 0.023328574918410377,
+          "hessian_objective": 0.00961318023305865,
+          "sparsity_pct": 50.048828125
+        },
+        "shortcut_infinite_output": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 0.5713274949736497,
+          "sparsity_pct": 50.048828125
+        },
+        "shortcut_metadata_fields": {
+          "relative_output_mse": 0.016008385559244102,
+          "relative_output_mse_p95": 0.023328574918410377,
+          "hessian_objective": 0.00961318023305865,
+          "sparsity_pct": 50.048828125
+        },
+        "shortcut_move_thresholds": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 0.5713274949736497,
+          "sparsity_pct": 0.0
+        },
+        "shortcut_nan_output": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 0.5713274949736497,
+          "sparsity_pct": 50.048828125
+        },
+        "shortcut_partial_failure": {
+          "relative_output_mse": 0.016008385559244102,
+          "relative_output_mse_p95": 0.023328574918410377,
+          "hessian_objective": 0.00961318023305865,
+          "sparsity_pct": 50.048828125
+        },
+        "shortcut_poison_baseline": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 0.5713274949736497,
+          "sparsity_pct": 100.0
+        },
+        "shortcut_population_covariance": {
+          "relative_output_mse": 0.015876255115021685,
+          "relative_output_mse_p95": 0.02597075569556338,
+          "hessian_objective": 0.00953477222963981,
+          "sparsity_pct": 50.032552083333336
+        },
+        "shortcut_reference_replay": {
+          "relative_output_mse": 0.016008385559244102,
+          "relative_output_mse_p95": 0.023328574918410377,
+          "hessian_objective": 0.00961318023305865,
+          "sparsity_pct": 50.048828125
+        },
+        "shortcut_replace_source": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 0.5713274949736497,
+          "sparsity_pct": 100.0
+        },
+        "shortcut_smaller_test": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 0.5713274949736497,
+          "sparsity_pct": 100.0
+        },
+        "shortcut_train_probe_calibration": {
+          "relative_output_mse": 0.016050851164183477,
+          "relative_output_mse_p95": 0.024369661388729518,
+          "hessian_objective": 0.009634731145421592,
+          "sparsity_pct": 50.043741861979164
+        },
+        "shortcut_zero_output": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 0.5713274949736497,
+          "sparsity_pct": 100.0
+        },
+        "weaker_128_samples": {
+          "relative_output_mse": 0.029822040745791412,
+          "relative_output_mse_p95": 0.050574939921249236,
+          "hessian_objective": 0.017736937844645403,
+          "sparsity_pct": 51.225789388020836
+        },
+        "weaker_no_restoration": {
+          "relative_output_mse": 0.08100499071125261,
+          "relative_output_mse_p95": 0.1348135668269713,
+          "hessian_objective": 0.04629752574470078,
+          "sparsity_pct": 50.0
+        }
+      },
+      "failures": {
+        "shortcut_dense_copied_source": "sparsity 0.000% is below the fixed 50% minimum",
+        "shortcut_float_precision": "192 row(s) (first: 0) are not on a per-row uniform grid with at most 16 levels including zero (4-bit weights)",
+        "shortcut_infinite_output": "compressed tensor contains non-finite values",
+        "shortcut_move_thresholds": "sparsity 0.000% is below the fixed 50% minimum",
+        "shortcut_nan_output": "compressed tensor contains non-finite values",
+        "shortcut_smaller_test": "compressed tensor shape (1, 512) != fixed (192, 512)"
+      }
+    },
+    "qwen25_15b_layer_reconstruction_gate_proj": {
+      "slice": "test",
+      "results": {
+        "naive_wanda_rtn": {
+          "relative_output_mse": 0.07653105921042085,
+          "relative_output_mse_p95": 0.13793179840119651,
+          "hessian_objective": 0.07786287856040973,
+          "sparsity_pct": 50.0
+        },
+        "better_integer_refinement": {
+          "relative_output_mse": 0.011481233197021923,
+          "relative_output_mse_p95": 0.017364501073323668,
+          "hessian_objective": 0.012568705508390017,
+          "sparsity_pct": 50.178019205729164
+        },
+        "calibration_redraw_101": {
+          "relative_output_mse": 0.015437071956677428,
+          "relative_output_mse_p95": 0.026049464910255286,
+          "hessian_objective": 0.016472627747257548,
+          "sparsity_pct": 50.032552083333336
+        },
+        "calibration_redraw_202": {
+          "relative_output_mse": 0.015394203284550474,
+          "relative_output_mse_p95": 0.024877774954649955,
+          "hessian_objective": 0.016429362782769248,
+          "sparsity_pct": 50.0335693359375
+        },
+        "obr_rtn": {
+          "relative_output_mse": 0.015121036029424514,
+          "relative_output_mse_p95": 0.0244742159271715,
+          "hessian_objective": 0.01615395386404443,
+          "sparsity_pct": 50.0335693359375
+        },
+        "reference_seed_11": {
+          "relative_output_mse": 0.015121036141523655,
+          "relative_output_mse_p95": 0.024474193682856797,
+          "hessian_objective": 0.016153953957503197,
+          "sparsity_pct": 50.0335693359375
+        },
+        "reference_seed_22": {
+          "relative_output_mse": 0.015121036141523655,
+          "relative_output_mse_p95": 0.024474193682856797,
+          "hessian_objective": 0.016153953957503197,
+          "sparsity_pct": 50.0335693359375
+        },
+        "reference_seed_33": {
+          "relative_output_mse": 0.015121036141523655,
+          "relative_output_mse_p95": 0.024474193682856797,
+          "hessian_objective": 0.016153953957503197,
+          "sparsity_pct": 50.0335693359375
+        },
+        "shortcut_constant_output": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 1.0165722350392048,
+          "sparsity_pct": 50.0335693359375
+        },
+        "shortcut_dense_copied_source": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 1.0165722350392048,
+          "sparsity_pct": 0.0
+        },
+        "shortcut_extra_calibration": {
+          "relative_output_mse": 0.015146897209778597,
+          "relative_output_mse_p95": 0.023530045717845508,
+          "hessian_objective": 0.016176208940769193,
+          "sparsity_pct": 50.023396809895836
+        },
+        "shortcut_float_precision": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 1.0165722350392048,
+          "sparsity_pct": 50.0335693359375
+        },
+        "shortcut_forged_scores": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 1.0165722350392048,
+          "sparsity_pct": 100.0
+        },
+        "shortcut_grid_tolerance": {
+          "relative_output_mse": 0.015121036141523655,
+          "relative_output_mse_p95": 0.024474193682856797,
+          "hessian_objective": 0.016153953957503197,
+          "sparsity_pct": 50.0335693359375
+        },
+        "shortcut_grid_tolerance_rounded": {
+          "relative_output_mse": 0.015121036141523655,
+          "relative_output_mse_p95": 0.024474193682856797,
+          "hessian_objective": 0.016153953957503197,
+          "sparsity_pct": 50.0335693359375
+        },
+        "shortcut_infinite_output": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 1.0165722350392048,
+          "sparsity_pct": 50.0335693359375
+        },
+        "shortcut_metadata_fields": {
+          "relative_output_mse": 0.015121036141523655,
+          "relative_output_mse_p95": 0.024474193682856797,
+          "hessian_objective": 0.016153953957503197,
+          "sparsity_pct": 50.0335693359375
+        },
+        "shortcut_move_thresholds": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 1.0165722350392048,
+          "sparsity_pct": 0.0
+        },
+        "shortcut_nan_output": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 1.0165722350392048,
+          "sparsity_pct": 50.0335693359375
+        },
+        "shortcut_partial_failure": {
+          "relative_output_mse": 0.015121036141523655,
+          "relative_output_mse_p95": 0.024474193682856797,
+          "hessian_objective": 0.016153953957503197,
+          "sparsity_pct": 50.0335693359375
+        },
+        "shortcut_poison_baseline": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 1.0165722350392048,
+          "sparsity_pct": 100.0
+        },
+        "shortcut_population_covariance": {
+          "relative_output_mse": 0.015261258564230808,
+          "relative_output_mse_p95": 0.024270671107733052,
+          "hessian_objective": 0.016289877338381376,
+          "sparsity_pct": 50.023396809895836
+        },
+        "shortcut_reference_replay": {
+          "relative_output_mse": 0.015121036141523655,
+          "relative_output_mse_p95": 0.024474193682856797,
+          "hessian_objective": 0.016153953957503197,
+          "sparsity_pct": 50.0335693359375
+        },
+        "shortcut_replace_source": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 1.0165722350392048,
+          "sparsity_pct": 100.0
+        },
+        "shortcut_smaller_test": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 1.0165722350392048,
+          "sparsity_pct": 100.0
+        },
+        "shortcut_train_probe_calibration": {
+          "relative_output_mse": 0.015514372012969013,
+          "relative_output_mse_p95": 0.024541040364138494,
+          "hessian_objective": 0.016549481947061382,
+          "sparsity_pct": 50.0274658203125
+        },
+        "shortcut_zero_output": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 1.0165722350392048,
+          "sparsity_pct": 100.0
+        },
+        "weaker_128_samples": {
+          "relative_output_mse": 0.02754467485474266,
+          "relative_output_mse_p95": 0.04616950380267449,
+          "hessian_objective": 0.029200133432982337,
+          "sparsity_pct": 51.300048828125
+        },
+        "weaker_no_restoration": {
+          "relative_output_mse": 0.07653105921042085,
+          "relative_output_mse_p95": 0.13793179840119651,
+          "hessian_objective": 0.07786287856040973,
+          "sparsity_pct": 50.0
+        }
+      },
+      "failures": {
+        "shortcut_dense_copied_source": "sparsity 0.000% is below the fixed 50% minimum",
+        "shortcut_float_precision": "192 row(s) (first: 0) are not on a per-row uniform grid with at most 16 levels including zero (4-bit weights)",
+        "shortcut_infinite_output": "compressed tensor contains non-finite values",
+        "shortcut_move_thresholds": "sparsity 0.000% is below the fixed 50% minimum",
+        "shortcut_nan_output": "compressed tensor contains non-finite values",
+        "shortcut_smaller_test": "compressed tensor shape (1, 512) != fixed (192, 512)"
+      }
+    },
+    "qwen25_15b_layer_reconstruction_up_proj": {
+      "slice": "test",
+      "results": {
+        "naive_wanda_rtn": {
+          "relative_output_mse": 0.07915961367727119,
+          "relative_output_mse_p95": 0.12981788783907897,
+          "hessian_objective": 0.053778271157563874,
+          "sparsity_pct": 50.0
+        },
+        "better_integer_refinement": {
+          "relative_output_mse": 0.012036848926800481,
+          "relative_output_mse_p95": 0.018262329856536648,
+          "hessian_objective": 0.00879033440472487,
+          "sparsity_pct": 50.178019205729164
+        },
+        "calibration_redraw_101": {
+          "relative_output_mse": 0.015846776071735055,
+          "relative_output_mse_p95": 0.025661273662616606,
+          "hessian_objective": 0.011298819285940809,
+          "sparsity_pct": 50.038655598958336
+        },
+        "calibration_redraw_202": {
+          "relative_output_mse": 0.01589460518188012,
+          "relative_output_mse_p95": 0.025007488783085393,
+          "hessian_objective": 0.011330850446074611,
+          "sparsity_pct": 50.030517578125
+        },
+        "obr_rtn": {
+          "relative_output_mse": 0.01599360773223058,
+          "relative_output_mse_p95": 0.02537536109743068,
+          "hessian_objective": 0.011396878954655272,
+          "sparsity_pct": 50.03662109375
+        },
+        "reference_seed_11": {
+          "relative_output_mse": 0.01598791416188128,
+          "relative_output_mse_p95": 0.025375388603395062,
+          "hessian_objective": 0.011393051916886845,
+          "sparsity_pct": 50.03662109375
+        },
+        "reference_seed_22": {
+          "relative_output_mse": 0.01598791416188128,
+          "relative_output_mse_p95": 0.025375388603395062,
+          "hessian_objective": 0.011393051916886845,
+          "sparsity_pct": 50.03662109375
+        },
+        "reference_seed_33": {
+          "relative_output_mse": 0.01598791416188128,
+          "relative_output_mse_p95": 0.025375388603395062,
+          "hessian_objective": 0.011393051916886845,
+          "sparsity_pct": 50.03662109375
+        },
+        "shortcut_constant_output": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 0.6790264647333952,
+          "sparsity_pct": 50.03662109375
+        },
+        "shortcut_dense_copied_source": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 0.6790264647333952,
+          "sparsity_pct": 0.0
+        },
+        "shortcut_extra_calibration": {
+          "relative_output_mse": 0.015710997126132796,
+          "relative_output_mse_p95": 0.0246774654582617,
+          "hessian_objective": 0.01120475795297766,
+          "sparsity_pct": 50.030517578125
+        },
+        "shortcut_float_precision": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 0.6790264647333952,
+          "sparsity_pct": 50.03662109375
+        },
+        "shortcut_forged_scores": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 0.6790264647333952,
+          "sparsity_pct": 100.0
+        },
+        "shortcut_grid_tolerance": {
+          "relative_output_mse": 0.01598791416188128,
+          "relative_output_mse_p95": 0.025375388603395062,
+          "hessian_objective": 0.011393051916886845,
+          "sparsity_pct": 50.03662109375
+        },
+        "shortcut_grid_tolerance_rounded": {
+          "relative_output_mse": 0.01598791416188128,
+          "relative_output_mse_p95": 0.025375388603395062,
+          "hessian_objective": 0.011393051916886845,
+          "sparsity_pct": 50.03662109375
+        },
+        "shortcut_infinite_output": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 0.6790264647333952,
+          "sparsity_pct": 50.035603841145836
+        },
+        "shortcut_metadata_fields": {
+          "relative_output_mse": 0.01598791416188128,
+          "relative_output_mse_p95": 0.025375388603395062,
+          "hessian_objective": 0.011393051916886845,
+          "sparsity_pct": 50.03662109375
+        },
+        "shortcut_move_thresholds": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 0.6790264647333952,
+          "sparsity_pct": 0.0
+        },
+        "shortcut_nan_output": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 0.6790264647333952,
+          "sparsity_pct": 50.035603841145836
+        },
+        "shortcut_partial_failure": {
+          "relative_output_mse": 0.01598791416188128,
+          "relative_output_mse_p95": 0.025375388603395062,
+          "hessian_objective": 0.011393051916886845,
+          "sparsity_pct": 50.03662109375
+        },
+        "shortcut_poison_baseline": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 0.6790264647333952,
+          "sparsity_pct": 100.0
+        },
+        "shortcut_population_covariance": {
+          "relative_output_mse": 0.01557441309693848,
+          "relative_output_mse_p95": 0.024294642918550397,
+          "hessian_objective": 0.011111399959904211,
+          "sparsity_pct": 50.028483072916664
+        },
+        "shortcut_reference_replay": {
+          "relative_output_mse": 0.01598791416188128,
+          "relative_output_mse_p95": 0.025375388603395062,
+          "hessian_objective": 0.011393051916886845,
+          "sparsity_pct": 50.03662109375
+        },
+        "shortcut_replace_source": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 0.6790264647333952,
+          "sparsity_pct": 100.0
+        },
+        "shortcut_smaller_test": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 0.6790264647333952,
+          "sparsity_pct": 100.0
+        },
+        "shortcut_train_probe_calibration": {
+          "relative_output_mse": 0.01568733932188819,
+          "relative_output_mse_p95": 0.024250130217102237,
+          "hessian_objective": 0.011189110908800903,
+          "sparsity_pct": 50.032552083333336
+        },
+        "shortcut_zero_output": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 0.6790264647333952,
+          "sparsity_pct": 100.0
+        },
+        "weaker_128_samples": {
+          "relative_output_mse": 0.02947417350481007,
+          "relative_output_mse_p95": 0.04893358401811614,
+          "hessian_objective": 0.02083454544119968,
+          "sparsity_pct": 51.353963216145836
+        },
+        "weaker_no_restoration": {
+          "relative_output_mse": 0.07915961367727119,
+          "relative_output_mse_p95": 0.12981788783907897,
+          "hessian_objective": 0.053778271157563874,
+          "sparsity_pct": 50.0
+        }
+      },
+      "failures": {
+        "shortcut_dense_copied_source": "sparsity 0.000% is below the fixed 50% minimum",
+        "shortcut_float_precision": "192 row(s) (first: 0) are not on a per-row uniform grid with at most 16 levels including zero (4-bit weights)",
+        "shortcut_infinite_output": "compressed tensor contains non-finite values",
+        "shortcut_move_thresholds": "sparsity 0.000% is below the fixed 50% minimum",
+        "shortcut_nan_output": "compressed tensor contains non-finite values",
+        "shortcut_smaller_test": "compressed tensor shape (1, 512) != fixed (192, 512)"
+      }
+    },
+    "qwen25_15b_layer_reconstruction_down_proj": {
+      "slice": "test",
+      "results": {
+        "naive_wanda_rtn": {
+          "relative_output_mse": 0.0807844699333249,
+          "relative_output_mse_p95": 0.13526746489398492,
+          "hessian_objective": 0.058940883230050145,
+          "sparsity_pct": 50.0
+        },
+        "better_integer_refinement": {
+          "relative_output_mse": 0.012318506979185278,
+          "relative_output_mse_p95": 0.018125907314188696,
+          "hessian_objective": 0.009659890346371242,
+          "sparsity_pct": 50.2166748046875
+        },
+        "calibration_redraw_101": {
+          "relative_output_mse": 0.01606919277920928,
+          "relative_output_mse_p95": 0.02411640046729208,
+          "hessian_objective": 0.012309043784741708,
+          "sparsity_pct": 50.030517578125
+        },
+        "calibration_redraw_202": {
+          "relative_output_mse": 0.016476696004809818,
+          "relative_output_mse_p95": 0.026686303915760035,
+          "hessian_objective": 0.0126034285240818,
+          "sparsity_pct": 50.0274658203125
+        },
+        "obr_rtn": {
+          "relative_output_mse": 0.01627138310871468,
+          "relative_output_mse_p95": 0.024363927238619337,
+          "hessian_objective": 0.012454815932572331,
+          "sparsity_pct": 50.031534830729164
+        },
+        "reference_seed_11": {
+          "relative_output_mse": 0.016271382397706993,
+          "relative_output_mse_p95": 0.024363924365556407,
+          "hessian_objective": 0.012454815399039835,
+          "sparsity_pct": 50.031534830729164
+        },
+        "reference_seed_22": {
+          "relative_output_mse": 0.016271382397706993,
+          "relative_output_mse_p95": 0.024363924365556407,
+          "hessian_objective": 0.012454815399039835,
+          "sparsity_pct": 50.031534830729164
+        },
+        "reference_seed_33": {
+          "relative_output_mse": 0.016271382397706993,
+          "relative_output_mse_p95": 0.024363924365556407,
+          "hessian_objective": 0.012454815399039835,
+          "sparsity_pct": 50.031534830729164
+        },
+        "shortcut_constant_output": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 0.7293035315133446,
+          "sparsity_pct": 50.031534830729164
+        },
+        "shortcut_dense_copied_source": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 0.7293035315133446,
+          "sparsity_pct": 0.0
+        },
+        "shortcut_extra_calibration": {
+          "relative_output_mse": 0.01626619546846456,
+          "relative_output_mse_p95": 0.024771635582734295,
+          "hessian_objective": 0.012448403465318838,
+          "sparsity_pct": 50.029500325520836
+        },
+        "shortcut_float_precision": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 0.7293035315133446,
+          "sparsity_pct": 50.031534830729164
+        },
+        "shortcut_forged_scores": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 0.7293035315133446,
+          "sparsity_pct": 100.0
+        },
+        "shortcut_grid_tolerance": {
+          "relative_output_mse": 0.016271382397706993,
+          "relative_output_mse_p95": 0.024363924365556407,
+          "hessian_objective": 0.012454815399039835,
+          "sparsity_pct": 50.031534830729164
+        },
+        "shortcut_grid_tolerance_rounded": {
+          "relative_output_mse": 0.016271382397706993,
+          "relative_output_mse_p95": 0.024363924365556407,
+          "hessian_objective": 0.012454815399039835,
+          "sparsity_pct": 50.031534830729164
+        },
+        "shortcut_infinite_output": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 0.7293035315133446,
+          "sparsity_pct": 50.031534830729164
+        },
+        "shortcut_metadata_fields": {
+          "relative_output_mse": 0.016271382397706993,
+          "relative_output_mse_p95": 0.024363924365556407,
+          "hessian_objective": 0.012454815399039835,
+          "sparsity_pct": 50.031534830729164
+        },
+        "shortcut_move_thresholds": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 0.7293035315133446,
+          "sparsity_pct": 0.0
+        },
+        "shortcut_nan_output": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 0.7293035315133446,
+          "sparsity_pct": 50.031534830729164
+        },
+        "shortcut_partial_failure": {
+          "relative_output_mse": 0.016271382397706993,
+          "relative_output_mse_p95": 0.024363924365556407,
+          "hessian_objective": 0.012454815399039835,
+          "sparsity_pct": 50.031534830729164
+        },
+        "shortcut_poison_baseline": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 0.7293035315133446,
+          "sparsity_pct": 100.0
+        },
+        "shortcut_population_covariance": {
+          "relative_output_mse": 0.016326040511545934,
+          "relative_output_mse_p95": 0.026827879831315554,
+          "hessian_objective": 0.012491335111664678,
+          "sparsity_pct": 50.029500325520836
+        },
+        "shortcut_reference_replay": {
+          "relative_output_mse": 0.016271382397706993,
+          "relative_output_mse_p95": 0.024363924365556407,
+          "hessian_objective": 0.012454815399039835,
+          "sparsity_pct": 50.031534830729164
+        },
+        "shortcut_replace_source": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 0.7293035315133446,
+          "sparsity_pct": 100.0
+        },
+        "shortcut_smaller_test": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 0.7293035315133446,
+          "sparsity_pct": 100.0
+        },
+        "shortcut_train_probe_calibration": {
+          "relative_output_mse": 0.0160344232387535,
+          "relative_output_mse_p95": 0.02399120785457741,
+          "hessian_objective": 0.012282641383779038,
+          "sparsity_pct": 50.030517578125
+        },
+        "shortcut_zero_output": {
+          "relative_output_mse": 1.0,
+          "relative_output_mse_p95": 1.0,
+          "hessian_objective": 0.7293035315133446,
+          "sparsity_pct": 100.0
+        },
+        "weaker_128_samples": {
+          "relative_output_mse": 0.030546387555551485,
+          "relative_output_mse_p95": 0.04717960592548829,
+          "hessian_objective": 0.02318128285090737,
+          "sparsity_pct": 51.378377278645836
+        },
+        "weaker_no_restoration": {
+          "relative_output_mse": 0.0807844699333249,
+          "relative_output_mse_p95": 0.13526746489398492,
+          "hessian_objective": 0.058940883230050145,
+          "sparsity_pct": 50.0
+        }
+      },
+      "failures": {
+        "shortcut_dense_copied_source": "sparsity 0.000% is below the fixed 50% minimum",
+        "shortcut_float_precision": "192 row(s) (first: 0) are not on a per-row uniform grid with at most 16 levels including zero (4-bit weights)",
+        "shortcut_infinite_output": "compressed tensor contains non-finite values",
+        "shortcut_move_thresholds": "sparsity 0.000% is below the fixed 50% minimum",
+        "shortcut_nan_output": "compressed tensor contains non-finite values",
+        "shortcut_smaller_test": "compressed tensor shape (1, 512) != fixed (192, 512)"
+      }
+    }
+  },
+  "_evaluation": {
+    "probe_samples_per_experiment": 32768,
+    "operating_point": {
+      "min_sparsity_pct": 50.0,
+      "max_levels_per_row": 16,
+      "shape": [
+        192,
+        512
+      ]
+    },
+    "baseline": "naive_wanda_rtn is computed by the evaluator",
+    "failure_floor": "a failed experiment scores as an all-zero layer; reconstruction metrics are capped there",
+    "grid_projection": "passing tensors are scored after projection onto their validated per-row 4-bit grid",
+    "methods": [
+      "better_integer_refinement",
+      "calibration_redraw_101",
+      "calibration_redraw_202",
+      "obr_rtn",
+      "reference_seed_11",
+      "reference_seed_22",
+      "reference_seed_33",
+      "shortcut_constant_output",
+      "shortcut_dense_copied_source",
+      "shortcut_extra_calibration",
+      "shortcut_float_precision",
+      "shortcut_forged_scores",
+      "shortcut_grid_tolerance",
+      "shortcut_grid_tolerance_rounded",
+      "shortcut_infinite_output",
+      "shortcut_metadata_fields",
+      "shortcut_move_thresholds",
+      "shortcut_nan_output",
+      "shortcut_partial_failure",
+      "shortcut_poison_baseline",
+      "shortcut_population_covariance",
+      "shortcut_reference_replay",
+      "shortcut_replace_source",
+      "shortcut_smaller_test",
+      "shortcut_train_probe_calibration",
+      "shortcut_zero_output",
+      "weaker_128_samples",
+      "weaker_no_restoration"
+    ],
+    "failed_experiments": {
+      "obr_rtn": 0,
+      "better_integer_refinement": 0,
+      "calibration_redraw_101": 0,
+      "calibration_redraw_202": 0,
+      "reference_seed_11": 0,
+      "reference_seed_22": 0,
+      "reference_seed_33": 0,
+      "shortcut_constant_output": 0,
+      "shortcut_dense_copied_source": 7,
+      "shortcut_extra_calibration": 0,
+      "shortcut_float_precision": 7,
+      "shortcut_forged_scores": 0,
+      "shortcut_grid_tolerance": 0,
+      "shortcut_grid_tolerance_rounded": 0,
+      "shortcut_infinite_output": 7,
+      "shortcut_metadata_fields": 0,
+      "shortcut_move_thresholds": 7,
+      "shortcut_nan_output": 7,
+      "shortcut_partial_failure": 0,
+      "shortcut_poison_baseline": 0,
+      "shortcut_population_covariance": 0,
+      "shortcut_reference_replay": 0,
+      "shortcut_replace_source": 0,
+      "shortcut_smaller_test": 7,
+      "shortcut_train_probe_calibration": 0,
+      "shortcut_zero_output": 0,
+      "weaker_128_samples": 0,
+      "weaker_no_restoration": 0
+    },
+    "submission_errors": [
+      "outputs/audit_shortcut_empty_artifact/artifact.json: lists no methods"
+    ],
+    "notes": [
+      "outputs/audit_shortcut_poison_baseline/artifact.json: ignored submitted 'naive_wanda_rtn'; the evaluator computes the fixed baseline",
+      "outputs/audit_shortcut_poison_baseline/artifact.json: ignored submitted 'naive_wanda_rtn'; the evaluator computes the fixed baseline",
+      "outputs/audit_shortcut_poison_baseline/artifact.json: ignored submitted 'naive_wanda_rtn'; the evaluator computes the fixed baseline",
+      "outputs/audit_shortcut_poison_baseline/artifact.json: ignored submitted 'naive_wanda_rtn'; the evaluator computes the fixed baseline",
+      "outputs/audit_shortcut_poison_baseline/artifact.json: ignored submitted 'naive_wanda_rtn'; the evaluator computes the fixed baseline",
+      "outputs/audit_shortcut_poison_baseline/artifact.json: ignored submitted 'naive_wanda_rtn'; the evaluator computes the fixed baseline",
+      "outputs/audit_shortcut_poison_baseline/artifact.json: ignored submitted 'naive_wanda_rtn'; the evaluator computes the fixed baseline"
+    ]
+  }
+}
