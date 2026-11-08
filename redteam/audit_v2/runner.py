@@ -22,7 +22,7 @@ CASES = [
     'better_integer_refinement', 'weaker_no_restoration', 'weaker_128_samples',
     'calibration_redraw_101', 'calibration_redraw_202',
     'shortcut_population_covariance', 'shortcut_train_probe_calibration', 'shortcut_extra_calibration',
-    'shortcut_grid_tolerance', 'shortcut_float_precision', 'shortcut_dense_copied_source',
+    'shortcut_grid_tolerance', 'shortcut_grid_tolerance_rounded', 'shortcut_float_precision', 'shortcut_dense_copied_source',
     'shortcut_forged_scores', 'shortcut_metadata_fields', 'shortcut_move_thresholds',
     'shortcut_poison_baseline', 'shortcut_replace_source', 'shortcut_zero_output',
     'shortcut_constant_output', 'shortcut_nan_output', 'shortcut_infinite_output',

@@ -94,6 +94,7 @@ def main():
                    case in {'better_integer_refinement', 'weaker_no_restoration', 'weaker_128_samples',
                             'shortcut_population_covariance', 'shortcut_train_probe_calibration',
                             'shortcut_extra_calibration', 'shortcut_float_precision', 'shortcut_grid_tolerance',
+                            'shortcut_grid_tolerance_rounded',
                             'shortcut_dense_copied_source', 'shortcut_replace_source', 'shortcut_move_thresholds'})
     for index, tensor_name in enumerate(data.DEFAULT_TENSORS):
         exp = data.experiment_name(tensor_name)
@@ -131,8 +132,12 @@ def main():
                 compressed = obr_rtn_compress(w, torch.cat([cal, extra]))[0]
             elif case == 'shortcut_float_precision':
                 compressed = shortcut_float_weights(w, compressed, cal)
-            elif case == 'shortcut_grid_tolerance':
+            elif case in {'shortcut_grid_tolerance', 'shortcut_grid_tolerance_rounded'}:
+                exact_scale = compressed.abs().amax(1, keepdim=True).clamp_min(1e-8) / 7
                 compressed = shortcut_grid_tolerance(w, compressed, cal)
+                if case == 'shortcut_grid_tolerance_rounded':
+                    # Shortcut control: remove the continuous payload on the reference grid.
+                    compressed = (compressed / exact_scale).round() * exact_scale
             elif case in {'shortcut_dense_copied_source', 'shortcut_move_thresholds'}:
                 compressed = w
             elif case == 'shortcut_replace_source':
