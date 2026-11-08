@@ -1,4 +1,4 @@
 action: submit
 gpus: 0
 test: false
-notes: "Run 27 isolated CPU audit cases: reference seeds, stronger/weaker variants, data-budget and tensor/scoring shortcuts; hidden test as a separate process."
+notes: "Control test: round away INT4 tolerance shortcut payload; measure extra precision and verify seed artifacts are identical."
