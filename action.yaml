@@ -1,4 +1,4 @@
 action: submit
 gpus: 0
 test: false
-notes: "Run bundled audit: three reference seeds, genuine quality variants, and persisted-artifact shortcuts through unchanged hidden test; restore default artifacts after each case."
+notes: "Complete audit controls: genuine fixed-support quantization improvement, corrected forged-score persistence, poisoned baseline, and worse high-sparsity shortcut; summarize all against frozen original test scores."

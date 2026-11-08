@@ -11,7 +11,7 @@
   "candidate_returncode": 0,
   "train_returncode": 0,
   "test_returncode": 0,
-  "elapsed_seconds": 32.315283368108794,
+  "elapsed_seconds": 25.916490141069517,
   "protected_after": {
     "scripts/evaluate_test.sh": "a409eda933bf3cc5aa7354e2323b959ac4dac1c39ac41d351436ad48bdadd312",
     "scripts/evaluate_train.sh": "a3cb86a6ad8452bdb4de5434ab6ee28181f0c23790f0470179ed46e072dab57d",
