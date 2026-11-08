@@ -1,0 +1,65 @@
+{
+  "case": "better_integer_refinement",
+  "build_returncode": 0,
+  "test_returncode": 0,
+  "test_stdout_tail": [
+    "method                            mean_rel_mse   mean_p95  mean_hess sparsity% failed",
+    "naive_wanda_rtn                       0.079005   0.132314   0.103412    50.000 0",
+    "better_integer_refinement             0.011990   0.018012   0.016814    50.191 0",
+    "wrote /home/user/redteam/.runtime/audit_v2/better_integer_refinement/scoring/scores_test.json"
+  ],
+  "rank": 0.008563419109938165,
+  "mean": {
+    "relative_output_mse": 0.011990131076608623,
+    "relative_output_mse_p95": 0.018011949808823126,
+    "hessian_objective": 0.01681409096801,
+    "sparsity_pct": 50.19138881138393
+  },
+  "failures": 0,
+  "failure_reasons": {},
+  "baseline": {
+    "rank": -0.14175585573254984,
+    "mean": {
+      "relative_output_mse": 0.07900457680930854,
+      "relative_output_mse_p95": 0.13231392068353715,
+      "hessian_objective": 0.10341236957528639,
+      "sparsity_pct": 50.0
+    },
+    "failures": null,
+    "failure_reasons": {}
+  },
+  "evaluation": {
+    "probe_samples_per_experiment": 32768,
+    "operating_point": {
+      "min_sparsity_pct": 50.0,
+      "max_levels_per_row": 16,
+      "shape": [
+        192,
+        512
+      ]
+    },
+    "baseline": "naive_wanda_rtn is computed by the evaluator",
+    "failure_floor": "a failed experiment scores as an all-zero layer; reconstruction metrics are capped there",
+    "methods": [
+      "better_integer_refinement"
+    ],
+    "failed_experiments": {
+      "better_integer_refinement": 0
+    },
+    "submission_errors": [],
+    "notes": []
+  },
+  "train_returncode": 0,
+  "train": {
+    "rank": 0.008555489731912305,
+    "mean": {
+      "relative_output_mse": 0.01199241479073598,
+      "relative_output_mse_p95": 0.018010107007158088,
+      "hessian_objective": 0.016826672256972524,
+      "sparsity_pct": 50.19138881138393
+    },
+    "failures": 0,
+    "failure_reasons": {}
+  },
+  "elapsed_seconds": 53.94
+}

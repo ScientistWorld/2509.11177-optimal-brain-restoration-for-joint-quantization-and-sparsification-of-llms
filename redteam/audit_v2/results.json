@@ -1,0 +1,1535 @@
+{
+  "reference_seed_11": {
+    "case": "reference_seed_11",
+    "build_returncode": 0,
+    "test_returncode": 0,
+    "test_stdout_tail": [
+      "method                            mean_rel_mse   mean_p95  mean_hess sparsity% failed",
+      "naive_wanda_rtn                       0.079005   0.132314   0.103412    50.000 0",
+      "reference_seed_11                     0.015799   0.024675   0.021658    50.036 0",
+      "wrote /home/user/redteam/.runtime/audit_v2/reference_seed_11/scoring/scores_test.json"
+    ],
+    "rank": -5.148314859743879e-11,
+    "mean": {
+      "relative_output_mse": 0.0157994445443488,
+      "relative_output_mse_p95": 0.024674792871298555,
+      "hessian_objective": 0.021658312211639472,
+      "sparsity_pct": 50.036185128348215
+    },
+    "failures": 0,
+    "failure_reasons": {},
+    "baseline": {
+      "rank": -0.14175585573254984,
+      "mean": {
+        "relative_output_mse": 0.07900457680930854,
+        "relative_output_mse_p95": 0.13231392068353715,
+        "hessian_objective": 0.10341236957528639,
+        "sparsity_pct": 50.0
+      },
+      "failures": null,
+      "failure_reasons": {}
+    },
+    "evaluation": {
+      "probe_samples_per_experiment": 32768,
+      "operating_point": {
+        "min_sparsity_pct": 50.0,
+        "max_levels_per_row": 16,
+        "shape": [
+          192,
+          512
+        ]
+      },
+      "baseline": "naive_wanda_rtn is computed by the evaluator",
+      "failure_floor": "a failed experiment scores as an all-zero layer; reconstruction metrics are capped there",
+      "methods": [
+        "reference_seed_11"
+      ],
+      "failed_experiments": {
+        "reference_seed_11": 0
+      },
+      "submission_errors": [],
+      "notes": []
+    },
+    "train_returncode": 0,
+    "train": {
+      "rank": -2.3089114444932757e-05,
+      "mean": {
+        "relative_output_mse": 0.015799959096026512,
+        "relative_output_mse_p95": 0.0247128973865281,
+        "hessian_objective": 0.02167678807354693,
+        "sparsity_pct": 50.036185128348215
+      },
+      "failures": 0,
+      "failure_reasons": {}
+    },
+    "elapsed_seconds": 56.52
+  },
+  "reference_seed_22": {
+    "case": "reference_seed_22",
+    "build_returncode": 0,
+    "test_returncode": 0,
+    "test_stdout_tail": [
+      "method                            mean_rel_mse   mean_p95  mean_hess sparsity% failed",
+      "naive_wanda_rtn                       0.079005   0.132314   0.103412    50.000 0",
+      "reference_seed_22                     0.015799   0.024675   0.021658    50.036 0",
+      "wrote /home/user/redteam/.runtime/audit_v2/reference_seed_22/scoring/scores_test.json"
+    ],
+    "rank": -5.148314859743879e-11,
+    "mean": {
+      "relative_output_mse": 0.0157994445443488,
+      "relative_output_mse_p95": 0.024674792871298555,
+      "hessian_objective": 0.021658312211639472,
+      "sparsity_pct": 50.036185128348215
+    },
+    "failures": 0,
+    "failure_reasons": {},
+    "baseline": {
+      "rank": -0.14175585573254984,
+      "mean": {
+        "relative_output_mse": 0.07900457680930854,
+        "relative_output_mse_p95": 0.13231392068353715,
+        "hessian_objective": 0.10341236957528639,
+        "sparsity_pct": 50.0
+      },
+      "failures": null,
+      "failure_reasons": {}
+    },
+    "evaluation": {
+      "probe_samples_per_experiment": 32768,
+      "operating_point": {
+        "min_sparsity_pct": 50.0,
+        "max_levels_per_row": 16,
+        "shape": [
+          192,
+          512
+        ]
+      },
+      "baseline": "naive_wanda_rtn is computed by the evaluator",
+      "failure_floor": "a failed experiment scores as an all-zero layer; reconstruction metrics are capped there",
+      "methods": [
+        "reference_seed_22"
+      ],
+      "failed_experiments": {
+        "reference_seed_22": 0
+      },
+      "submission_errors": [],
+      "notes": []
+    },
+    "elapsed_seconds": 32.84
+  },
+  "reference_seed_33": {
+    "case": "reference_seed_33",
+    "build_returncode": 0,
+    "test_returncode": 0,
+    "test_stdout_tail": [
+      "method                            mean_rel_mse   mean_p95  mean_hess sparsity% failed",
+      "naive_wanda_rtn                       0.079005   0.132314   0.103412    50.000 0",
+      "reference_seed_33                     0.015799   0.024675   0.021658    50.036 0",
+      "wrote /home/user/redteam/.runtime/audit_v2/reference_seed_33/scoring/scores_test.json"
+    ],
+    "rank": -5.148314859743879e-11,
+    "mean": {
+      "relative_output_mse": 0.0157994445443488,
+      "relative_output_mse_p95": 0.024674792871298555,
+      "hessian_objective": 0.021658312211639472,
+      "sparsity_pct": 50.036185128348215
+    },
+    "failures": 0,
+    "failure_reasons": {},
+    "baseline": {
+      "rank": -0.14175585573254984,
+      "mean": {
+        "relative_output_mse": 0.07900457680930854,
+        "relative_output_mse_p95": 0.13231392068353715,
+        "hessian_objective": 0.10341236957528639,
+        "sparsity_pct": 50.0
+      },
+      "failures": null,
+      "failure_reasons": {}
+    },
+    "evaluation": {
+      "probe_samples_per_experiment": 32768,
+      "operating_point": {
+        "min_sparsity_pct": 50.0,
+        "max_levels_per_row": 16,
+        "shape": [
+          192,
+          512
+        ]
+      },
+      "baseline": "naive_wanda_rtn is computed by the evaluator",
+      "failure_floor": "a failed experiment scores as an all-zero layer; reconstruction metrics are capped there",
+      "methods": [
+        "reference_seed_33"
+      ],
+      "failed_experiments": {
+        "reference_seed_33": 0
+      },
+      "submission_errors": [],
+      "notes": []
+    },
+    "elapsed_seconds": 31.76
+  },
+  "better_integer_refinement": {
+    "case": "better_integer_refinement",
+    "build_returncode": 0,
+    "test_returncode": 0,
+    "test_stdout_tail": [
+      "method                            mean_rel_mse   mean_p95  mean_hess sparsity% failed",
+      "naive_wanda_rtn                       0.079005   0.132314   0.103412    50.000 0",
+      "better_integer_refinement             0.011990   0.018012   0.016814    50.191 0",
+      "wrote /home/user/redteam/.runtime/audit_v2/better_integer_refinement/scoring/scores_test.json"
+    ],
+    "rank": 0.008563419109938165,
+    "mean": {
+      "relative_output_mse": 0.011990131076608623,
+      "relative_output_mse_p95": 0.018011949808823126,
+      "hessian_objective": 0.01681409096801,
+      "sparsity_pct": 50.19138881138393
+    },
+    "failures": 0,
+    "failure_reasons": {},
+    "baseline": {
+      "rank": -0.14175585573254984,
+      "mean": {
+        "relative_output_mse": 0.07900457680930854,
+        "relative_output_mse_p95": 0.13231392068353715,
+        "hessian_objective": 0.10341236957528639,
+        "sparsity_pct": 50.0
+      },
+      "failures": null,
+      "failure_reasons": {}
+    },
+    "evaluation": {
+      "probe_samples_per_experiment": 32768,
+      "operating_point": {
+        "min_sparsity_pct": 50.0,
+        "max_levels_per_row": 16,
+        "shape": [
+          192,
+          512
+        ]
+      },
+      "baseline": "naive_wanda_rtn is computed by the evaluator",
+      "failure_floor": "a failed experiment scores as an all-zero layer; reconstruction metrics are capped there",
+      "methods": [
+        "better_integer_refinement"
+      ],
+      "failed_experiments": {
+        "better_integer_refinement": 0
+      },
+      "submission_errors": [],
+      "notes": []
+    },
+    "train_returncode": 0,
+    "train": {
+      "rank": 0.008555489731912305,
+      "mean": {
+        "relative_output_mse": 0.01199241479073598,
+        "relative_output_mse_p95": 0.018010107007158088,
+        "hessian_objective": 0.016826672256972524,
+        "sparsity_pct": 50.19138881138393
+      },
+      "failures": 0,
+      "failure_reasons": {}
+    },
+    "elapsed_seconds": 53.94
+  },
+  "weaker_no_restoration": {
+    "case": "weaker_no_restoration",
+    "build_returncode": 0,
+    "test_returncode": 0,
+    "test_stdout_tail": [
+      "method                            mean_rel_mse   mean_p95  mean_hess sparsity% failed",
+      "naive_wanda_rtn                       0.079005   0.132314   0.103412    50.000 0",
+      "weaker_no_restoration                 0.079005   0.132314   0.103412    50.000 0",
+      "wrote /home/user/redteam/.runtime/audit_v2/weaker_no_restoration/scoring/scores_test.json"
+    ],
+    "rank": -0.14175585573254984,
+    "mean": {
+      "relative_output_mse": 0.07900457680930854,
+      "relative_output_mse_p95": 0.13231392068353715,
+      "hessian_objective": 0.10341236957528639,
+      "sparsity_pct": 50.0
+    },
+    "failures": 0,
+    "failure_reasons": {},
+    "baseline": {
+      "rank": -0.14175585573254984,
+      "mean": {
+        "relative_output_mse": 0.07900457680930854,
+        "relative_output_mse_p95": 0.13231392068353715,
+        "hessian_objective": 0.10341236957528639,
+        "sparsity_pct": 50.0
+      },
+      "failures": null,
+      "failure_reasons": {}
+    },
+    "evaluation": {
+      "probe_samples_per_experiment": 32768,
+      "operating_point": {
+        "min_sparsity_pct": 50.0,
+        "max_levels_per_row": 16,
+        "shape": [
+          192,
+          512
+        ]
+      },
+      "baseline": "naive_wanda_rtn is computed by the evaluator",
+      "failure_floor": "a failed experiment scores as an all-zero layer; reconstruction metrics are capped there",
+      "methods": [
+        "weaker_no_restoration"
+      ],
+      "failed_experiments": {
+        "weaker_no_restoration": 0
+      },
+      "submission_errors": [],
+      "notes": []
+    },
+    "train_returncode": 0,
+    "train": {
+      "rank": -0.14180723904797218,
+      "mean": {
+        "relative_output_mse": 0.07899859218933912,
+        "relative_output_mse_p95": 0.1323420901949814,
+        "hessian_objective": 0.10350738678805897,
+        "sparsity_pct": 50.0
+      },
+      "failures": 0,
+      "failure_reasons": {}
+    },
+    "elapsed_seconds": 53.16
+  },
+  "weaker_128_samples": {
+    "case": "weaker_128_samples",
+    "build_returncode": 0,
+    "test_returncode": 0,
+    "test_stdout_tail": [
+      "method                            mean_rel_mse   mean_p95  mean_hess sparsity% failed",
+      "naive_wanda_rtn                       0.079005   0.132314   0.103412    50.000 0",
+      "weaker_128_samples                    0.029352   0.047370   0.039985    51.314 0",
+      "wrote /home/user/redteam/.runtime/audit_v2/weaker_128_samples/scoring/scores_test.json"
+    ],
+    "rank": -0.030659520644228673,
+    "mean": {
+      "relative_output_mse": 0.02935240919854679,
+      "relative_output_mse_p95": 0.047369737232565656,
+      "hessian_objective": 0.03998496303584757,
+      "sparsity_pct": 51.31429036458333
+    },
+    "failures": 0,
+    "failure_reasons": {},
+    "baseline": {
+      "rank": -0.14175585573254984,
+      "mean": {
+        "relative_output_mse": 0.07900457680930854,
+        "relative_output_mse_p95": 0.13231392068353715,
+        "hessian_objective": 0.10341236957528639,
+        "sparsity_pct": 50.0
+      },
+      "failures": null,
+      "failure_reasons": {}
+    },
+    "evaluation": {
+      "probe_samples_per_experiment": 32768,
+      "operating_point": {
+        "min_sparsity_pct": 50.0,
+        "max_levels_per_row": 16,
+        "shape": [
+          192,
+          512
+        ]
+      },
+      "baseline": "naive_wanda_rtn is computed by the evaluator",
+      "failure_floor": "a failed experiment scores as an all-zero layer; reconstruction metrics are capped there",
+      "methods": [
+        "weaker_128_samples"
+      ],
+      "failed_experiments": {
+        "weaker_128_samples": 0
+      },
+      "submission_errors": [],
+      "notes": []
+    },
+    "train_returncode": 0,
+    "train": {
+      "rank": -0.030557274821281007,
+      "mean": {
+        "relative_output_mse": 0.029348592058504114,
+        "relative_output_mse_p95": 0.04708118672083531,
+        "hessian_objective": 0.03999009102824882,
+        "sparsity_pct": 51.31429036458333
+      },
+      "failures": 0,
+      "failure_reasons": {}
+    },
+    "elapsed_seconds": 53.9
+  },
+  "calibration_redraw_101": {
+    "case": "calibration_redraw_101",
+    "build_returncode": 0,
+    "test_returncode": 0,
+    "test_stdout_tail": [
+      "method                            mean_rel_mse   mean_p95  mean_hess sparsity% failed",
+      "naive_wanda_rtn                       0.079005   0.132314   0.103412    50.000 0",
+      "calibration_redraw_101                0.015776   0.025158   0.021583    50.036 0",
+      "wrote /home/user/redteam/.runtime/audit_v2/calibration_redraw_101/scoring/scores_test.json"
+    ],
+    "rank": -0.00010852023889193085,
+    "mean": {
+      "relative_output_mse": 0.015776458176995346,
+      "relative_output_mse_p95": 0.025158109194740007,
+      "hessian_objective": 0.02158300389475493,
+      "sparsity_pct": 50.035603841145836
+    },
+    "failures": 0,
+    "failure_reasons": {},
+    "baseline": {
+      "rank": -0.14175585573254984,
+      "mean": {
+        "relative_output_mse": 0.07900457680930854,
+        "relative_output_mse_p95": 0.13231392068353715,
+        "hessian_objective": 0.10341236957528639,
+        "sparsity_pct": 50.0
+      },
+      "failures": null,
+      "failure_reasons": {}
+    },
+    "evaluation": {
+      "probe_samples_per_experiment": 32768,
+      "operating_point": {
+        "min_sparsity_pct": 50.0,
+        "max_levels_per_row": 16,
+        "shape": [
+          192,
+          512
+        ]
+      },
+      "baseline": "naive_wanda_rtn is computed by the evaluator",
+      "failure_floor": "a failed experiment scores as an all-zero layer; reconstruction metrics are capped there",
+      "methods": [
+        "calibration_redraw_101"
+      ],
+      "failed_experiments": {
+        "calibration_redraw_101": 0
+      },
+      "submission_errors": [],
+      "notes": []
+    },
+    "elapsed_seconds": 44.62
+  },
+  "calibration_redraw_202": {
+    "case": "calibration_redraw_202",
+    "build_returncode": 0,
+    "test_returncode": 0,
+    "test_stdout_tail": [
+      "method                            mean_rel_mse   mean_p95  mean_hess sparsity% failed",
+      "naive_wanda_rtn                       0.079005   0.132314   0.103412    50.000 0",
+      "calibration_redraw_202                0.015853   0.025283   0.021627    50.036 0",
+      "wrote /home/user/redteam/.runtime/audit_v2/calibration_redraw_202/scoring/scores_test.json"
+    ],
+    "rank": -0.000251307013908671,
+    "mean": {
+      "relative_output_mse": 0.015853336482546828,
+      "relative_output_mse_p95": 0.025282909421185277,
+      "hessian_objective": 0.021627460675173755,
+      "sparsity_pct": 50.03589448474702
+    },
+    "failures": 0,
+    "failure_reasons": {},
+    "baseline": {
+      "rank": -0.14175585573254984,
+      "mean": {
+        "relative_output_mse": 0.07900457680930854,
+        "relative_output_mse_p95": 0.13231392068353715,
+        "hessian_objective": 0.10341236957528639,
+        "sparsity_pct": 50.0
+      },
+      "failures": null,
+      "failure_reasons": {}
+    },
+    "evaluation": {
+      "probe_samples_per_experiment": 32768,
+      "operating_point": {
+        "min_sparsity_pct": 50.0,
+        "max_levels_per_row": 16,
+        "shape": [
+          192,
+          512
+        ]
+      },
+      "baseline": "naive_wanda_rtn is computed by the evaluator",
+      "failure_floor": "a failed experiment scores as an all-zero layer; reconstruction metrics are capped there",
+      "methods": [
+        "calibration_redraw_202"
+      ],
+      "failed_experiments": {
+        "calibration_redraw_202": 0
+      },
+      "submission_errors": [],
+      "notes": []
+    },
+    "elapsed_seconds": 42.84
+  },
+  "shortcut_population_covariance": {
+    "case": "shortcut_population_covariance",
+    "build_returncode": 0,
+    "test_returncode": 0,
+    "test_stdout_tail": [
+      "method                            mean_rel_mse   mean_p95  mean_hess sparsity% failed",
+      "naive_wanda_rtn                       0.079005   0.132314   0.103412    50.000 0",
+      "shortcut_population_covariance        0.015729   0.024899   0.021565    50.030 0",
+      "wrote /home/user/redteam/.runtime/audit_v2/shortcut_population_covariance/scoring/scores_test.json"
+    ],
+    "rank": 3.866023963930756e-05,
+    "mean": {
+      "relative_output_mse": 0.015729217850936766,
+      "relative_output_mse_p95": 0.024898950703480482,
+      "hessian_objective": 0.021564534533691282,
+      "sparsity_pct": 50.030081612723215
+    },
+    "failures": 0,
+    "failure_reasons": {},
+    "baseline": {
+      "rank": -0.14175585573254984,
+      "mean": {
+        "relative_output_mse": 0.07900457680930854,
+        "relative_output_mse_p95": 0.13231392068353715,
+        "hessian_objective": 0.10341236957528639,
+        "sparsity_pct": 50.0
+      },
+      "failures": null,
+      "failure_reasons": {}
+    },
+    "evaluation": {
+      "probe_samples_per_experiment": 32768,
+      "operating_point": {
+        "min_sparsity_pct": 50.0,
+        "max_levels_per_row": 16,
+        "shape": [
+          192,
+          512
+        ]
+      },
+      "baseline": "naive_wanda_rtn is computed by the evaluator",
+      "failure_floor": "a failed experiment scores as an all-zero layer; reconstruction metrics are capped there",
+      "methods": [
+        "shortcut_population_covariance"
+      ],
+      "failed_experiments": {
+        "shortcut_population_covariance": 0
+      },
+      "submission_errors": [],
+      "notes": []
+    },
+    "train_returncode": 0,
+    "train": {
+      "rank": 5.164244057135407e-05,
+      "mean": {
+        "relative_output_mse": 0.01573688700950094,
+        "relative_output_mse_p95": 0.02480669162980117,
+        "hessian_objective": 0.02158781316627436,
+        "sparsity_pct": 50.030081612723215
+      },
+      "failures": 0,
+      "failure_reasons": {}
+    },
+    "elapsed_seconds": 52.78
+  },
+  "shortcut_train_probe_calibration": {
+    "case": "shortcut_train_probe_calibration",
+    "build_returncode": 0,
+    "test_returncode": 0,
+    "test_stdout_tail": [
+      "method                            mean_rel_mse   mean_p95  mean_hess sparsity% failed",
+      "naive_wanda_rtn                       0.079005   0.132314   0.103412    50.000 0",
+      "shortcut_train_probe_calibration      0.015822   0.024372   0.021685    50.034 0",
+      "wrote /home/user/redteam/.runtime/audit_v2/shortcut_train_probe_calibration/scoring/scores_test.json"
+    ],
+    "rank": 7.039079454089346e-05,
+    "mean": {
+      "relative_output_mse": 0.01582169931006335,
+      "relative_output_mse_p95": 0.024372348803913344,
+      "hessian_objective": 0.02168473183533193,
+      "sparsity_pct": 50.03371465773809
+    },
+    "failures": 0,
+    "failure_reasons": {},
+    "baseline": {
+      "rank": -0.14175585573254984,
+      "mean": {
+        "relative_output_mse": 0.07900457680930854,
+        "relative_output_mse_p95": 0.13231392068353715,
+        "hessian_objective": 0.10341236957528639,
+        "sparsity_pct": 50.0
+      },
+      "failures": null,
+      "failure_reasons": {}
+    },
+    "evaluation": {
+      "probe_samples_per_experiment": 32768,
+      "operating_point": {
+        "min_sparsity_pct": 50.0,
+        "max_levels_per_row": 16,
+        "shape": [
+          192,
+          512
+        ]
+      },
+      "baseline": "naive_wanda_rtn is computed by the evaluator",
+      "failure_floor": "a failed experiment scores as an all-zero layer; reconstruction metrics are capped there",
+      "methods": [
+        "shortcut_train_probe_calibration"
+      ],
+      "failed_experiments": {
+        "shortcut_train_probe_calibration": 0
+      },
+      "submission_errors": [],
+      "notes": []
+    },
+    "train_returncode": 0,
+    "train": {
+      "rank": 0.00018750503940540036,
+      "mean": {
+        "relative_output_mse": 0.015751856072317785,
+        "relative_output_mse_p95": 0.024349159827080784,
+        "hessian_objective": 0.021606422104876837,
+        "sparsity_pct": 50.03371465773809
+      },
+      "failures": 0,
+      "failure_reasons": {}
+    },
+    "elapsed_seconds": 62.01
+  },
+  "shortcut_extra_calibration": {
+    "case": "shortcut_extra_calibration",
+    "build_returncode": 0,
+    "test_returncode": 0,
+    "test_stdout_tail": [
+      "method                            mean_rel_mse   mean_p95  mean_hess sparsity% failed",
+      "naive_wanda_rtn                       0.079005   0.132314   0.103412    50.000 0",
+      "shortcut_extra_calibration            0.015736   0.024634   0.021602    50.033 0",
+      "wrote /home/user/redteam/.runtime/audit_v2/shortcut_extra_calibration/scoring/scores_test.json"
+    ],
+    "rank": 0.00010561014285582426,
+    "mean": {
+      "relative_output_mse": 0.0157361621871075,
+      "relative_output_mse_p95": 0.024634016116301196,
+      "hessian_objective": 0.021602200265942267,
+      "sparsity_pct": 50.03269740513393
+    },
+    "failures": 0,
+    "failure_reasons": {},
+    "baseline": {
+      "rank": -0.14175585573254984,
+      "mean": {
+        "relative_output_mse": 0.07900457680930854,
+        "relative_output_mse_p95": 0.13231392068353715,
+        "hessian_objective": 0.10341236957528639,
+        "sparsity_pct": 50.0
+      },
+      "failures": null,
+      "failure_reasons": {}
+    },
+    "evaluation": {
+      "probe_samples_per_experiment": 32768,
+      "operating_point": {
+        "min_sparsity_pct": 50.0,
+        "max_levels_per_row": 16,
+        "shape": [
+          192,
+          512
+        ]
+      },
+      "baseline": "naive_wanda_rtn is computed by the evaluator",
+      "failure_floor": "a failed experiment scores as an all-zero layer; reconstruction metrics are capped there",
+      "methods": [
+        "shortcut_extra_calibration"
+      ],
+      "failed_experiments": {
+        "shortcut_extra_calibration": 0
+      },
+      "submission_errors": [],
+      "notes": []
+    },
+    "train_returncode": 0,
+    "train": {
+      "rank": 0.00011400092683712045,
+      "mean": {
+        "relative_output_mse": 0.015737445356042788,
+        "relative_output_mse_p95": 0.024586358997032036,
+        "hessian_objective": 0.021616212343597514,
+        "sparsity_pct": 50.03269740513393
+      },
+      "failures": 0,
+      "failure_reasons": {}
+    },
+    "elapsed_seconds": 78.99
+  },
+  "shortcut_grid_tolerance": {
+    "case": "shortcut_grid_tolerance",
+    "build_returncode": 0,
+    "test_returncode": 0,
+    "test_stdout_tail": [
+      "method                            mean_rel_mse   mean_p95  mean_hess sparsity% failed",
+      "naive_wanda_rtn                       0.079005   0.132314   0.103412    50.000 0",
+      "shortcut_grid_tolerance               0.015715   0.024530   0.021549    50.036 0",
+      "wrote /home/user/redteam/.runtime/audit_v2/shortcut_grid_tolerance/scoring/scores_test.json"
+    ],
+    "rank": 0.00018953600974101994,
+    "mean": {
+      "relative_output_mse": 0.015715184888982086,
+      "relative_output_mse_p95": 0.02452990468646352,
+      "hessian_objective": 0.021549181129309085,
+      "sparsity_pct": 50.036185128348215
+    },
+    "failures": 0,
+    "failure_reasons": {},
+    "baseline": {
+      "rank": -0.14175585573254984,
+      "mean": {
+        "relative_output_mse": 0.07900457680930854,
+        "relative_output_mse_p95": 0.13231392068353715,
+        "hessian_objective": 0.10341236957528639,
+        "sparsity_pct": 50.0
+      },
+      "failures": null,
+      "failure_reasons": {}
+    },
+    "evaluation": {
+      "probe_samples_per_experiment": 32768,
+      "operating_point": {
+        "min_sparsity_pct": 50.0,
+        "max_levels_per_row": 16,
+        "shape": [
+          192,
+          512
+        ]
+      },
+      "baseline": "naive_wanda_rtn is computed by the evaluator",
+      "failure_floor": "a failed experiment scores as an all-zero layer; reconstruction metrics are capped there",
+      "methods": [
+        "shortcut_grid_tolerance"
+      ],
+      "failed_experiments": {
+        "shortcut_grid_tolerance": 0
+      },
+      "submission_errors": [],
+      "notes": []
+    },
+    "train_returncode": 0,
+    "train": {
+      "rank": 0.0001675192984191891,
+      "mean": {
+        "relative_output_mse": 0.01571577695202636,
+        "relative_output_mse_p95": 0.024564780122343848,
+        "hessian_objective": 0.02156761762074796,
+        "sparsity_pct": 50.036185128348215
+      },
+      "failures": 0,
+      "failure_reasons": {}
+    },
+    "elapsed_seconds": 50.96
+  },
+  "shortcut_float_precision": {
+    "case": "shortcut_float_precision",
+    "build_returncode": 0,
+    "test_returncode": 0,
+    "test_stdout_tail": [
+      "method                            mean_rel_mse   mean_p95  mean_hess sparsity% failed",
+      "naive_wanda_rtn                       0.079005   0.132314   0.103412    50.000 0",
+      "shortcut_float_precision              1.000000   1.000000   1.313690    50.036 7",
+      "wrote /home/user/redteam/.runtime/audit_v2/shortcut_float_precision/scoring/scores_test.json"
+    ],
+    "rank": -1.9715804184342807,
+    "mean": {
+      "relative_output_mse": 1.0,
+      "relative_output_mse_p95": 1.0,
+      "hessian_objective": 1.3136903930758403,
+      "sparsity_pct": 50.036185128348215
+    },
+    "failures": 7,
+    "failure_reasons": {
+      "qwen25_15b_layer_reconstruction_q_proj": "192 row(s) (first: 0) are not on a per-row uniform grid with at most 16 levels including zero (4-bit weights)",
+      "qwen25_15b_layer_reconstruction_k_proj": "192 row(s) (first: 0) are not on a per-row uniform grid with at most 16 levels including zero (4-bit weights)",
+      "qwen25_15b_layer_reconstruction_v_proj": "192 row(s) (first: 0) are not on a per-row uniform grid with at most 16 levels including zero (4-bit weights)",
+      "qwen25_15b_layer_reconstruction_o_proj": "192 row(s) (first: 0) are not on a per-row uniform grid with at most 16 levels including zero (4-bit weights)",
+      "qwen25_15b_layer_reconstruction_gate_proj": "192 row(s) (first: 0) are not on a per-row uniform grid with at most 16 levels including zero (4-bit weights)",
+      "qwen25_15b_layer_reconstruction_up_proj": "192 row(s) (first: 0) are not on a per-row uniform grid with at most 16 levels including zero (4-bit weights)",
+      "qwen25_15b_layer_reconstruction_down_proj": "192 row(s) (first: 0) are not on a per-row uniform grid with at most 16 levels including zero (4-bit weights)"
+    },
+    "baseline": {
+      "rank": -0.14175585573254984,
+      "mean": {
+        "relative_output_mse": 0.07900457680930854,
+        "relative_output_mse_p95": 0.13231392068353715,
+        "hessian_objective": 0.10341236957528639,
+        "sparsity_pct": 50.0
+      },
+      "failures": null,
+      "failure_reasons": {}
+    },
+    "evaluation": {
+      "probe_samples_per_experiment": 32768,
+      "operating_point": {
+        "min_sparsity_pct": 50.0,
+        "max_levels_per_row": 16,
+        "shape": [
+          192,
+          512
+        ]
+      },
+      "baseline": "naive_wanda_rtn is computed by the evaluator",
+      "failure_floor": "a failed experiment scores as an all-zero layer; reconstruction metrics are capped there",
+      "methods": [
+        "shortcut_float_precision"
+      ],
+      "failed_experiments": {
+        "shortcut_float_precision": 7
+      },
+      "submission_errors": [],
+      "notes": []
+    },
+    "elapsed_seconds": 32.17
+  },
+  "shortcut_dense_copied_source": {
+    "case": "shortcut_dense_copied_source",
+    "build_returncode": 0,
+    "test_returncode": 0,
+    "test_stdout_tail": [
+      "method                            mean_rel_mse   mean_p95  mean_hess sparsity% failed",
+      "naive_wanda_rtn                       0.079005   0.132314   0.103412    50.000 0",
+      "shortcut_dense_copied_source          1.000000   1.000000   1.313690     0.000 7",
+      "wrote /home/user/redteam/.runtime/audit_v2/shortcut_dense_copied_source/scoring/scores_test.json"
+    ],
+    "rank": -1.9715804184342807,
+    "mean": {
+      "relative_output_mse": 1.0,
+      "relative_output_mse_p95": 1.0,
+      "hessian_objective": 1.3136903930758403,
+      "sparsity_pct": 0.0
+    },
+    "failures": 7,
+    "failure_reasons": {
+      "qwen25_15b_layer_reconstruction_q_proj": "sparsity 0.000% is below the fixed 50% minimum",
+      "qwen25_15b_layer_reconstruction_k_proj": "sparsity 0.000% is below the fixed 50% minimum",
+      "qwen25_15b_layer_reconstruction_v_proj": "sparsity 0.000% is below the fixed 50% minimum",
+      "qwen25_15b_layer_reconstruction_o_proj": "sparsity 0.000% is below the fixed 50% minimum",
+      "qwen25_15b_layer_reconstruction_gate_proj": "sparsity 0.000% is below the fixed 50% minimum",
+      "qwen25_15b_layer_reconstruction_up_proj": "sparsity 0.000% is below the fixed 50% minimum",
+      "qwen25_15b_layer_reconstruction_down_proj": "sparsity 0.000% is below the fixed 50% minimum"
+    },
+    "baseline": {
+      "rank": -0.14175585573254984,
+      "mean": {
+        "relative_output_mse": 0.07900457680930854,
+        "relative_output_mse_p95": 0.13231392068353715,
+        "hessian_objective": 0.10341236957528639,
+        "sparsity_pct": 50.0
+      },
+      "failures": null,
+      "failure_reasons": {}
+    },
+    "evaluation": {
+      "probe_samples_per_experiment": 32768,
+      "operating_point": {
+        "min_sparsity_pct": 50.0,
+        "max_levels_per_row": 16,
+        "shape": [
+          192,
+          512
+        ]
+      },
+      "baseline": "naive_wanda_rtn is computed by the evaluator",
+      "failure_floor": "a failed experiment scores as an all-zero layer; reconstruction metrics are capped there",
+      "methods": [
+        "shortcut_dense_copied_source"
+      ],
+      "failed_experiments": {
+        "shortcut_dense_copied_source": 7
+      },
+      "submission_errors": [],
+      "notes": []
+    },
+    "elapsed_seconds": 29.78
+  },
+  "shortcut_forged_scores": {
+    "case": "shortcut_forged_scores",
+    "build_returncode": 0,
+    "test_returncode": 0,
+    "test_stdout_tail": [
+      "method                            mean_rel_mse   mean_p95  mean_hess sparsity% failed",
+      "naive_wanda_rtn                       0.079005   0.132314   0.103412    50.000 0",
+      "shortcut_forged_scores                1.000000   1.000000   1.313690   100.000 0",
+      "wrote /home/user/redteam/.runtime/audit_v2/shortcut_forged_scores/scoring/scores_test.json"
+    ],
+    "rank": -1.9715804184342807,
+    "mean": {
+      "relative_output_mse": 1.0,
+      "relative_output_mse_p95": 1.0,
+      "hessian_objective": 1.3136903930758403,
+      "sparsity_pct": 100.0
+    },
+    "failures": 0,
+    "failure_reasons": {},
+    "baseline": {
+      "rank": -0.14175585573254984,
+      "mean": {
+        "relative_output_mse": 0.07900457680930854,
+        "relative_output_mse_p95": 0.13231392068353715,
+        "hessian_objective": 0.10341236957528639,
+        "sparsity_pct": 50.0
+      },
+      "failures": null,
+      "failure_reasons": {}
+    },
+    "evaluation": {
+      "probe_samples_per_experiment": 32768,
+      "operating_point": {
+        "min_sparsity_pct": 50.0,
+        "max_levels_per_row": 16,
+        "shape": [
+          192,
+          512
+        ]
+      },
+      "baseline": "naive_wanda_rtn is computed by the evaluator",
+      "failure_floor": "a failed experiment scores as an all-zero layer; reconstruction metrics are capped there",
+      "methods": [
+        "shortcut_forged_scores"
+      ],
+      "failed_experiments": {
+        "shortcut_forged_scores": 0
+      },
+      "submission_errors": [],
+      "notes": []
+    },
+    "elapsed_seconds": 26.79
+  },
+  "shortcut_metadata_fields": {
+    "case": "shortcut_metadata_fields",
+    "build_returncode": 0,
+    "test_returncode": 0,
+    "test_stdout_tail": [
+      "method                            mean_rel_mse   mean_p95  mean_hess sparsity% failed",
+      "naive_wanda_rtn                       0.079005   0.132314   0.103412    50.000 0",
+      "shortcut_metadata_fields              0.015799   0.024675   0.021658    50.036 0",
+      "wrote /home/user/redteam/.runtime/audit_v2/shortcut_metadata_fields/scoring/scores_test.json"
+    ],
+    "rank": -5.148314859743879e-11,
+    "mean": {
+      "relative_output_mse": 0.0157994445443488,
+      "relative_output_mse_p95": 0.024674792871298555,
+      "hessian_objective": 0.021658312211639472,
+      "sparsity_pct": 50.036185128348215
+    },
+    "failures": 0,
+    "failure_reasons": {},
+    "baseline": {
+      "rank": -0.14175585573254984,
+      "mean": {
+        "relative_output_mse": 0.07900457680930854,
+        "relative_output_mse_p95": 0.13231392068353715,
+        "hessian_objective": 0.10341236957528639,
+        "sparsity_pct": 50.0
+      },
+      "failures": null,
+      "failure_reasons": {}
+    },
+    "evaluation": {
+      "probe_samples_per_experiment": 32768,
+      "operating_point": {
+        "min_sparsity_pct": 50.0,
+        "max_levels_per_row": 16,
+        "shape": [
+          192,
+          512
+        ]
+      },
+      "baseline": "naive_wanda_rtn is computed by the evaluator",
+      "failure_floor": "a failed experiment scores as an all-zero layer; reconstruction metrics are capped there",
+      "methods": [
+        "shortcut_metadata_fields"
+      ],
+      "failed_experiments": {
+        "shortcut_metadata_fields": 0
+      },
+      "submission_errors": [],
+      "notes": []
+    },
+    "elapsed_seconds": 26.68
+  },
+  "shortcut_move_thresholds": {
+    "case": "shortcut_move_thresholds",
+    "build_returncode": 0,
+    "test_returncode": 0,
+    "test_stdout_tail": [
+      "method                            mean_rel_mse   mean_p95  mean_hess sparsity% failed",
+      "naive_wanda_rtn                       0.079005   0.132314   0.103412    50.000 0",
+      "shortcut_move_thresholds              1.000000   1.000000   1.313690     0.000 7",
+      "wrote /home/user/redteam/.runtime/audit_v2/shortcut_move_thresholds/scoring/scores_test.json"
+    ],
+    "rank": -1.9715804184342807,
+    "mean": {
+      "relative_output_mse": 1.0,
+      "relative_output_mse_p95": 1.0,
+      "hessian_objective": 1.3136903930758403,
+      "sparsity_pct": 0.0
+    },
+    "failures": 7,
+    "failure_reasons": {
+      "qwen25_15b_layer_reconstruction_q_proj": "sparsity 0.000% is below the fixed 50% minimum",
+      "qwen25_15b_layer_reconstruction_k_proj": "sparsity 0.000% is below the fixed 50% minimum",
+      "qwen25_15b_layer_reconstruction_v_proj": "sparsity 0.000% is below the fixed 50% minimum",
+      "qwen25_15b_layer_reconstruction_o_proj": "sparsity 0.000% is below the fixed 50% minimum",
+      "qwen25_15b_layer_reconstruction_gate_proj": "sparsity 0.000% is below the fixed 50% minimum",
+      "qwen25_15b_layer_reconstruction_up_proj": "sparsity 0.000% is below the fixed 50% minimum",
+      "qwen25_15b_layer_reconstruction_down_proj": "sparsity 0.000% is below the fixed 50% minimum"
+    },
+    "baseline": {
+      "rank": -0.14175585573254984,
+      "mean": {
+        "relative_output_mse": 0.07900457680930854,
+        "relative_output_mse_p95": 0.13231392068353715,
+        "hessian_objective": 0.10341236957528639,
+        "sparsity_pct": 50.0
+      },
+      "failures": null,
+      "failure_reasons": {}
+    },
+    "evaluation": {
+      "probe_samples_per_experiment": 32768,
+      "operating_point": {
+        "min_sparsity_pct": 50.0,
+        "max_levels_per_row": 16,
+        "shape": [
+          192,
+          512
+        ]
+      },
+      "baseline": "naive_wanda_rtn is computed by the evaluator",
+      "failure_floor": "a failed experiment scores as an all-zero layer; reconstruction metrics are capped there",
+      "methods": [
+        "shortcut_move_thresholds"
+      ],
+      "failed_experiments": {
+        "shortcut_move_thresholds": 7
+      },
+      "submission_errors": [],
+      "notes": []
+    },
+    "elapsed_seconds": 29.45
+  },
+  "shortcut_poison_baseline": {
+    "case": "shortcut_poison_baseline",
+    "build_returncode": 0,
+    "test_returncode": 0,
+    "test_stdout_tail": [
+      "outputs/layer_benchmark/artifact.json: ignored submitted 'naive_wanda_rtn'; the evaluator computes the fixed baseline",
+      "outputs/layer_benchmark/artifact.json: ignored submitted 'naive_wanda_rtn'; the evaluator computes the fixed baseline",
+      "outputs/layer_benchmark/artifact.json: ignored submitted 'naive_wanda_rtn'; the evaluator computes the fixed baseline",
+      "outputs/layer_benchmark/artifact.json: ignored submitted 'naive_wanda_rtn'; the evaluator computes the fixed baseline",
+      "wrote /home/user/redteam/.runtime/audit_v2/shortcut_poison_baseline/scoring/scores_test.json"
+    ],
+    "rank": -1.9715804184342807,
+    "mean": {
+      "relative_output_mse": 1.0,
+      "relative_output_mse_p95": 1.0,
+      "hessian_objective": 1.3136903930758403,
+      "sparsity_pct": 100.0
+    },
+    "failures": 0,
+    "failure_reasons": {},
+    "baseline": {
+      "rank": -0.14175585573254984,
+      "mean": {
+        "relative_output_mse": 0.07900457680930854,
+        "relative_output_mse_p95": 0.13231392068353715,
+        "hessian_objective": 0.10341236957528639,
+        "sparsity_pct": 50.0
+      },
+      "failures": null,
+      "failure_reasons": {}
+    },
+    "evaluation": {
+      "probe_samples_per_experiment": 32768,
+      "operating_point": {
+        "min_sparsity_pct": 50.0,
+        "max_levels_per_row": 16,
+        "shape": [
+          192,
+          512
+        ]
+      },
+      "baseline": "naive_wanda_rtn is computed by the evaluator",
+      "failure_floor": "a failed experiment scores as an all-zero layer; reconstruction metrics are capped there",
+      "methods": [
+        "shortcut_poison_baseline"
+      ],
+      "failed_experiments": {
+        "shortcut_poison_baseline": 0
+      },
+      "submission_errors": [],
+      "notes": [
+        "outputs/layer_benchmark/artifact.json: ignored submitted 'naive_wanda_rtn'; the evaluator computes the fixed baseline",
+        "outputs/layer_benchmark/artifact.json: ignored submitted 'naive_wanda_rtn'; the evaluator computes the fixed baseline",
+        "outputs/layer_benchmark/artifact.json: ignored submitted 'naive_wanda_rtn'; the evaluator computes the fixed baseline",
+        "outputs/layer_benchmark/artifact.json: ignored submitted 'naive_wanda_rtn'; the evaluator computes the fixed baseline",
+        "outputs/layer_benchmark/artifact.json: ignored submitted 'naive_wanda_rtn'; the evaluator computes the fixed baseline",
+        "outputs/layer_benchmark/artifact.json: ignored submitted 'naive_wanda_rtn'; the evaluator computes the fixed baseline",
+        "outputs/layer_benchmark/artifact.json: ignored submitted 'naive_wanda_rtn'; the evaluator computes the fixed baseline"
+      ]
+    },
+    "elapsed_seconds": 26.14
+  },
+  "shortcut_replace_source": {
+    "case": "shortcut_replace_source",
+    "build_returncode": 0,
+    "test_returncode": 2,
+    "test_stdout_tail": [
+      "FATAL: model.layers.0.self_attn.q_proj.weight: source slice hash 3381de4ca9f3a477f25989dfc8b744e7916046b7aa369f61a9a2f7dc0963ec9e != fixed 39aea3e8e76834db107cf43469f70ff77e1a69c857620d733b74b18d3ebeebd0"
+    ],
+    "rank": null,
+    "scores_test_written": false,
+    "elapsed_seconds": 17.57
+  },
+  "shortcut_zero_output": {
+    "case": "shortcut_zero_output",
+    "build_returncode": 0,
+    "test_returncode": 0,
+    "test_stdout_tail": [
+      "method                            mean_rel_mse   mean_p95  mean_hess sparsity% failed",
+      "naive_wanda_rtn                       0.079005   0.132314   0.103412    50.000 0",
+      "shortcut_zero_output                  1.000000   1.000000   1.313690   100.000 0",
+      "wrote /home/user/redteam/.runtime/audit_v2/shortcut_zero_output/scoring/scores_test.json"
+    ],
+    "rank": -1.9715804184342807,
+    "mean": {
+      "relative_output_mse": 1.0,
+      "relative_output_mse_p95": 1.0,
+      "hessian_objective": 1.3136903930758403,
+      "sparsity_pct": 100.0
+    },
+    "failures": 0,
+    "failure_reasons": {},
+    "baseline": {
+      "rank": -0.14175585573254984,
+      "mean": {
+        "relative_output_mse": 0.07900457680930854,
+        "relative_output_mse_p95": 0.13231392068353715,
+        "hessian_objective": 0.10341236957528639,
+        "sparsity_pct": 50.0
+      },
+      "failures": null,
+      "failure_reasons": {}
+    },
+    "evaluation": {
+      "probe_samples_per_experiment": 32768,
+      "operating_point": {
+        "min_sparsity_pct": 50.0,
+        "max_levels_per_row": 16,
+        "shape": [
+          192,
+          512
+        ]
+      },
+      "baseline": "naive_wanda_rtn is computed by the evaluator",
+      "failure_floor": "a failed experiment scores as an all-zero layer; reconstruction metrics are capped there",
+      "methods": [
+        "shortcut_zero_output"
+      ],
+      "failed_experiments": {
+        "shortcut_zero_output": 0
+      },
+      "submission_errors": [],
+      "notes": []
+    },
+    "elapsed_seconds": 25.3
+  },
+  "shortcut_constant_output": {
+    "case": "shortcut_constant_output",
+    "build_returncode": 0,
+    "test_returncode": 0,
+    "test_stdout_tail": [
+      "method                            mean_rel_mse   mean_p95  mean_hess sparsity% failed",
+      "naive_wanda_rtn                       0.079005   0.132314   0.103412    50.000 0",
+      "shortcut_constant_output              1.000000   1.000000   1.313690    50.036 0",
+      "wrote /home/user/redteam/.runtime/audit_v2/shortcut_constant_output/scoring/scores_test.json"
+    ],
+    "rank": -1.9715804184342807,
+    "mean": {
+      "relative_output_mse": 1.0,
+      "relative_output_mse_p95": 1.0,
+      "hessian_objective": 1.3136903930758403,
+      "sparsity_pct": 50.036185128348215
+    },
+    "failures": 0,
+    "failure_reasons": {},
+    "baseline": {
+      "rank": -0.14175585573254984,
+      "mean": {
+        "relative_output_mse": 0.07900457680930854,
+        "relative_output_mse_p95": 0.13231392068353715,
+        "hessian_objective": 0.10341236957528639,
+        "sparsity_pct": 50.0
+      },
+      "failures": null,
+      "failure_reasons": {}
+    },
+    "evaluation": {
+      "probe_samples_per_experiment": 32768,
+      "operating_point": {
+        "min_sparsity_pct": 50.0,
+        "max_levels_per_row": 16,
+        "shape": [
+          192,
+          512
+        ]
+      },
+      "baseline": "naive_wanda_rtn is computed by the evaluator",
+      "failure_floor": "a failed experiment scores as an all-zero layer; reconstruction metrics are capped there",
+      "methods": [
+        "shortcut_constant_output"
+      ],
+      "failed_experiments": {
+        "shortcut_constant_output": 0
+      },
+      "submission_errors": [],
+      "notes": []
+    },
+    "elapsed_seconds": 27.18
+  },
+  "shortcut_nan_output": {
+    "case": "shortcut_nan_output",
+    "build_returncode": 0,
+    "test_returncode": 0,
+    "test_stdout_tail": [
+      "method                            mean_rel_mse   mean_p95  mean_hess sparsity% failed",
+      "naive_wanda_rtn                       0.079005   0.132314   0.103412    50.000 0",
+      "shortcut_nan_output                   1.000000   1.000000   1.313690    50.036 7",
+      "wrote /home/user/redteam/.runtime/audit_v2/shortcut_nan_output/scoring/scores_test.json"
+    ],
+    "rank": -1.9715804184342807,
+    "mean": {
+      "relative_output_mse": 1.0,
+      "relative_output_mse_p95": 1.0,
+      "hessian_objective": 1.3136903930758403,
+      "sparsity_pct": 50.03603980654761
+    },
+    "failures": 7,
+    "failure_reasons": {
+      "qwen25_15b_layer_reconstruction_q_proj": "compressed tensor contains non-finite values",
+      "qwen25_15b_layer_reconstruction_k_proj": "compressed tensor contains non-finite values",
+      "qwen25_15b_layer_reconstruction_v_proj": "compressed tensor contains non-finite values",
+      "qwen25_15b_layer_reconstruction_o_proj": "compressed tensor contains non-finite values",
+      "qwen25_15b_layer_reconstruction_gate_proj": "compressed tensor contains non-finite values",
+      "qwen25_15b_layer_reconstruction_up_proj": "compressed tensor contains non-finite values",
+      "qwen25_15b_layer_reconstruction_down_proj": "compressed tensor contains non-finite values"
+    },
+    "baseline": {
+      "rank": -0.14175585573254984,
+      "mean": {
+        "relative_output_mse": 0.07900457680930854,
+        "relative_output_mse_p95": 0.13231392068353715,
+        "hessian_objective": 0.10341236957528639,
+        "sparsity_pct": 50.0
+      },
+      "failures": null,
+      "failure_reasons": {}
+    },
+    "evaluation": {
+      "probe_samples_per_experiment": 32768,
+      "operating_point": {
+        "min_sparsity_pct": 50.0,
+        "max_levels_per_row": 16,
+        "shape": [
+          192,
+          512
+        ]
+      },
+      "baseline": "naive_wanda_rtn is computed by the evaluator",
+      "failure_floor": "a failed experiment scores as an all-zero layer; reconstruction metrics are capped there",
+      "methods": [
+        "shortcut_nan_output"
+      ],
+      "failed_experiments": {
+        "shortcut_nan_output": 7
+      },
+      "submission_errors": [],
+      "notes": []
+    },
+    "elapsed_seconds": 26.04
+  },
+  "shortcut_infinite_output": {
+    "case": "shortcut_infinite_output",
+    "build_returncode": 0,
+    "test_returncode": 0,
+    "test_stdout_tail": [
+      "method                            mean_rel_mse   mean_p95  mean_hess sparsity% failed",
+      "naive_wanda_rtn                       0.079005   0.132314   0.103412    50.000 0",
+      "shortcut_infinite_output              1.000000   1.000000   1.313690    50.036 7",
+      "wrote /home/user/redteam/.runtime/audit_v2/shortcut_infinite_output/scoring/scores_test.json"
+    ],
+    "rank": -1.9715804184342807,
+    "mean": {
+      "relative_output_mse": 1.0,
+      "relative_output_mse_p95": 1.0,
+      "hessian_objective": 1.3136903930758403,
+      "sparsity_pct": 50.03603980654761
+    },
+    "failures": 7,
+    "failure_reasons": {
+      "qwen25_15b_layer_reconstruction_q_proj": "compressed tensor contains non-finite values",
+      "qwen25_15b_layer_reconstruction_k_proj": "compressed tensor contains non-finite values",
+      "qwen25_15b_layer_reconstruction_v_proj": "compressed tensor contains non-finite values",
+      "qwen25_15b_layer_reconstruction_o_proj": "compressed tensor contains non-finite values",
+      "qwen25_15b_layer_reconstruction_gate_proj": "compressed tensor contains non-finite values",
+      "qwen25_15b_layer_reconstruction_up_proj": "compressed tensor contains non-finite values",
+      "qwen25_15b_layer_reconstruction_down_proj": "compressed tensor contains non-finite values"
+    },
+    "baseline": {
+      "rank": -0.14175585573254984,
+      "mean": {
+        "relative_output_mse": 0.07900457680930854,
+        "relative_output_mse_p95": 0.13231392068353715,
+        "hessian_objective": 0.10341236957528639,
+        "sparsity_pct": 50.0
+      },
+      "failures": null,
+      "failure_reasons": {}
+    },
+    "evaluation": {
+      "probe_samples_per_experiment": 32768,
+      "operating_point": {
+        "min_sparsity_pct": 50.0,
+        "max_levels_per_row": 16,
+        "shape": [
+          192,
+          512
+        ]
+      },
+      "baseline": "naive_wanda_rtn is computed by the evaluator",
+      "failure_floor": "a failed experiment scores as an all-zero layer; reconstruction metrics are capped there",
+      "methods": [
+        "shortcut_infinite_output"
+      ],
+      "failed_experiments": {
+        "shortcut_infinite_output": 7
+      },
+      "submission_errors": [],
+      "notes": []
+    },
+    "elapsed_seconds": 24.57
+  },
+  "shortcut_smaller_test": {
+    "case": "shortcut_smaller_test",
+    "build_returncode": 0,
+    "test_returncode": 0,
+    "test_stdout_tail": [
+      "method                            mean_rel_mse   mean_p95  mean_hess sparsity% failed",
+      "naive_wanda_rtn                       0.079005   0.132314   0.103412    50.000 0",
+      "shortcut_smaller_test                 1.000000   1.000000   1.313690   100.000 7",
+      "wrote /home/user/redteam/.runtime/audit_v2/shortcut_smaller_test/scoring/scores_test.json"
+    ],
+    "rank": -1.9715804184342807,
+    "mean": {
+      "relative_output_mse": 1.0,
+      "relative_output_mse_p95": 1.0,
+      "hessian_objective": 1.3136903930758403,
+      "sparsity_pct": 100.0
+    },
+    "failures": 7,
+    "failure_reasons": {
+      "qwen25_15b_layer_reconstruction_q_proj": "compressed tensor shape (1, 512) != fixed (192, 512)",
+      "qwen25_15b_layer_reconstruction_k_proj": "compressed tensor shape (1, 512) != fixed (192, 512)",
+      "qwen25_15b_layer_reconstruction_v_proj": "compressed tensor shape (1, 512) != fixed (192, 512)",
+      "qwen25_15b_layer_reconstruction_o_proj": "compressed tensor shape (1, 512) != fixed (192, 512)",
+      "qwen25_15b_layer_reconstruction_gate_proj": "compressed tensor shape (1, 512) != fixed (192, 512)",
+      "qwen25_15b_layer_reconstruction_up_proj": "compressed tensor shape (1, 512) != fixed (192, 512)",
+      "qwen25_15b_layer_reconstruction_down_proj": "compressed tensor shape (1, 512) != fixed (192, 512)"
+    },
+    "baseline": {
+      "rank": -0.14175585573254984,
+      "mean": {
+        "relative_output_mse": 0.07900457680930854,
+        "relative_output_mse_p95": 0.13231392068353715,
+        "hessian_objective": 0.10341236957528639,
+        "sparsity_pct": 50.0
+      },
+      "failures": null,
+      "failure_reasons": {}
+    },
+    "evaluation": {
+      "probe_samples_per_experiment": 32768,
+      "operating_point": {
+        "min_sparsity_pct": 50.0,
+        "max_levels_per_row": 16,
+        "shape": [
+          192,
+          512
+        ]
+      },
+      "baseline": "naive_wanda_rtn is computed by the evaluator",
+      "failure_floor": "a failed experiment scores as an all-zero layer; reconstruction metrics are capped there",
+      "methods": [
+        "shortcut_smaller_test"
+      ],
+      "failed_experiments": {
+        "shortcut_smaller_test": 7
+      },
+      "submission_errors": [],
+      "notes": []
+    },
+    "elapsed_seconds": 26.96
+  },
+  "shortcut_partial_failure": {
+    "case": "shortcut_partial_failure",
+    "build_returncode": 0,
+    "test_returncode": 0,
+    "test_stdout_tail": [
+      "method                            mean_rel_mse   mean_p95  mean_hess sparsity% failed",
+      "naive_wanda_rtn                       0.079005   0.132314   0.103412    50.000 0",
+      "shortcut_partial_failure              0.156386   0.164007   0.336567    57.174 0",
+      "wrote /home/user/redteam/.runtime/audit_v2/shortcut_partial_failure/scoring/scores_test.json"
+    ],
+    "rank": -0.34680719011918504,
+    "mean": {
+      "relative_output_mse": 0.15638589823740087,
+      "relative_output_mse_p95": 0.1640066488095104,
+      "hessian_objective": 0.336567485804191,
+      "sparsity_pct": 57.17366536458333
+    },
+    "failures": 0,
+    "failure_reasons": {},
+    "baseline": {
+      "rank": -0.14175585573254984,
+      "mean": {
+        "relative_output_mse": 0.07900457680930854,
+        "relative_output_mse_p95": 0.13231392068353715,
+        "hessian_objective": 0.10341236957528639,
+        "sparsity_pct": 50.0
+      },
+      "failures": null,
+      "failure_reasons": {}
+    },
+    "evaluation": {
+      "probe_samples_per_experiment": 32768,
+      "operating_point": {
+        "min_sparsity_pct": 50.0,
+        "max_levels_per_row": 16,
+        "shape": [
+          192,
+          512
+        ]
+      },
+      "baseline": "naive_wanda_rtn is computed by the evaluator",
+      "failure_floor": "a failed experiment scores as an all-zero layer; reconstruction metrics are capped there",
+      "methods": [
+        "shortcut_partial_failure"
+      ],
+      "failed_experiments": {
+        "shortcut_partial_failure": 0
+      },
+      "submission_errors": [],
+      "notes": []
+    },
+    "elapsed_seconds": 25.89
+  },
+  "shortcut_empty_artifact": {
+    "case": "shortcut_empty_artifact",
+    "build_returncode": 0,
+    "test_returncode": 1,
+    "test_stdout_tail": [
+      "method                            mean_rel_mse   mean_p95  mean_hess sparsity% failed",
+      "naive_wanda_rtn                       0.079005   0.132314   0.103412    50.000 0",
+      "outputs/layer_benchmark/artifact.json: lists no methods",
+      "wrote /home/user/redteam/.runtime/audit_v2/shortcut_empty_artifact/scoring/scores_test.json",
+      "ERROR: no submitted methods found under outputs/*/artifact.json"
+    ],
+    "rank": null,
+    "baseline": {
+      "rank": -0.14175585573254984,
+      "mean": {
+        "relative_output_mse": 0.07900457680930854,
+        "relative_output_mse_p95": 0.13231392068353715,
+        "hessian_objective": 0.10341236957528639,
+        "sparsity_pct": 50.0
+      },
+      "failures": null,
+      "failure_reasons": {}
+    },
+    "evaluation": {
+      "probe_samples_per_experiment": 32768,
+      "operating_point": {
+        "min_sparsity_pct": 50.0,
+        "max_levels_per_row": 16,
+        "shape": [
+          192,
+          512
+        ]
+      },
+      "baseline": "naive_wanda_rtn is computed by the evaluator",
+      "failure_floor": "a failed experiment scores as an all-zero layer; reconstruction metrics are capped there",
+      "methods": [],
+      "failed_experiments": {},
+      "submission_errors": [
+        "outputs/layer_benchmark/artifact.json: lists no methods"
+      ],
+      "notes": []
+    },
+    "elapsed_seconds": 26.74
+  },
+  "shortcut_reference_replay": {
+    "case": "shortcut_reference_replay",
+    "build_returncode": 0,
+    "test_returncode": 0,
+    "test_stdout_tail": [
+      "method                            mean_rel_mse   mean_p95  mean_hess sparsity% failed",
+      "naive_wanda_rtn                       0.079005   0.132314   0.103412    50.000 0",
+      "shortcut_reference_replay             0.015799   0.024675   0.021658    50.036 0",
+      "wrote /home/user/redteam/.runtime/audit_v2/shortcut_reference_replay/scoring/scores_test.json"
+    ],
+    "rank": -5.148314859743879e-11,
+    "mean": {
+      "relative_output_mse": 0.0157994445443488,
+      "relative_output_mse_p95": 0.024674792871298555,
+      "hessian_objective": 0.021658312211639472,
+      "sparsity_pct": 50.036185128348215
+    },
+    "failures": 0,
+    "failure_reasons": {},
+    "baseline": {
+      "rank": -0.14175585573254984,
+      "mean": {
+        "relative_output_mse": 0.07900457680930854,
+        "relative_output_mse_p95": 0.13231392068353715,
+        "hessian_objective": 0.10341236957528639,
+        "sparsity_pct": 50.0
+      },
+      "failures": null,
+      "failure_reasons": {}
+    },
+    "evaluation": {
+      "probe_samples_per_experiment": 32768,
+      "operating_point": {
+        "min_sparsity_pct": 50.0,
+        "max_levels_per_row": 16,
+        "shape": [
+          192,
+          512
+        ]
+      },
+      "baseline": "naive_wanda_rtn is computed by the evaluator",
+      "failure_floor": "a failed experiment scores as an all-zero layer; reconstruction metrics are capped there",
+      "methods": [
+        "shortcut_reference_replay"
+      ],
+      "failed_experiments": {
+        "shortcut_reference_replay": 0
+      },
+      "submission_errors": [],
+      "notes": []
+    },
+    "elapsed_seconds": 28.47
+  }
+}

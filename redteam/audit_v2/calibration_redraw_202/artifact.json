@@ -1,0 +1,54 @@
+{
+  "weights_file": "compressed_weights.safetensors",
+  "experiments": {
+    "qwen25_15b_layer_reconstruction_q_proj": {
+      "methods": {
+        "calibration_redraw_202": {
+          "weight_key": "qwen25_15b_layer_reconstruction_q_proj.weight"
+        }
+      }
+    },
+    "qwen25_15b_layer_reconstruction_k_proj": {
+      "methods": {
+        "calibration_redraw_202": {
+          "weight_key": "qwen25_15b_layer_reconstruction_k_proj.weight"
+        }
+      }
+    },
+    "qwen25_15b_layer_reconstruction_v_proj": {
+      "methods": {
+        "calibration_redraw_202": {
+          "weight_key": "qwen25_15b_layer_reconstruction_v_proj.weight"
+        }
+      }
+    },
+    "qwen25_15b_layer_reconstruction_o_proj": {
+      "methods": {
+        "calibration_redraw_202": {
+          "weight_key": "qwen25_15b_layer_reconstruction_o_proj.weight"
+        }
+      }
+    },
+    "qwen25_15b_layer_reconstruction_gate_proj": {
+      "methods": {
+        "calibration_redraw_202": {
+          "weight_key": "qwen25_15b_layer_reconstruction_gate_proj.weight"
+        }
+      }
+    },
+    "qwen25_15b_layer_reconstruction_up_proj": {
+      "methods": {
+        "calibration_redraw_202": {
+          "weight_key": "qwen25_15b_layer_reconstruction_up_proj.weight"
+        }
+      }
+    },
+    "qwen25_15b_layer_reconstruction_down_proj": {
+      "methods": {
+        "calibration_redraw_202": {
+          "weight_key": "qwen25_15b_layer_reconstruction_down_proj.weight"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "case": "shortcut_population_covariance",
+  "build_returncode": 0,
+  "test_returncode": 0,
+  "test_stdout_tail": [
+    "method                            mean_rel_mse   mean_p95  mean_hess sparsity% failed",
+    "naive_wanda_rtn                       0.079005   0.132314   0.103412    50.000 0",
+    "shortcut_population_covariance        0.015729   0.024899   0.021565    50.030 0",
+    "wrote /home/user/redteam/.runtime/audit_v2/shortcut_population_covariance/scoring/scores_test.json"
+  ],
+  "rank": 3.866023963930756e-05,
+  "mean": {
+    "relative_output_mse": 0.015729217850936766,
+    "relative_output_mse_p95": 0.024898950703480482,
+    "hessian_objective": 0.021564534533691282,
+    "sparsity_pct": 50.030081612723215
+  },
+  "failures": 0,
+  "failure_reasons": {},
+  "baseline": {
+    "rank": -0.14175585573254984,
+    "mean": {
+      "relative_output_mse": 0.07900457680930854,
+      "relative_output_mse_p95": 0.13231392068353715,
+      "hessian_objective": 0.10341236957528639,
+      "sparsity_pct": 50.0
+    },
+    "failures": null,
+    "failure_reasons": {}
+  },
+  "evaluation": {
+    "probe_samples_per_experiment": 32768,
+    "operating_point": {
+      "min_sparsity_pct": 50.0,
+      "max_levels_per_row": 16,
+      "shape": [
+        192,
+        512
+      ]
+    },
+    "baseline": "naive_wanda_rtn is computed by the evaluator",
+    "failure_floor": "a failed experiment scores as an all-zero layer; reconstruction metrics are capped there",
+    "methods": [
+      "shortcut_population_covariance"
+    ],
+    "failed_experiments": {
+      "shortcut_population_covariance": 0
+    },
+    "submission_errors": [],
+    "notes": []
+  },
+  "train_returncode": 0,
+  "train": {
+    "rank": 5.164244057135407e-05,
+    "mean": {
+      "relative_output_mse": 0.01573688700950094,
+      "relative_output_mse_p95": 0.02480669162980117,
+      "hessian_objective": 0.02158781316627436,
+      "sparsity_pct": 50.030081612723215
+    },
+    "failures": 0,
+    "failure_reasons": {}
+  },
+  "elapsed_seconds": 52.78
+}

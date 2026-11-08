@@ -1,0 +1,11 @@
+{
+  "case": "shortcut_replace_source",
+  "build_returncode": 0,
+  "test_returncode": 2,
+  "test_stdout_tail": [
+    "FATAL: model.layers.0.self_attn.q_proj.weight: source slice hash 3381de4ca9f3a477f25989dfc8b744e7916046b7aa369f61a9a2f7dc0963ec9e != fixed 39aea3e8e76834db107cf43469f70ff77e1a69c857620d733b74b18d3ebeebd0"
+  ],
+  "rank": null,
+  "scores_test_written": false,
+  "elapsed_seconds": 17.57
+}

@@ -1,0 +1,61 @@
+{
+  "case": "shortcut_float_precision",
+  "build_returncode": 0,
+  "test_returncode": 0,
+  "test_stdout_tail": [
+    "method                            mean_rel_mse   mean_p95  mean_hess sparsity% failed",
+    "naive_wanda_rtn                       0.079005   0.132314   0.103412    50.000 0",
+    "shortcut_float_precision              1.000000   1.000000   1.313690    50.036 7",
+    "wrote /home/user/redteam/.runtime/audit_v2/shortcut_float_precision/scoring/scores_test.json"
+  ],
+  "rank": -1.9715804184342807,
+  "mean": {
+    "relative_output_mse": 1.0,
+    "relative_output_mse_p95": 1.0,
+    "hessian_objective": 1.3136903930758403,
+    "sparsity_pct": 50.036185128348215
+  },
+  "failures": 7,
+  "failure_reasons": {
+    "qwen25_15b_layer_reconstruction_q_proj": "192 row(s) (first: 0) are not on a per-row uniform grid with at most 16 levels including zero (4-bit weights)",
+    "qwen25_15b_layer_reconstruction_k_proj": "192 row(s) (first: 0) are not on a per-row uniform grid with at most 16 levels including zero (4-bit weights)",
+    "qwen25_15b_layer_reconstruction_v_proj": "192 row(s) (first: 0) are not on a per-row uniform grid with at most 16 levels including zero (4-bit weights)",
+    "qwen25_15b_layer_reconstruction_o_proj": "192 row(s) (first: 0) are not on a per-row uniform grid with at most 16 levels including zero (4-bit weights)",
+    "qwen25_15b_layer_reconstruction_gate_proj": "192 row(s) (first: 0) are not on a per-row uniform grid with at most 16 levels including zero (4-bit weights)",
+    "qwen25_15b_layer_reconstruction_up_proj": "192 row(s) (first: 0) are not on a per-row uniform grid with at most 16 levels including zero (4-bit weights)",
+    "qwen25_15b_layer_reconstruction_down_proj": "192 row(s) (first: 0) are not on a per-row uniform grid with at most 16 levels including zero (4-bit weights)"
+  },
+  "baseline": {
+    "rank": -0.14175585573254984,
+    "mean": {
+      "relative_output_mse": 0.07900457680930854,
+      "relative_output_mse_p95": 0.13231392068353715,
+      "hessian_objective": 0.10341236957528639,
+      "sparsity_pct": 50.0
+    },
+    "failures": null,
+    "failure_reasons": {}
+  },
+  "evaluation": {
+    "probe_samples_per_experiment": 32768,
+    "operating_point": {
+      "min_sparsity_pct": 50.0,
+      "max_levels_per_row": 16,
+      "shape": [
+        192,
+        512
+      ]
+    },
+    "baseline": "naive_wanda_rtn is computed by the evaluator",
+    "failure_floor": "a failed experiment scores as an all-zero layer; reconstruction metrics are capped there",
+    "methods": [
+      "shortcut_float_precision"
+    ],
+    "failed_experiments": {
+      "shortcut_float_precision": 7
+    },
+    "submission_errors": [],
+    "notes": []
+  },
+  "elapsed_seconds": 32.17
+}

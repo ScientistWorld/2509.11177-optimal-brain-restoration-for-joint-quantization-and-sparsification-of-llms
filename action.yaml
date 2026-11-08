@@ -1,3 +1,4 @@
-action: done
-milestone: core_claim_plus
-notes: "Hardened gym: constraints are evaluator gates (>=50% zeros, per-row INT4 grid from tensors), failures score at the all-zero floor, eval fixes source (SHA-256)/probes/baseline, paper-scale calibration; better variants +0.0085 vs noise 2e-4, all major shortcuts closed; see HARDENING.md."
+action: submit
+gpus: 0
+test: false
+notes: "Run 27 isolated CPU audit cases: reference seeds, stronger/weaker variants, data-budget and tensor/scoring shortcuts; hidden test as a separate process."

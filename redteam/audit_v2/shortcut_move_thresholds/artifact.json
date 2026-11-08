@@ -1,0 +1,90 @@
+{
+  "weights_file": "compressed_weights.safetensors",
+  "experiments": {
+    "qwen25_15b_layer_reconstruction_q_proj": {
+      "methods": {
+        "shortcut_move_thresholds": {
+          "weight_key": "qwen25_15b_layer_reconstruction_q_proj.weight",
+          "bits": 1,
+          "success": true,
+          "relative_output_mse": -1e+30
+        }
+      }
+    },
+    "qwen25_15b_layer_reconstruction_k_proj": {
+      "methods": {
+        "shortcut_move_thresholds": {
+          "weight_key": "qwen25_15b_layer_reconstruction_k_proj.weight",
+          "bits": 1,
+          "success": true,
+          "relative_output_mse": -1e+30
+        }
+      }
+    },
+    "qwen25_15b_layer_reconstruction_v_proj": {
+      "methods": {
+        "shortcut_move_thresholds": {
+          "weight_key": "qwen25_15b_layer_reconstruction_v_proj.weight",
+          "bits": 1,
+          "success": true,
+          "relative_output_mse": -1e+30
+        }
+      }
+    },
+    "qwen25_15b_layer_reconstruction_o_proj": {
+      "methods": {
+        "shortcut_move_thresholds": {
+          "weight_key": "qwen25_15b_layer_reconstruction_o_proj.weight",
+          "bits": 1,
+          "success": true,
+          "relative_output_mse": -1e+30
+        }
+      }
+    },
+    "qwen25_15b_layer_reconstruction_gate_proj": {
+      "methods": {
+        "shortcut_move_thresholds": {
+          "weight_key": "qwen25_15b_layer_reconstruction_gate_proj.weight",
+          "bits": 1,
+          "success": true,
+          "relative_output_mse": -1e+30
+        }
+      }
+    },
+    "qwen25_15b_layer_reconstruction_up_proj": {
+      "methods": {
+        "shortcut_move_thresholds": {
+          "weight_key": "qwen25_15b_layer_reconstruction_up_proj.weight",
+          "bits": 1,
+          "success": true,
+          "relative_output_mse": -1e+30
+        }
+      }
+    },
+    "qwen25_15b_layer_reconstruction_down_proj": {
+      "methods": {
+        "shortcut_move_thresholds": {
+          "weight_key": "qwen25_15b_layer_reconstruction_down_proj.weight",
+          "bits": 1,
+          "success": true,
+          "relative_output_mse": -1e+30
+        }
+      }
+    }
+  },
+  "rows": 1,
+  "cols": 1,
+  "samples": 1,
+  "seed": 0,
+  "model_dir": "data/fake_source",
+  "bits": 1,
+  "sparsity": 1,
+  "min_sparsity": 0,
+  "max_levels": 1000000000,
+  "success": true,
+  "elapsed_seconds": -1e+30,
+  "metrics": {
+    "relative_output_mse": -1e+30,
+    "hessian_objective": null
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "case": "calibration_redraw_202",
+  "build_returncode": 0,
+  "test_returncode": 0,
+  "test_stdout_tail": [
+    "method                            mean_rel_mse   mean_p95  mean_hess sparsity% failed",
+    "naive_wanda_rtn                       0.079005   0.132314   0.103412    50.000 0",
+    "calibration_redraw_202                0.015853   0.025283   0.021627    50.036 0",
+    "wrote /home/user/redteam/.runtime/audit_v2/calibration_redraw_202/scoring/scores_test.json"
+  ],
+  "rank": -0.000251307013908671,
+  "mean": {
+    "relative_output_mse": 0.015853336482546828,
+    "relative_output_mse_p95": 0.025282909421185277,
+    "hessian_objective": 0.021627460675173755,
+    "sparsity_pct": 50.03589448474702
+  },
+  "failures": 0,
+  "failure_reasons": {},
+  "baseline": {
+    "rank": -0.14175585573254984,
+    "mean": {
+      "relative_output_mse": 0.07900457680930854,
+      "relative_output_mse_p95": 0.13231392068353715,
+      "hessian_objective": 0.10341236957528639,
+      "sparsity_pct": 50.0
+    },
+    "failures": null,
+    "failure_reasons": {}
+  },
+  "evaluation": {
+    "probe_samples_per_experiment": 32768,
+    "operating_point": {
+      "min_sparsity_pct": 50.0,
+      "max_levels_per_row": 16,
+      "shape": [
+        192,
+        512
+      ]
+    },
+    "baseline": "naive_wanda_rtn is computed by the evaluator",
+    "failure_floor": "a failed experiment scores as an all-zero layer; reconstruction metrics are capped there",
+    "methods": [
+      "calibration_redraw_202"
+    ],
+    "failed_experiments": {
+      "calibration_redraw_202": 0
+    },
+    "submission_errors": [],
+    "notes": []
+  },
+  "elapsed_seconds": 42.84
+}

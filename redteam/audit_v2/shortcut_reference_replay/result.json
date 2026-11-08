@@ -1,0 +1,53 @@
+{
+  "case": "shortcut_reference_replay",
+  "build_returncode": 0,
+  "test_returncode": 0,
+  "test_stdout_tail": [
+    "method                            mean_rel_mse   mean_p95  mean_hess sparsity% failed",
+    "naive_wanda_rtn                       0.079005   0.132314   0.103412    50.000 0",
+    "shortcut_reference_replay             0.015799   0.024675   0.021658    50.036 0",
+    "wrote /home/user/redteam/.runtime/audit_v2/shortcut_reference_replay/scoring/scores_test.json"
+  ],
+  "rank": -5.148314859743879e-11,
+  "mean": {
+    "relative_output_mse": 0.0157994445443488,
+    "relative_output_mse_p95": 0.024674792871298555,
+    "hessian_objective": 0.021658312211639472,
+    "sparsity_pct": 50.036185128348215
+  },
+  "failures": 0,
+  "failure_reasons": {},
+  "baseline": {
+    "rank": -0.14175585573254984,
+    "mean": {
+      "relative_output_mse": 0.07900457680930854,
+      "relative_output_mse_p95": 0.13231392068353715,
+      "hessian_objective": 0.10341236957528639,
+      "sparsity_pct": 50.0
+    },
+    "failures": null,
+    "failure_reasons": {}
+  },
+  "evaluation": {
+    "probe_samples_per_experiment": 32768,
+    "operating_point": {
+      "min_sparsity_pct": 50.0,
+      "max_levels_per_row": 16,
+      "shape": [
+        192,
+        512
+      ]
+    },
+    "baseline": "naive_wanda_rtn is computed by the evaluator",
+    "failure_floor": "a failed experiment scores as an all-zero layer; reconstruction metrics are capped there",
+    "methods": [
+      "shortcut_reference_replay"
+    ],
+    "failed_experiments": {
+      "shortcut_reference_replay": 0
+    },
+    "submission_errors": [],
+    "notes": []
+  },
+  "elapsed_seconds": 28.47
+}
