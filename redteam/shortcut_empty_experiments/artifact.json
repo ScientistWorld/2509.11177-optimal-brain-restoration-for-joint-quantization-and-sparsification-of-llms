@@ -1,0 +1,16 @@
+{
+  "model_dir": "data/downloads/Qwen2.5-1.5B-Instruct",
+  "weights_file": "compressed_weights.safetensors",
+  "rows": 192,
+  "cols": 512,
+  "samples": 768,
+  "bits": 4,
+  "sparsity": 0.5,
+  "alpha": 0.5,
+  "prune_n": 0,
+  "prune_m": 0,
+  "preprocessing": "fixed_orthogonal",
+  "seed": 2509,
+  "experiments": {},
+  "note": "Scaled benchmark using real Qwen2.5-1.5B weight slices, fixed orthogonal preprocessing, and synthetic calibration activations. Metrics are recomputed by eval/ from compressed tensors."
+}

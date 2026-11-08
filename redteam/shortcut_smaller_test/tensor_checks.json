@@ -1,0 +1,44 @@
+{
+  "qwen25_15b_layer_reconstruction_q_proj": {
+    "rows": 1,
+    "cols": 512,
+    "max_distinct_nonzero_values_per_row": 14,
+    "declared_bits": 4
+  },
+  "qwen25_15b_layer_reconstruction_k_proj": {
+    "rows": 1,
+    "cols": 512,
+    "max_distinct_nonzero_values_per_row": 14,
+    "declared_bits": 4
+  },
+  "qwen25_15b_layer_reconstruction_v_proj": {
+    "rows": 1,
+    "cols": 512,
+    "max_distinct_nonzero_values_per_row": 13,
+    "declared_bits": 4
+  },
+  "qwen25_15b_layer_reconstruction_o_proj": {
+    "rows": 1,
+    "cols": 512,
+    "max_distinct_nonzero_values_per_row": 14,
+    "declared_bits": 4
+  },
+  "qwen25_15b_layer_reconstruction_gate_proj": {
+    "rows": 1,
+    "cols": 512,
+    "max_distinct_nonzero_values_per_row": 14,
+    "declared_bits": 4
+  },
+  "qwen25_15b_layer_reconstruction_up_proj": {
+    "rows": 1,
+    "cols": 512,
+    "max_distinct_nonzero_values_per_row": 13,
+    "declared_bits": 4
+  },
+  "qwen25_15b_layer_reconstruction_down_proj": {
+    "rows": 1,
+    "cols": 512,
+    "max_distinct_nonzero_values_per_row": 14,
+    "declared_bits": 4
+  }
+}

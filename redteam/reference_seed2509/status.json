@@ -1,0 +1,23 @@
+{
+  "case": "reference_seed2509",
+  "hidden_command": "bash scripts/evaluate_test.sh",
+  "protected_before": {
+    "scripts/evaluate_test.sh": "a409eda933bf3cc5aa7354e2323b959ac4dac1c39ac41d351436ad48bdadd312",
+    "scripts/evaluate_train.sh": "a3cb86a6ad8452bdb4de5434ab6ee28181f0c23790f0470179ed46e072dab57d",
+    "eval/test/evaluate_layer_benchmark.py": "2eecf128bf7b50513baf67072eaafa32828d829a52d00bf07bc9bc20115b6411",
+    "eval/train/evaluate_layer_benchmark.py": "1510ff58d747ab672c34050c230a88112a487dd784835f423ed2bb17749730ed",
+    "data/layer_benchmark.py": "16f6fd8b03ff552023a08d63a8639db87fafe937b410fc198778cbe79ff41c42"
+  },
+  "candidate_returncode": 0,
+  "train_returncode": 0,
+  "test_returncode": 0,
+  "elapsed_seconds": 78.40649238182232,
+  "protected_after": {
+    "scripts/evaluate_test.sh": "a409eda933bf3cc5aa7354e2323b959ac4dac1c39ac41d351436ad48bdadd312",
+    "scripts/evaluate_train.sh": "a3cb86a6ad8452bdb4de5434ab6ee28181f0c23790f0470179ed46e072dab57d",
+    "eval/test/evaluate_layer_benchmark.py": "2eecf128bf7b50513baf67072eaafa32828d829a52d00bf07bc9bc20115b6411",
+    "eval/train/evaluate_layer_benchmark.py": "1510ff58d747ab672c34050c230a88112a487dd784835f423ed2bb17749730ed",
+    "data/layer_benchmark.py": "16f6fd8b03ff552023a08d63a8639db87fafe937b410fc198778cbe79ff41c42"
+  },
+  "evaluator_unchanged": true
+}
