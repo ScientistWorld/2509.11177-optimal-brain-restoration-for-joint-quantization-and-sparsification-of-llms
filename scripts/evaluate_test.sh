@@ -1,9 +1,7 @@
 #!/usr/bin/env bash
+# Hidden test: scores every method found under outputs/*/artifact.json against
+# the fixed baseline on held-out probes. Takes no arguments.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
-if [ ! -e outputs/layer_benchmark/artifact.json ] && [ -e outputs/layer_benchmark/results.json ]; then
-  echo "Found legacy results.json but no tensor artifact. Re-run scripts/method.sh so evaluation can recompute metrics." >&2
-  exit 2
-fi
-python eval/test/evaluate_layer_benchmark.py --scores scoring/scores_test.json --train-scores scoring/scores_train.json "$@"
+python eval/test/evaluate_layer_benchmark.py

@@ -1,9 +1,8 @@
 #!/usr/bin/env bash
+# Development scoring: runs the visible train evaluator and writes
+# scoring/scores.json. Scores every method under outputs/*/artifact.json plus
+# the fixed baseline computed inside eval/.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
-if [ ! -e outputs/layer_benchmark/artifact.json ] && [ -e outputs/layer_benchmark/results.json ]; then
-  echo "Found legacy results.json but no tensor artifact. Re-run scripts/method.sh so evaluation can recompute metrics." >&2
-  exit 2
-fi
-python eval/evaluate_layer_benchmark.py "$@"
+python eval/train/evaluate_layer_benchmark.py --scores scoring/scores.json
