@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
-# The comparison baseline (WANDA 50% mask + per-row symmetric 4-bit RTN, no
-# compensation) is computed inside the evaluators on every run, so it is
-# always present in scoring/scores*.json next to the submitted methods.
-# This script produces the reference method's artifact and scores both.
+# The fixed comparison baseline (quarot_wanda_rtn: WANDA 50% mask per row +
+# per-row symmetric INT4 RTN in the same rotated basis, no compensation) is
+# computed inside both evaluators on every run, so it always appears next to
+# the submitted methods. This script additionally produces the paper's strong
+# joint baseline, SparseGPT + GPTQ, as an ordinary submission
+# (outputs/sparsegpt_gptq/), for comparison only.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
-python method/run_layer_benchmark.py "$@"
-scripts/evaluate.sh
+python method/compress_qwen.py --mode sparsegpt_gptq --method-name sparsegpt_gptq "$@"
