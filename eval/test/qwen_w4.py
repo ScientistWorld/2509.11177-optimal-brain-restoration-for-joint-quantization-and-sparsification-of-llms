@@ -1,4 +1,4 @@
-"""Qwen2.5-1.5B-Instruct with 4-bit sparse weights and 8-bit activations (W4A8KV16).
+"""Qwen2.5-1.5B-Instruct with 4-bit sparse weights and 8- or 4-bit activations.
 
 Fixed model definition of the benchmark. Identical copies live in ``data/``
 (for methods), ``eval/train/`` and ``eval/test/`` (for the evaluators); no copy
@@ -23,15 +23,17 @@ fixed, function-preserving orthogonal basis:
 Without quantization this model computes the same function as the original
 checkpoint (up to float rounding).
 
-Quantized evaluation (``quant=True``, the W4A8KV16 setting of the paper's Table 8)
--------------------------------------------------------------------------------
+Quantized evaluation (``quant=True``): two scored settings, ``SETTINGS``
+-----------------------------------------------------------------------
 * decoder linear weights: whatever the submission provides, as per-output-row
   symmetric INT4 codes in [-8, 7] times one float16 scale per row;
-* activations entering every decoder linear layer: 8-bit symmetric
-  per-token round-to-nearest without clipping (``ACT_BITS``);
-* the KV cache stays in float (``KV_BITS = 16``). ``kv_bits=4`` selects 4-bit
-  asymmetric round-to-nearest per token and head (keys after RoPE and the
-  online Hadamard), used only for diagnostics.
+* activations entering every decoder linear layer: symmetric per-token
+  round-to-nearest without clipping, 8-bit (W4A8KV16, the paper's Table 8
+  setting for this model) or 4-bit (W4A4KV16, the paper's A4 regime);
+* the KV cache stays in float. ``kv_bits=4`` selects 4-bit asymmetric
+  round-to-nearest per token and head (keys after RoPE and the online
+  Hadamard); a 4-bit key cache alone breaks this model (Qwen2's large key
+  biases), so it is used only for diagnostics.
 
 Embedding, LM head, biases and the online transforms stay in float32.
 
@@ -110,7 +112,14 @@ ACT_BITS = 8
 KV_BITS = 16  # 16 = not quantized
 
 # Scoring.
-EXPERIMENT = "qwen25_15b_w4a8kv16_s50"
+# Scored settings: the same submission is evaluated with 8-bit activations
+# (the paper's Table 8 W4A8KV16 row) and with 4-bit activations (its
+# aggressive A4 regime). The KV cache stays in float in both: a 4-bit key
+# cache alone breaks this model (perplexity ~6000 with float weights).
+SETTINGS = {
+    "qwen25_15b_w4a8kv16_s50": {"act_bits": 8, "kv_bits": 16},
+    "qwen25_15b_w4a4kv16_s50": {"act_bits": 4, "kv_bits": 16},
+}
 BASELINE_NAME = "quarot_wanda_rtn"
 METRIC_PPL = "wikitext2_perplexity"
 METRIC_ACC = "avg_zero_shot_accuracy"
@@ -628,8 +637,8 @@ class ZeroShotSet:
             self.item_requests[item].append(r)
 
     @torch.no_grad()
-    def accuracy(self, model: RotatedModel, layers: list, quant: bool = True,
-                 token_budget: int = 24576) -> dict[str, float]:
+    def accuracy(self, model: RotatedModel, layers: list, quant: bool = True, token_budget: int = 24576,
+                 act_bits: int = ACT_BITS, kv_bits: int = KV_BITS) -> dict[str, float]:
         device = model.embed.device
         loglik = torch.zeros(len(self.sequences), dtype=torch.float64)
         order = sorted(range(len(self.inputs)), key=lambda u: -self.inputs[u].numel())
@@ -642,7 +651,7 @@ class ZeroShotSet:
             tokens = torch.zeros(len(batch), longest, dtype=torch.long)
             for row, u in enumerate(batch):
                 tokens[row, : self.inputs[u].numel()] = self.inputs[u]
-            hidden = final_hidden(tokens.to(device), model, layers, quant)
+            hidden = final_hidden(tokens.to(device), model, layers, quant, act_bits, kv_bits)
             rows, cols, targets, owners = [], [], [], []
             for row, u in enumerate(batch):
                 for r in self.input_requests[u]:
@@ -684,18 +693,25 @@ def failed_metrics(sparsity: float | None = None) -> dict:
 
 
 def score_layers(model: RotatedModel, layers: list, ppl_ids: torch.Tensor, zero_shot: ZeroShotSet,
-                 limit_windows: int | None = None) -> tuple[dict, dict, str | None]:
-    ppl = perplexity(model, layers, ppl_ids, quant=True, limit_windows=limit_windows)
-    by_task = zero_shot.accuracy(model, layers, quant=True)
-    if not math.isfinite(ppl):
-        return {METRIC_PPL: PPL_FAILURE, METRIC_ACC: ACC_FAILURE}, by_task, "perplexity is not finite"
-    avg = sum(by_task.values()) / len(by_task)
-    return {METRIC_PPL: min(ppl, PPL_FAILURE), METRIC_ACC: avg}, by_task, None
+                 sparsity: float, limit_windows: int | None = None) -> tuple[dict, dict, dict]:
+    """Metrics per setting: ({experiment: metrics}, {experiment: accuracy by task}, {experiment: failure})."""
+    metrics, by_task_all, failures = {}, {}, {}
+    for experiment, bits in SETTINGS.items():
+        ppl = perplexity(model, layers, ppl_ids, quant=True, limit_windows=limit_windows, **bits)
+        by_task = zero_shot.accuracy(model, layers, quant=True, **bits)
+        by_task_all[experiment] = by_task
+        if not math.isfinite(ppl):
+            metrics[experiment] = failed_metrics(sparsity)
+            failures[experiment] = "perplexity is not finite"
+            continue
+        metrics[experiment] = {METRIC_PPL: min(ppl, PPL_FAILURE), METRIC_ACC: sum(by_task.values()) / len(by_task),
+                               METRIC_SPARSITY: sparsity}
+    return metrics, by_task_all, failures
 
 
 def run_evaluation(slice_name: str, repo_root: Path, data_dir: Path, ppl_file: str, zero_shot_file: str,
                    scores_path: Path, outputs_dir: Path, limit_windows: int | None = None,
-                   limit_items: int | None = None) -> int:
+                   limit_items: int | None = None, device: str | None = None) -> int:
     """Score the fixed baseline and every submission under ``outputs_dir``; write ``scores_path``."""
     t_start = time.time()
     scores_path.unlink(missing_ok=True)  # never leave a stale or pre-placed score file behind
@@ -712,7 +728,7 @@ def run_evaluation(slice_name: str, repo_root: Path, data_dir: Path, ppl_file: s
     if digest != manifest["calibration_sha256"]:
         raise RuntimeError(f"calibration set {calibration_path}: SHA-256 {digest} != fixed {manifest['calibration_sha256']}")
 
-    device = default_device()
+    device = torch.device(device) if device else default_device()
     print(f"[{slice_name}] device {device}", flush=True)
     model = build_rotated_model(repo_root / "data" / "downloads" / MODEL_DIRNAME, device, verify=True)
     ppl_ids = load_tensor_file(data_dir / ppl_file)[0]["input_ids"]
@@ -721,70 +737,75 @@ def run_evaluation(slice_name: str, repo_root: Path, data_dir: Path, ppl_file: s
     print(f"[{slice_name}] model and data ready in {time.time() - t_start:.0f}s", flush=True)
 
     submissions, submission_errors, notes = discover_submissions(outputs_dir, repo_root)
-    results, by_task_all, failures = {}, {}, {}
+    results = {exp: {} for exp in SETTINGS}
+    by_task_all = {exp: {} for exp in SETTINGS}
+    failures = {exp: {} for exp in SETTINGS}
+
+    def record(name, metrics, by_task, fails, seconds):
+        for exp in SETTINGS:
+            results[exp][name] = metrics[exp]
+            if exp in by_task:
+                by_task_all[exp][name] = by_task[exp]
+            if exp in fails:
+                failures[exp][name] = fails[exp]
+        summary = {exp: {k: round(v, 4) for k, v in metrics[exp].items()} for exp in SETTINGS}
+        print(f"[{slice_name}] {name}: {summary}{' FAILED: ' + str(fails) if fails else ''} ({seconds:.0f}s)", flush=True)
 
     t0 = time.time()
     baseline_layers, baseline_sparsity = wanda_rtn_baseline(model, calibration)
-    metrics, by_task, failure = score_layers(model, baseline_layers, ppl_ids, zero_shot, limit_windows)
+    metrics, by_task, fails = score_layers(model, baseline_layers, ppl_ids, zero_shot, baseline_sparsity, limit_windows)
     del baseline_layers
-    metrics[METRIC_SPARSITY] = baseline_sparsity
-    results[BASELINE_NAME], by_task_all[BASELINE_NAME] = metrics, by_task
-    if failure is not None:
-        failures[BASELINE_NAME] = failure
-    print(f"[{slice_name}] {BASELINE_NAME}: {metrics} ({time.time() - t0:.0f}s)", flush=True)
+    record(BASELINE_NAME, metrics, by_task, fails, time.time() - t0)
 
     for name in sorted(submissions):
         t0 = time.time()
         entry = submissions[name]
-        if entry["error"] is not None:
-            results[name], failures[name] = failed_metrics(), entry["error"]
-            print(f"[{slice_name}] {name}: FAILED ({entry['error']})", flush=True)
-            continue
-        layers, sparsity, failure = load_submission(entry["weights"], model)
+        failure, sparsity, layers = entry["error"], None, None
+        if failure is None:
+            layers, sparsity, failure = load_submission(entry["weights"], model)
         if failure is not None:
-            results[name], failures[name] = failed_metrics(sparsity), failure
-            print(f"[{slice_name}] {name}: FAILED ({failure})", flush=True)
+            record(name, {exp: failed_metrics(sparsity) for exp in SETTINGS}, {}, {exp: failure for exp in SETTINGS},
+                   time.time() - t0)
             continue
-        metrics, by_task, failure = score_layers(model, layers, ppl_ids, zero_shot, limit_windows)
+        metrics, by_task, fails = score_layers(model, layers, ppl_ids, zero_shot, sparsity, limit_windows)
         del layers
-        metrics[METRIC_SPARSITY] = sparsity
-        results[name], by_task_all[name] = metrics, by_task
-        if failure is not None:
-            failures[name] = failure
         if device.type == "cuda":
             torch.cuda.empty_cache()
-        print(f"[{slice_name}] {name}: {metrics} ({time.time() - t0:.0f}s)", flush=True)
+        record(name, metrics, by_task, fails, time.time() - t0)
 
     scores = {
         "slice": slice_name,
         "experiments": {
-            EXPERIMENT: {
+            exp: {
                 "slice": slice_name,
-                "results": results,
-                "zero_shot_accuracy_by_task": by_task_all,
-                "failures": failures,
+                "setting": f"W4A{bits['act_bits']}KV{bits['kv_bits']}, >= 50% zero weight codes per matrix, fixed rotated basis",
+                "results": results[exp],
+                "zero_shot_accuracy_by_task": by_task_all[exp],
+                "failures": failures[exp],
             }
+            for exp, bits in SETTINGS.items()
         },
         "_evaluation": {
             "perplexity_tokens": int((ppl_ids.numel() // SEQLEN) * SEQLEN) if limit_windows is None else limit_windows * SEQLEN,
             "zero_shot_items": {task: int(((zero_shot.item_task == t) & zero_shot.keep_items).sum())
                                 for t, task in enumerate(zero_shot.tasks)},
-            "setting": f"W4A{ACT_BITS}KV{KV_BITS} + >=50% zero weight codes per matrix; fixed rotated basis",
             "baseline": f"{BASELINE_NAME} is computed by the evaluator",
             "failure_values": {METRIC_PPL: PPL_FAILURE, METRIC_ACC: ACC_FAILURE},
             "methods": sorted(submissions),
             "submission_errors": submission_errors,
             "notes": notes,
             "debug_limits": {"windows": limit_windows, "items": limit_items},
+            "device": torch.cuda.get_device_name(device) if device.type == "cuda" else "cpu",
             "seconds": round(time.time() - t_start, 1),
         },
     }
     scores_path.parent.mkdir(parents=True, exist_ok=True)
     scores_path.write_text(json.dumps(scores, indent=2))
-    print(f"{'method':32s} {'ppl':>10s} {'avg_acc':>8s} {'sparsity':>8s}")
-    for name, m in results.items():
-        print(f"{name:32s} {m[METRIC_PPL]:10.3f} {m[METRIC_ACC]:8.2f} {m[METRIC_SPARSITY]:8.3f}"
-              + (f"  FAILED: {failures[name]}" if name in failures else ""))
+    for exp in SETTINGS:
+        print(f"\n{exp}\n{'method':32s} {'ppl':>10s} {'avg_acc':>8s} {'sparsity':>8s}")
+        for name, m in results[exp].items():
+            print(f"{name:32s} {m[METRIC_PPL]:10.3f} {m[METRIC_ACC]:8.2f} {m[METRIC_SPARSITY]:8.3f}"
+                  + (f"  FAILED: {failures[exp][name]}" if name in failures[exp] else ""))
     for line in submission_errors + notes:
         print(line)
     print(f"wrote {scores_path} ({time.time() - t_start:.0f}s)")

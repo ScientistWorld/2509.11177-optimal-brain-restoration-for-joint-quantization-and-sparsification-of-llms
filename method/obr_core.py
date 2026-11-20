@@ -92,13 +92,11 @@ def upper_cholesky_inverse(hd: torch.Tensor) -> torch.Tensor:
 # ── OBR compensation ────────────────────────────────────────────────────────
 
 
-def _row_batch(m: int, device: torch.device) -> int:
-    if device.type == "cuda":
-        free, _ = torch.cuda.mem_get_info(device)
-        budget = 0.35 * free
-    else:
-        budget = 4e9
-    return max(1, int(budget // (6 * m * m * 4)))
+ROW_BATCH_BYTES = 4e9  # fixed, so results never depend on free memory (batch size changes float rounding)
+
+
+def _row_batch(m: int) -> int:
+    return max(1, int(ROW_BATCH_BYTES // (6 * m * m * 4)))
 
 
 @torch.no_grad()
@@ -117,8 +115,9 @@ def obr_compensate(weight: torch.Tensor, hd: torch.Tensor, mask: torch.Tensor, s
     keyed = torch.where(mask, col_index, torch.full_like(col_index, -1))
     m = int(mask.sum(1).max())
     order = torch.sort(keyed, dim=1, descending=True).values[:, :m]
-    out = weight * mask
-    batch = _row_batch(m, device)
+    # One spare column absorbs the padding entries, so every real column is written exactly once (deterministic).
+    out = torch.cat([weight * mask, torch.zeros(rows, 1, device=device, dtype=weight.dtype)], 1)
+    batch = _row_batch(m)
     eye_m = torch.eye(m, device=device, dtype=torch.float32)
     for r0 in range(0, rows, batch):
         r1 = min(rows, r0 + batch)
@@ -146,9 +145,11 @@ def obr_compensate(weight: torch.Tensor, hd: torch.Tensor, mask: torch.Tensor, s
             chol2 = torch.where(pair_retain, chol, eye_m)
             delta = delta + torch.cholesky_solve(b2.unsqueeze(2), chol2).squeeze(2) * retain
             del chol2, pair_retain
-        out[r0:r1].scatter_add_(1, idxc, delta * valid)
+        target = torch.where(valid, idxc, torch.full_like(idxc, cols))
+        updated = torch.gather(out[r0:r1], 1, target) + delta * valid
+        out[r0:r1] = out[r0:r1].scatter(1, target, updated)
         del h_sub, chol, pair_valid
-    return out
+    return out[:, :cols].contiguous()
 
 
 @torch.no_grad()

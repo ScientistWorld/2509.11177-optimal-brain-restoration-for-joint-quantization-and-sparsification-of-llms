@@ -1,0 +1,16 @@
+{
+  "format": "qwen25_15b_w4s50/v1",
+  "method": "sparsegpt_gptq",
+  "weights_file": "compressed.safetensors",
+  "config": {
+    "mode": "sparsegpt_gptq",
+    "alpha": 0.5,
+    "percdamp": 0.01,
+    "calibration": "data/calibration/wikitext2_train_128x2048.safetensors",
+    "calibration_windows": 128,
+    "blocks_compressed": 28,
+    "sparsity_pct": 50.006247158287145,
+    "seconds": 163.7
+  },
+  "note": "Informational. The evaluators read only 'method' and 'weights_file'."
+}

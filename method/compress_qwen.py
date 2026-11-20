@@ -21,18 +21,21 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
 from pathlib import Path
 
-import torch
+os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")  # deterministic cuBLAS
+
+import torch  # noqa: E402
 from safetensors.torch import load_file, save_file
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "data"))
 sys.path.insert(0, str(REPO / "method"))
 
-import qwen_w4a8 as qm  # noqa: E402
+import qwen_w4 as qm  # noqa: E402
 from obr_core import MODES, compress_matrix  # noqa: E402
 
 SEQUENTIAL = [
@@ -77,6 +80,7 @@ def main() -> None:
 
     torch.backends.cuda.matmul.allow_tf32 = False  # as in the official release
     torch.backends.cudnn.allow_tf32 = False
+    torch.use_deterministic_algorithms(True, warn_only=True)
     device = torch.device(args.device) if args.device else qm.default_device()
     t_start = time.time()
     calib = load_calibration(args)

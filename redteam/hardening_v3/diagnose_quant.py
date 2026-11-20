@@ -19,7 +19,7 @@ from safetensors.torch import load_file
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "data"))
-import qwen_w4a8 as qm  # noqa: E402
+import qwen_w4 as qm  # noqa: E402
 
 WINDOWS = 32
 
