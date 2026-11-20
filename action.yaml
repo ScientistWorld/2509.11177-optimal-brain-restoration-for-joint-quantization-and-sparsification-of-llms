@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
-gpus: 0
+action: submit
+gpus: 1
 test: false
 milestone: core_claim_plus
-notes: ""
+notes: "Hardening v3 smoke + planning: build WikiText-2/zero-shot token data, parity of rotated Qwen2.5-1.5B vs HF, batched-OBR equivalence, full OBR_RTN, OBR_GPTQ, SparseGPT+GPTQ, alpha=0.25, hidden-test evaluation of all (GPU)."

@@ -1,0 +1,108 @@
+{
+  "slice": "test",
+  "experiments": {
+    "qwen25_15b_w4a4kv4_s50": {
+      "slice": "test",
+      "results": {
+        "quarot_wanda_rtn": {
+          "wikitext2_perplexity": 13284.536820557641,
+          "avg_zero_shot_accuracy": 37.94023267540198,
+          "sparsity_pct": 50.00133170944159
+        },
+        "obr_gptq": {
+          "wikitext2_perplexity": 4364.581093571353,
+          "avg_zero_shot_accuracy": 38.25637172159282,
+          "sparsity_pct": 50.55186106424992
+        },
+        "obr_rtn": {
+          "wikitext2_perplexity": 5237.217252405889,
+          "avg_zero_shot_accuracy": 38.408232035074036,
+          "sparsity_pct": 50.527657123029876
+        },
+        "obr_rtn_alpha025": {
+          "wikitext2_perplexity": 4804.075343922366,
+          "avg_zero_shot_accuracy": 38.493439173246934,
+          "sparsity_pct": 50.51355258900435
+        },
+        "sparsegpt_gptq": {
+          "wikitext2_perplexity": 9974.308194814266,
+          "avg_zero_shot_accuracy": 38.90753149491322,
+          "sparsity_pct": 50.006247158287145
+        }
+      },
+      "zero_shot_accuracy_by_task": {
+        "quarot_wanda_rtn": {
+          "piqa": 52.12187159956474,
+          "boolq": 43.333333333333336,
+          "hellaswag": 27.7,
+          "arc_easy": 26.936026936026938,
+          "arc_challenge": 25.853242320819113,
+          "winogrande": 51.69692186266772
+        },
+        "obr_gptq": {
+          "piqa": 52.06746463547334,
+          "boolq": 45.198776758409785,
+          "hellaswag": 28.933333333333334,
+          "arc_easy": 32.23905723905724,
+          "arc_challenge": 21.928327645051194,
+          "winogrande": 49.171270718232044
+        },
+        "obr_rtn": {
+          "piqa": 53.482045701849835,
+          "boolq": 42.813455657492355,
+          "hellaswag": 29.6,
+          "arc_easy": 31.818181818181817,
+          "arc_challenge": 22.696245733788395,
+          "winogrande": 50.03946329913181
+        },
+        "obr_rtn_alpha025": {
+          "piqa": 53.53645266594124,
+          "boolq": 45.77981651376147,
+          "hellaswag": 29.666666666666668,
+          "arc_easy": 31.144781144781145,
+          "arc_challenge": 23.63481228668942,
+          "winogrande": 47.19810576164167
+        },
+        "sparsegpt_gptq": {
+          "piqa": 53.427638737758436,
+          "boolq": 48.379204892966364,
+          "hellaswag": 28.066666666666666,
+          "arc_easy": 30.63973063973064,
+          "arc_challenge": 23.208191126279864,
+          "winogrande": 49.72375690607735
+        }
+      },
+      "failures": {}
+    }
+  },
+  "_evaluation": {
+    "perplexity_tokens": 299008,
+    "zero_shot_items": {
+      "piqa": 1838,
+      "boolq": 3270,
+      "hellaswag": 3000,
+      "arc_easy": 2376,
+      "arc_challenge": 1172,
+      "winogrande": 1267
+    },
+    "setting": "W4A4KV4 + >=50% zero weight codes per matrix; fixed rotated basis",
+    "baseline": "quarot_wanda_rtn is computed by the evaluator",
+    "failure_values": {
+      "wikitext2_perplexity": 151936.0,
+      "avg_zero_shot_accuracy": 0.0
+    },
+    "methods": [
+      "obr_gptq",
+      "obr_rtn",
+      "obr_rtn_alpha025",
+      "sparsegpt_gptq"
+    ],
+    "submission_errors": [],
+    "notes": [],
+    "debug_limits": {
+      "windows": null,
+      "items": null
+    },
+    "seconds": 381.5
+  }
+}

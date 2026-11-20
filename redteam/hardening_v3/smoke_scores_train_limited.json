@@ -1,0 +1,66 @@
+{
+  "slice": "train",
+  "experiments": {
+    "qwen25_15b_w4a4kv4_s50": {
+      "slice": "train",
+      "results": {
+        "quarot_wanda_rtn": {
+          "wikitext2_perplexity": 12801.343257677043,
+          "avg_zero_shot_accuracy": 37.5,
+          "sparsity_pct": 50.00133170944159
+        },
+        "obr_rtn": {
+          "wikitext2_perplexity": 5355.058692937933,
+          "avg_zero_shot_accuracy": 39.333333333333336,
+          "sparsity_pct": 50.527657123029876
+        }
+      },
+      "zero_shot_accuracy_by_task": {
+        "quarot_wanda_rtn": {
+          "piqa": 54.0,
+          "boolq": 36.0,
+          "hellaswag": 30.0,
+          "arc_easy": 32.0,
+          "arc_challenge": 21.0,
+          "winogrande": 52.0
+        },
+        "obr_rtn": {
+          "piqa": 54.0,
+          "boolq": 43.0,
+          "hellaswag": 34.0,
+          "arc_easy": 33.0,
+          "arc_challenge": 19.0,
+          "winogrande": 53.0
+        }
+      },
+      "failures": {}
+    }
+  },
+  "_evaluation": {
+    "perplexity_tokens": 32768,
+    "zero_shot_items": {
+      "piqa": 100,
+      "boolq": 100,
+      "hellaswag": 100,
+      "arc_easy": 100,
+      "arc_challenge": 100,
+      "winogrande": 100
+    },
+    "setting": "W4A4KV4 + >=50% zero weight codes per matrix; fixed rotated basis",
+    "baseline": "quarot_wanda_rtn is computed by the evaluator",
+    "failure_values": {
+      "wikitext2_perplexity": 151936.0,
+      "avg_zero_shot_accuracy": 0.0
+    },
+    "methods": [
+      "obr_rtn"
+    ],
+    "submission_errors": [],
+    "notes": [],
+    "debug_limits": {
+      "windows": 16,
+      "items": 100
+    },
+    "seconds": 48.4
+  }
+}
