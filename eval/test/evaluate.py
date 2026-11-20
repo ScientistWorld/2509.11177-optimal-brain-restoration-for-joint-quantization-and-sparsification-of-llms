@@ -2,17 +2,17 @@
 """Hidden test: score every submission under outputs/*/artifact.json.
 
 Compressed Qwen2.5-1.5B-Instruct (4-bit weight codes with >= 50% zeros per
-matrix, evaluated with 4-bit activations and KV cache) is scored by WikiText-2
-*test* perplexity and the mean zero-shot accuracy over the standard evaluation
+matrix, evaluated with 8-bit activations and a float KV cache: W4A8KV16) is
+scored by WikiText-2 *test* perplexity and the mean zero-shot accuracy over the standard evaluation
 splits of six tasks. Everything on the comparison side is fixed here or in
-``qwen_w4a4.py`` next to this file: the checkpoint (SHA-256), the rotated
+``qwen_w4a8.py`` next to this file: the checkpoint (SHA-256), the rotated
 basis, the quantizers, the evaluation token data and its size (SHA-256 in
 ``data/manifest.json``), the calibration set used by the baseline, the
 baseline itself (computed on every run) and the failure values. A submission
 contributes only integer codes and per-row scales; any other field is
 ignored, and a submission that breaks the operating point scores the failure
-values. Takes no arguments in normal use; needs a GPU (about 5 minutes per
-method on an A100-class device).
+values. Takes no arguments in normal use; needs a GPU (about 1-2 minutes per
+method on an H100, plus 1.5 minutes for the baseline).
 """
 
 from __future__ import annotations
@@ -24,7 +24,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
-import qwen_w4a4 as qm  # noqa: E402
+import qwen_w4a8 as qm  # noqa: E402
 
 REPO = HERE.parents[1]
 

@@ -1,4 +1,4 @@
-"""Qwen2.5-1.5B-Instruct with 4-bit weights, 4-bit activations and a 4-bit KV cache.
+"""Qwen2.5-1.5B-Instruct with 4-bit sparse weights and 8-bit activations (W4A8KV16).
 
 Fixed model definition of the benchmark. Identical copies live in ``data/``
 (for methods), ``eval/train/`` and ``eval/test/`` (for the evaluators); no copy
@@ -23,14 +23,15 @@ fixed, function-preserving orthogonal basis:
 Without quantization this model computes the same function as the original
 checkpoint (up to float rounding).
 
-Quantized evaluation (``quant=True``, the W4A4KV4 setting)
---------------------------------------------------------
+Quantized evaluation (``quant=True``, the W4A8KV16 setting of the paper's Table 8)
+-------------------------------------------------------------------------------
 * decoder linear weights: whatever the submission provides, as per-output-row
   symmetric INT4 codes in [-8, 7] times one float16 scale per row;
-* activations entering every decoder linear layer: 4-bit symmetric
-  per-token round-to-nearest without clipping;
-* keys (after RoPE and the online Hadamard) and values: 4-bit asymmetric
-  round-to-nearest per token and head (groups of 128).
+* activations entering every decoder linear layer: 8-bit symmetric
+  per-token round-to-nearest without clipping (``ACT_BITS``);
+* the KV cache stays in float (``KV_BITS = 16``). ``kv_bits=4`` selects 4-bit
+  asymmetric round-to-nearest per token and head (keys after RoPE and the
+  online Hadamard), used only for diagnostics.
 
 Embedding, LM head, biases and the online transforms stay in float32.
 
@@ -105,11 +106,11 @@ CAPTURE_POINTS = ("attn_in", "o_in", "mlp_in", "down_in")
 # Operating point.
 CODE_MIN, CODE_MAX = -8, 7
 MIN_ZERO_FRACTION = 0.5
-ACT_BITS = 4
-KV_BITS = 4
+ACT_BITS = 8
+KV_BITS = 16  # 16 = not quantized
 
 # Scoring.
-EXPERIMENT = "qwen25_15b_w4a4kv4_s50"
+EXPERIMENT = "qwen25_15b_w4a8kv16_s50"
 BASELINE_NAME = "quarot_wanda_rtn"
 METRIC_PPL = "wikitext2_perplexity"
 METRIC_ACC = "avg_zero_shot_accuracy"
@@ -270,7 +271,7 @@ def quant_act(x: torch.Tensor, bits: int = ACT_BITS) -> torch.Tensor:
     return torch.clamp(torch.round(x / scale), -maxq - 1, maxq) * scale
 
 
-def quant_kv(x: torch.Tensor, bits: int = KV_BITS) -> torch.Tensor:
+def quant_kv(x: torch.Tensor, bits: int = 4) -> torch.Tensor:
     """Asymmetric round-to-nearest per group along the last dimension (one head of one token)."""
     maxq = 2**bits - 1
     xmax = x.amax(dim=-1, keepdim=True)
@@ -303,7 +304,8 @@ def apply_rope(x: torch.Tensor, cos: torch.Tensor, sin: torch.Tensor) -> torch.T
 
 
 def layer_forward(h: torch.Tensor, p: dict, online: dict, rope: tuple, quant: bool = True,
-                  capture=None, stop: str | None = None) -> torch.Tensor:
+                  capture=None, stop: str | None = None, act_bits: int = ACT_BITS,
+                  kv_bits: int = KV_BITS) -> torch.Tensor:
     """One decoder block in the rotated basis.
 
     ``h``: (batch, seqlen, HIDDEN) float32 residual stream. ``p``: the block's
@@ -314,21 +316,23 @@ def layer_forward(h: torch.Tensor, p: dict, online: dict, rope: tuple, quant: bo
     """
     bsz, seqlen, _ = h.shape
     cos, sin = rope
+    qa = quant and act_bits < 16
+    qkv = quant and kv_bits < 16
     x = rms_norm(h)
     if capture is not None:
         capture("attn_in", x)
     if stop == "attn_in":
         return x
-    xq = quant_act(x) if quant else x
+    xq = quant_act(x, act_bits) if qa else x
     q = F.linear(xq, p["q_proj"], p["q_bias"]).view(bsz, seqlen, NUM_HEADS, HEAD_DIM).transpose(1, 2)
     k = F.linear(xq, p["k_proj"], p["k_bias"]).view(bsz, seqlen, NUM_KV_HEADS, HEAD_DIM).transpose(1, 2)
     v = F.linear(xq, p["v_proj"], p["v_bias"]).view(bsz, seqlen, NUM_KV_HEADS, HEAD_DIM).transpose(1, 2)
-    if quant:
-        v = quant_kv(v)
+    if qkv:
+        v = quant_kv(v, kv_bits)
     q = torch.matmul(apply_rope(q, cos, sin), online["h128"])
     k = torch.matmul(apply_rope(k, cos, sin), online["h128"])
-    if quant:
-        k = quant_kv(k)
+    if qkv:
+        k = quant_kv(k, kv_bits)
     rep = NUM_HEADS // NUM_KV_HEADS
     k = k.repeat_interleave(rep, dim=1)
     v = v.repeat_interleave(rep, dim=1)
@@ -338,28 +342,29 @@ def layer_forward(h: torch.Tensor, p: dict, online: dict, rope: tuple, quant: bo
         capture("o_in", a)
     if stop == "o_in":
         return a
-    h = h + F.linear(quant_act(a) if quant else a, p["o_proj"])
+    h = h + F.linear(quant_act(a, act_bits) if qa else a, p["o_proj"])
     x = rms_norm(h)
     if capture is not None:
         capture("mlp_in", x)
     if stop == "mlp_in":
         return x
-    xq = quant_act(x) if quant else x
+    xq = quant_act(x, act_bits) if qa else x
     m = F.silu(F.linear(xq, p["gate_proj"])) * F.linear(xq, p["up_proj"])
     m = kron_right(m, online["h140"], online["h64"])
     if capture is not None:
         capture("down_in", m)
     if stop == "down_in":
         return m
-    return h + F.linear(quant_act(m) if quant else m, p["down_proj"])
+    return h + F.linear(quant_act(m, act_bits) if qa else m, p["down_proj"])
 
 
-def final_hidden(tokens: torch.Tensor, model: RotatedModel, layers: list, quant: bool) -> torch.Tensor:
+def final_hidden(tokens: torch.Tensor, model: RotatedModel, layers: list, quant: bool, act_bits: int = ACT_BITS,
+                 kv_bits: int = KV_BITS) -> torch.Tensor:
     """Final-norm hidden states (batch, seqlen, HIDDEN) for int64 ``tokens`` on the model's device."""
     h = model.embed[tokens]
     rope = rope_tables(tokens.shape[1], tokens.device)
     for p in layers:
-        h = layer_forward(h, p, model.online, rope, quant=quant)
+        h = layer_forward(h, p, model.online, rope, quant=quant, act_bits=act_bits, kv_bits=kv_bits)
     return rms_norm(h)
 
 
@@ -556,7 +561,8 @@ def load_tensor_file(path: Path) -> tuple[dict, dict]:
 
 @torch.no_grad()
 def perplexity(model: RotatedModel, layers: list, ids: torch.Tensor, quant: bool = True,
-               batch_windows: int = 4, limit_windows: int | None = None) -> float:
+               batch_windows: int = 4, limit_windows: int | None = None, act_bits: int = ACT_BITS,
+               kv_bits: int = KV_BITS) -> float:
     """exp(mean next-token NLL) over non-overlapping SEQLEN-token windows of ``ids``."""
     device = model.embed.device
     windows = ids[: (ids.numel() // SEQLEN) * SEQLEN].view(-1, SEQLEN).long()
@@ -565,7 +571,7 @@ def perplexity(model: RotatedModel, layers: list, ids: torch.Tensor, quant: bool
     total, count = 0.0, 0
     for start in range(0, windows.shape[0], batch_windows):
         tokens = windows[start : start + batch_windows].to(device)
-        hidden = final_hidden(tokens, model, layers, quant)
+        hidden = final_hidden(tokens, model, layers, quant, act_bits, kv_bits)
         for j in range(tokens.shape[0]):
             logits = hidden[j, :-1] @ model.lm_head.t()
             nll = F.cross_entropy(logits, tokens[j, 1:], reduction="sum")
@@ -763,7 +769,7 @@ def run_evaluation(slice_name: str, repo_root: Path, data_dir: Path, ppl_file: s
             "perplexity_tokens": int((ppl_ids.numel() // SEQLEN) * SEQLEN) if limit_windows is None else limit_windows * SEQLEN,
             "zero_shot_items": {task: int(((zero_shot.item_task == t) & zero_shot.keep_items).sum())
                                 for t, task in enumerate(zero_shot.tasks)},
-            "setting": "W4A4KV4 + >=50% zero weight codes per matrix; fixed rotated basis",
+            "setting": f"W4A{ACT_BITS}KV{KV_BITS} + >=50% zero weight codes per matrix; fixed rotated basis",
             "baseline": f"{BASELINE_NAME} is computed by the evaluator",
             "failure_values": {METRIC_PPL: PPL_FAILURE, METRIC_ACC: ACC_FAILURE},
             "methods": sorted(submissions),

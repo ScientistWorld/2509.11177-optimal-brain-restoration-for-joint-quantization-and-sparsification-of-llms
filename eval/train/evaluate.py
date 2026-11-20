@@ -17,7 +17,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
-import qwen_w4a4 as qm  # noqa: E402
+import qwen_w4a8 as qm  # noqa: E402
 
 REPO = HERE.parents[1]
 

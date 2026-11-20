@@ -20,7 +20,7 @@ import torch
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "data"))
 sys.path.insert(0, str(REPO / "method"))
-import qwen_w4a4 as qm  # noqa: E402
+import qwen_w4a8 as qm  # noqa: E402
 import obr_core  # noqa: E402
 
 DEV = qm.default_device()

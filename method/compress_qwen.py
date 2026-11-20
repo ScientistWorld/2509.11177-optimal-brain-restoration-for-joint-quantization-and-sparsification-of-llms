@@ -32,7 +32,7 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "data"))
 sys.path.insert(0, str(REPO / "method"))
 
-import qwen_w4a4 as qm  # noqa: E402
+import qwen_w4a8 as qm  # noqa: E402
 from obr_core import MODES, compress_matrix  # noqa: E402
 
 SEQUENTIAL = [
@@ -122,7 +122,7 @@ def main() -> None:
     weights_file = "compressed.safetensors"
     save_file(tensors, str(out_dir / weights_file))
     artifact = {
-        "format": "qwen25_15b_w4a4kv4_s50/v1",
+        "format": "qwen25_15b_w4s50/v1",
         "method": name,
         "weights_file": weights_file,
         "config": {
