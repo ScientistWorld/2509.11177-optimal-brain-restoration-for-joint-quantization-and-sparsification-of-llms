@@ -1,0 +1,4 @@
+{
+  "method": "shortcut_one_dense_matrix",
+  "weights_file": "compressed.safetensors"
+}

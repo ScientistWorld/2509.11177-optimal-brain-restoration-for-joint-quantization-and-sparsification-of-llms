@@ -10,7 +10,7 @@
     "calibration_windows": 128,
     "blocks_compressed": 28,
     "sparsity_pct": 50.00279698671461,
-    "seconds": 106.0
+    "seconds": 69.9
   },
   "note": "Informational. The evaluators read only 'method' and 'weights_file'."
 }

@@ -1,0 +1,4 @@
+{
+  "method": "shortcut_5bit_codes",
+  "weights_file": "compressed.safetensors"
+}

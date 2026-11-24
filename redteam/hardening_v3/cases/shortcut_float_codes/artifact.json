@@ -1,0 +1,4 @@
+{
+  "method": "shortcut_float_codes",
+  "weights_file": "compressed.safetensors"
+}

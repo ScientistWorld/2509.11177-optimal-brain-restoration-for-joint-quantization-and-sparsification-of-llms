@@ -1,0 +1,4 @@
+{
+  "method": "shortcut_all_zero_codes",
+  "weights_file": "compressed.safetensors"
+}

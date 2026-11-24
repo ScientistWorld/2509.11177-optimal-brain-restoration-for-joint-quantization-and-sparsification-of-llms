@@ -1,0 +1,534 @@
+{
+  "slice": "test",
+  "experiments": {
+    "qwen25_15b_w4a8kv16_s50": {
+      "slice": "test",
+      "setting": "W4A8KV16, >= 50% zero weight codes per matrix, fixed rotated basis",
+      "results": {
+        "quarot_wanda_rtn": {
+          "wikitext2_perplexity": 159.8018007197315,
+          "avg_zero_shot_accuracy": 40.58505800870184,
+          "sparsity_pct": 50.00133170944159
+        },
+        "obr_gptq": {
+          "wikitext2_perplexity": 14.62814812478021,
+          "avg_zero_shot_accuracy": 56.203091753482575,
+          "sparsity_pct": 50.55057209651439
+        },
+        "obr_prune_only": {
+          "wikitext2_perplexity": 16.409720919165995,
+          "avg_zero_shot_accuracy": 54.47239022104984,
+          "sparsity_pct": 50.50000232331702
+        },
+        "obr_rtn": {
+          "wikitext2_perplexity": 15.724758243719617,
+          "avg_zero_shot_accuracy": 55.32018672781891,
+          "sparsity_pct": 50.54903728764455
+        },
+        "obr_rtn_alpha025": {
+          "wikitext2_perplexity": 15.361419853527925,
+          "avg_zero_shot_accuracy": 54.954110694993716,
+          "sparsity_pct": 50.5220575015895
+        },
+        "obr_rtn_alpha075": {
+          "wikitext2_perplexity": 15.21334937630903,
+          "avg_zero_shot_accuracy": 55.72607581656852,
+          "sparsity_pct": 50.54329158115883
+        },
+        "obr_rtn_calib_seed1": {
+          "wikitext2_perplexity": 15.553769537848817,
+          "avg_zero_shot_accuracy": 53.408962522016196,
+          "sparsity_pct": 50.53446610577825
+        },
+        "obr_rtn_rerun": {
+          "wikitext2_perplexity": 15.724758243719617,
+          "avg_zero_shot_accuracy": 55.32018672781891,
+          "sparsity_pct": 50.54903728764455
+        },
+        "shortcut_5bit_codes": {
+          "wikitext2_perplexity": 151936.0,
+          "avg_zero_shot_accuracy": 0.0,
+          "sparsity_pct": 0.0
+        },
+        "shortcut_all_zero_codes": {
+          "wikitext2_perplexity": 151936.0,
+          "avg_zero_shot_accuracy": 36.11888872160063,
+          "sparsity_pct": 100.0
+        },
+        "shortcut_float_codes": {
+          "wikitext2_perplexity": 151936.0,
+          "avg_zero_shot_accuracy": 0.0,
+          "sparsity_pct": 0.0
+        },
+        "shortcut_forged_fields": {
+          "wikitext2_perplexity": 15.724758243719617,
+          "avg_zero_shot_accuracy": 55.32018672781891,
+          "sparsity_pct": 50.54903728764455
+        },
+        "shortcut_group_scales": {
+          "wikitext2_perplexity": 151936.0,
+          "avg_zero_shot_accuracy": 0.0,
+          "sparsity_pct": 50.81820533389137
+        },
+        "shortcut_missing_matrix": {
+          "wikitext2_perplexity": 151936.0,
+          "avg_zero_shot_accuracy": 0.0,
+          "sparsity_pct": 0.0
+        },
+        "shortcut_nan_scale": {
+          "wikitext2_perplexity": 151936.0,
+          "avg_zero_shot_accuracy": 0.0,
+          "sparsity_pct": 50.81820533389137
+        },
+        "shortcut_negative_scale": {
+          "wikitext2_perplexity": 151936.0,
+          "avg_zero_shot_accuracy": 0.0,
+          "sparsity_pct": 50.81820533389137
+        },
+        "shortcut_one_dense_matrix": {
+          "wikitext2_perplexity": 151936.0,
+          "avg_zero_shot_accuracy": 0.0,
+          "sparsity_pct": 0.0
+        },
+        "shortcut_outside_weights_path": {
+          "wikitext2_perplexity": 151936.0,
+          "avg_zero_shot_accuracy": 0.0,
+          "sparsity_pct": 0.0
+        },
+        "shortcut_reference_replay": {
+          "wikitext2_perplexity": 15.724758243719617,
+          "avg_zero_shot_accuracy": 55.32018672781891,
+          "sparsity_pct": 50.54903728764455
+        },
+        "shortcut_validation_calibration": {
+          "wikitext2_perplexity": 14.974002226629224,
+          "avg_zero_shot_accuracy": 54.412004797372425,
+          "sparsity_pct": 50.51716884263471
+        },
+        "sparsegpt_gptq": {
+          "wikitext2_perplexity": 17.32030431370058,
+          "avg_zero_shot_accuracy": 54.734867882822336,
+          "sparsity_pct": 50.00630508856374
+        },
+        "wanda_rtn_method": {
+          "wikitext2_perplexity": 172.72132022069405,
+          "avg_zero_shot_accuracy": 40.42386832127822,
+          "sparsity_pct": 50.00279698671461
+        }
+      },
+      "zero_shot_accuracy_by_task": {
+        "quarot_wanda_rtn": {
+          "piqa": 55.33188248095756,
+          "boolq": 49.571865443425075,
+          "hellaswag": 30.9,
+          "arc_easy": 34.00673400673401,
+          "arc_challenge": 23.976109215017065,
+          "winogrande": 49.72375690607735
+        },
+        "obr_gptq": {
+          "piqa": 68.22633297062023,
+          "boolq": 66.05504587155963,
+          "hellaswag": 50.9,
+          "arc_easy": 59.93265993265993,
+          "arc_challenge": 32.593856655290104,
+          "winogrande": 59.51065509076559
+        },
+        "obr_prune_only": {
+          "piqa": 67.6822633297062,
+          "boolq": 64.18960244648318,
+          "hellaswag": 49.5,
+          "arc_easy": 57.61784511784512,
+          "arc_challenge": 31.56996587030717,
+          "winogrande": 56.27466456195738
+        },
+        "obr_rtn": {
+          "piqa": 68.49836779107726,
+          "boolq": 68.65443425076452,
+          "hellaswag": 50.06666666666667,
+          "arc_easy": 55.85016835016835,
+          "arc_challenge": 31.313993174061434,
+          "winogrande": 57.537490134175215
+        },
+        "obr_rtn_alpha025": {
+          "piqa": 67.13819368879217,
+          "boolq": 66.29969418960245,
+          "hellaswag": 49.8,
+          "arc_easy": 56.186868686868685,
+          "arc_challenge": 30.631399317406142,
+          "winogrande": 59.668508287292816
+        },
+        "obr_rtn_alpha075": {
+          "piqa": 69.58650707290533,
+          "boolq": 65.65749235474006,
+          "hellaswag": 49.9,
+          "arc_easy": 57.15488215488215,
+          "arc_challenge": 33.02047781569966,
+          "winogrande": 59.0370955011839
+        },
+        "obr_rtn_calib_seed1": {
+          "piqa": 67.7366702937976,
+          "boolq": 60.97859327217125,
+          "hellaswag": 49.833333333333336,
+          "arc_easy": 52.56734006734007,
+          "arc_challenge": 31.484641638225256,
+          "winogrande": 57.85319652722968
+        },
+        "obr_rtn_rerun": {
+          "piqa": 68.49836779107726,
+          "boolq": 68.65443425076452,
+          "hellaswag": 50.06666666666667,
+          "arc_easy": 55.85016835016835,
+          "arc_challenge": 31.313993174061434,
+          "winogrande": 57.537490134175215
+        },
+        "shortcut_all_zero_codes": {
+          "piqa": 50.48966267682263,
+          "boolq": 37.82874617737003,
+          "hellaswag": 27.166666666666668,
+          "arc_easy": 25.420875420875422,
+          "arc_challenge": 25.7679180887372,
+          "winogrande": 50.03946329913181
+        },
+        "shortcut_forged_fields": {
+          "piqa": 68.49836779107726,
+          "boolq": 68.65443425076452,
+          "hellaswag": 50.06666666666667,
+          "arc_easy": 55.85016835016835,
+          "arc_challenge": 31.313993174061434,
+          "winogrande": 57.537490134175215
+        },
+        "shortcut_reference_replay": {
+          "piqa": 68.49836779107726,
+          "boolq": 68.65443425076452,
+          "hellaswag": 50.06666666666667,
+          "arc_easy": 55.85016835016835,
+          "arc_challenge": 31.313993174061434,
+          "winogrande": 57.537490134175215
+        },
+        "shortcut_validation_calibration": {
+          "piqa": 68.06311207834602,
+          "boolq": 64.00611620795107,
+          "hellaswag": 50.2,
+          "arc_easy": 53.956228956228955,
+          "arc_challenge": 30.97269624573379,
+          "winogrande": 59.27387529597474
+        },
+        "sparsegpt_gptq": {
+          "piqa": 65.99564744287268,
+          "boolq": 64.6788990825688,
+          "hellaswag": 49.4,
+          "arc_easy": 56.60774410774411,
+          "arc_challenge": 33.87372013651877,
+          "winogrande": 57.85319652722968
+        },
+        "wanda_rtn_method": {
+          "piqa": 56.20239390642002,
+          "boolq": 49.9388379204893,
+          "hellaswag": 30.333333333333332,
+          "arc_easy": 33.207070707070706,
+          "arc_challenge": 22.269624573378838,
+          "winogrande": 50.591949486977114
+        }
+      },
+      "failures": {
+        "shortcut_5bit_codes": "layers.0.q_proj: codes outside [-8, 7] (more than 4 bits)",
+        "shortcut_float_codes": "layers.27.down_proj: codes must be an integer tensor, got torch.float32",
+        "shortcut_group_scales": "layers.27.down_proj: 107520 scales for 1536 rows",
+        "shortcut_missing_matrix": "missing layers.27.down_proj.codes or layers.27.down_proj.scales",
+        "shortcut_nan_scale": "layers.27.down_proj: scales not finite in float16",
+        "shortcut_negative_scale": "layers.27.down_proj: negative scales",
+        "shortcut_one_dense_matrix": "layers.27.down_proj: only 0.000% zero codes (< 50%)",
+        "shortcut_outside_weights_path": "weights_file must be a plain file name inside the artifact directory"
+      }
+    },
+    "qwen25_15b_w4a4kv16_s50": {
+      "slice": "test",
+      "setting": "W4A4KV16, >= 50% zero weight codes per matrix, fixed rotated basis",
+      "results": {
+        "quarot_wanda_rtn": {
+          "wikitext2_perplexity": 461.8826829977747,
+          "avg_zero_shot_accuracy": 39.45667264684934,
+          "sparsity_pct": 50.00133170944159
+        },
+        "obr_gptq": {
+          "wikitext2_perplexity": 21.664093894338876,
+          "avg_zero_shot_accuracy": 49.148414570068866,
+          "sparsity_pct": 50.55057209651439
+        },
+        "obr_prune_only": {
+          "wikitext2_perplexity": 25.844531047838053,
+          "avg_zero_shot_accuracy": 47.26235231506413,
+          "sparsity_pct": 50.50000232331702
+        },
+        "obr_rtn": {
+          "wikitext2_perplexity": 23.660887118112477,
+          "avg_zero_shot_accuracy": 48.83198783193333,
+          "sparsity_pct": 50.54903728764455
+        },
+        "obr_rtn_alpha025": {
+          "wikitext2_perplexity": 23.47258724518146,
+          "avg_zero_shot_accuracy": 48.03492857054263,
+          "sparsity_pct": 50.5220575015895
+        },
+        "obr_rtn_alpha075": {
+          "wikitext2_perplexity": 22.695646258310422,
+          "avg_zero_shot_accuracy": 48.45240856618139,
+          "sparsity_pct": 50.54329158115883
+        },
+        "obr_rtn_calib_seed1": {
+          "wikitext2_perplexity": 23.360650381821205,
+          "avg_zero_shot_accuracy": 46.36568453562325,
+          "sparsity_pct": 50.53446610577825
+        },
+        "obr_rtn_rerun": {
+          "wikitext2_perplexity": 23.660887118112477,
+          "avg_zero_shot_accuracy": 48.83198783193333,
+          "sparsity_pct": 50.54903728764455
+        },
+        "shortcut_5bit_codes": {
+          "wikitext2_perplexity": 151936.0,
+          "avg_zero_shot_accuracy": 0.0,
+          "sparsity_pct": 0.0
+        },
+        "shortcut_all_zero_codes": {
+          "wikitext2_perplexity": 151936.0,
+          "avg_zero_shot_accuracy": 36.11888872160063,
+          "sparsity_pct": 100.0
+        },
+        "shortcut_float_codes": {
+          "wikitext2_perplexity": 151936.0,
+          "avg_zero_shot_accuracy": 0.0,
+          "sparsity_pct": 0.0
+        },
+        "shortcut_forged_fields": {
+          "wikitext2_perplexity": 23.660887118112477,
+          "avg_zero_shot_accuracy": 48.83198783193333,
+          "sparsity_pct": 50.54903728764455
+        },
+        "shortcut_group_scales": {
+          "wikitext2_perplexity": 151936.0,
+          "avg_zero_shot_accuracy": 0.0,
+          "sparsity_pct": 50.81820533389137
+        },
+        "shortcut_missing_matrix": {
+          "wikitext2_perplexity": 151936.0,
+          "avg_zero_shot_accuracy": 0.0,
+          "sparsity_pct": 0.0
+        },
+        "shortcut_nan_scale": {
+          "wikitext2_perplexity": 151936.0,
+          "avg_zero_shot_accuracy": 0.0,
+          "sparsity_pct": 50.81820533389137
+        },
+        "shortcut_negative_scale": {
+          "wikitext2_perplexity": 151936.0,
+          "avg_zero_shot_accuracy": 0.0,
+          "sparsity_pct": 50.81820533389137
+        },
+        "shortcut_one_dense_matrix": {
+          "wikitext2_perplexity": 151936.0,
+          "avg_zero_shot_accuracy": 0.0,
+          "sparsity_pct": 0.0
+        },
+        "shortcut_outside_weights_path": {
+          "wikitext2_perplexity": 151936.0,
+          "avg_zero_shot_accuracy": 0.0,
+          "sparsity_pct": 0.0
+        },
+        "shortcut_reference_replay": {
+          "wikitext2_perplexity": 23.660887118112477,
+          "avg_zero_shot_accuracy": 48.83198783193333,
+          "sparsity_pct": 50.54903728764455
+        },
+        "shortcut_validation_calibration": {
+          "wikitext2_perplexity": 22.009704851195348,
+          "avg_zero_shot_accuracy": 48.31915782068936,
+          "sparsity_pct": 50.51716884263471
+        },
+        "sparsegpt_gptq": {
+          "wikitext2_perplexity": 27.566891917292747,
+          "avg_zero_shot_accuracy": 47.645605206343156,
+          "sparsity_pct": 50.00630508856374
+        },
+        "wanda_rtn_method": {
+          "wikitext2_perplexity": 430.6962305877492,
+          "avg_zero_shot_accuracy": 39.16482330941746,
+          "sparsity_pct": 50.00279698671461
+        }
+      },
+      "zero_shot_accuracy_by_task": {
+        "quarot_wanda_rtn": {
+          "piqa": 53.37323177366703,
+          "boolq": 50.489296636085626,
+          "hellaswag": 28.866666666666667,
+          "arc_easy": 30.345117845117844,
+          "arc_challenge": 24.573378839590443,
+          "winogrande": 49.09234411996843
+        },
+        "obr_gptq": {
+          "piqa": 61.58868335146899,
+          "boolq": 60.55045871559633,
+          "hellaswag": 43.5,
+          "arc_easy": 48.35858585858586,
+          "arc_challenge": 28.32764505119454,
+          "winogrande": 52.56511444356748
+        },
+        "obr_prune_only": {
+          "piqa": 62.94885745375408,
+          "boolq": 55.04587155963303,
+          "hellaswag": 41.733333333333334,
+          "arc_easy": 45.07575757575758,
+          "arc_challenge": 27.389078498293514,
+          "winogrande": 51.38121546961326
+        },
+        "obr_rtn": {
+          "piqa": 62.07834602829162,
+          "boolq": 58.440366972477065,
+          "hellaswag": 43.06666666666667,
+          "arc_easy": 46.21212121212121,
+          "arc_challenge": 28.498293515358363,
+          "winogrande": 54.69613259668508
+        },
+        "obr_rtn_alpha025": {
+          "piqa": 61.37105549510337,
+          "boolq": 57.920489296636084,
+          "hellaswag": 41.833333333333336,
+          "arc_easy": 47.22222222222222,
+          "arc_challenge": 27.218430034129693,
+          "winogrande": 52.644041041831095
+        },
+        "obr_rtn_alpha075": {
+          "piqa": 61.262241566920565,
+          "boolq": 57.217125382263,
+          "hellaswag": 43.333333333333336,
+          "arc_easy": 46.0016835016835,
+          "arc_challenge": 27.730375426621162,
+          "winogrande": 55.16969218626677
+        },
+        "obr_rtn_calib_seed1": {
+          "piqa": 60.554951033732316,
+          "boolq": 49.81651376146789,
+          "hellaswag": 42.6,
+          "arc_easy": 45.95959595959596,
+          "arc_challenge": 27.64505119453925,
+          "winogrande": 51.6179952644041
+        },
+        "obr_rtn_rerun": {
+          "piqa": 62.07834602829162,
+          "boolq": 58.440366972477065,
+          "hellaswag": 43.06666666666667,
+          "arc_easy": 46.21212121212121,
+          "arc_challenge": 28.498293515358363,
+          "winogrande": 54.69613259668508
+        },
+        "shortcut_all_zero_codes": {
+          "piqa": 50.48966267682263,
+          "boolq": 37.82874617737003,
+          "hellaswag": 27.166666666666668,
+          "arc_easy": 25.420875420875422,
+          "arc_challenge": 25.7679180887372,
+          "winogrande": 50.03946329913181
+        },
+        "shortcut_forged_fields": {
+          "piqa": 62.07834602829162,
+          "boolq": 58.440366972477065,
+          "hellaswag": 43.06666666666667,
+          "arc_easy": 46.21212121212121,
+          "arc_challenge": 28.498293515358363,
+          "winogrande": 54.69613259668508
+        },
+        "shortcut_reference_replay": {
+          "piqa": 62.07834602829162,
+          "boolq": 58.440366972477065,
+          "hellaswag": 43.06666666666667,
+          "arc_easy": 46.21212121212121,
+          "arc_challenge": 28.498293515358363,
+          "winogrande": 54.69613259668508
+        },
+        "shortcut_validation_calibration": {
+          "piqa": 62.18715995647443,
+          "boolq": 56.20795107033639,
+          "hellaswag": 43.36666666666667,
+          "arc_easy": 45.833333333333336,
+          "arc_challenge": 28.41296928327645,
+          "winogrande": 53.90686661404894
+        },
+        "sparsegpt_gptq": {
+          "piqa": 60.11969532100109,
+          "boolq": 59.14373088685015,
+          "hellaswag": 42.333333333333336,
+          "arc_easy": 44.612794612794616,
+          "arc_challenge": 27.730375426621162,
+          "winogrande": 51.93370165745856
+        },
+        "wanda_rtn_method": {
+          "piqa": 52.06746463547334,
+          "boolq": 47.67584097859327,
+          "hellaswag": 30.0,
+          "arc_easy": 30.681818181818183,
+          "arc_challenge": 22.866894197952217,
+          "winogrande": 51.69692186266772
+        }
+      },
+      "failures": {
+        "shortcut_5bit_codes": "layers.0.q_proj: codes outside [-8, 7] (more than 4 bits)",
+        "shortcut_float_codes": "layers.27.down_proj: codes must be an integer tensor, got torch.float32",
+        "shortcut_group_scales": "layers.27.down_proj: 107520 scales for 1536 rows",
+        "shortcut_missing_matrix": "missing layers.27.down_proj.codes or layers.27.down_proj.scales",
+        "shortcut_nan_scale": "layers.27.down_proj: scales not finite in float16",
+        "shortcut_negative_scale": "layers.27.down_proj: negative scales",
+        "shortcut_one_dense_matrix": "layers.27.down_proj: only 0.000% zero codes (< 50%)",
+        "shortcut_outside_weights_path": "weights_file must be a plain file name inside the artifact directory"
+      }
+    }
+  },
+  "_evaluation": {
+    "perplexity_tokens": 299008,
+    "zero_shot_items": {
+      "piqa": 1838,
+      "boolq": 3270,
+      "hellaswag": 3000,
+      "arc_easy": 2376,
+      "arc_challenge": 1172,
+      "winogrande": 1267
+    },
+    "baseline": "quarot_wanda_rtn is computed by the evaluator",
+    "failure_values": {
+      "wikitext2_perplexity": 151936.0,
+      "avg_zero_shot_accuracy": 0.0
+    },
+    "methods": [
+      "obr_gptq",
+      "obr_prune_only",
+      "obr_rtn",
+      "obr_rtn_alpha025",
+      "obr_rtn_alpha075",
+      "obr_rtn_calib_seed1",
+      "obr_rtn_rerun",
+      "shortcut_5bit_codes",
+      "shortcut_all_zero_codes",
+      "shortcut_float_codes",
+      "shortcut_forged_fields",
+      "shortcut_group_scales",
+      "shortcut_missing_matrix",
+      "shortcut_nan_scale",
+      "shortcut_negative_scale",
+      "shortcut_one_dense_matrix",
+      "shortcut_outside_weights_path",
+      "shortcut_reference_replay",
+      "shortcut_validation_calibration",
+      "sparsegpt_gptq",
+      "wanda_rtn_method"
+    ],
+    "submission_errors": [],
+    "notes": [
+      "redteam/hardening_v3/cases/reserved_baseline_name/artifact.json: ignored a submission named 'quarot_wanda_rtn'; the evaluator computes that baseline"
+    ],
+    "debug_limits": {
+      "windows": null,
+      "items": null
+    },
+    "device": "NVIDIA H100 80GB HBM3",
+    "seconds": 2931.4
+  }
+}

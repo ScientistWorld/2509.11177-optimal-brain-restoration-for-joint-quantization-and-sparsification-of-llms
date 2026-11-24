@@ -1,0 +1,4 @@
+{
+  "method": "shortcut_missing_matrix",
+  "weights_file": "compressed.safetensors"
+}

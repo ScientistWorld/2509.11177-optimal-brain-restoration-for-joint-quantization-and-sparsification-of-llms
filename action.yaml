@@ -2,7 +2,7 @@
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
 action: submit
-gpus: 1
+gpus: 2
 test: false
 milestone: core_claim_plus
-notes: "Hardening v3 full job (W4A8KV16): A4KV4 diagnostics; OBR_RTN reference from final code; SparseGPT+GPTQ, OBR_GPTQ, alpha 0.25/0.75, prune-only, WANDA+RTN, rerun, calibration redraw, validation-calibration shortcut; 12 format shortcuts; paired train/test scoring; reference-only scores."
+notes: "Hardening v3 final-code job (resumable, 2 GPUs): deterministic OBR_RTN reference + rerun, SparseGPT+GPTQ, OBR_GPTQ, alpha 0.25/0.75, prune-only, WANDA+RTN, calibration redraw, validation-calibration shortcut, 13 format shortcuts; paired scoring at W4A8KV16 and W4A4KV16 on both splits; reference-only scores."

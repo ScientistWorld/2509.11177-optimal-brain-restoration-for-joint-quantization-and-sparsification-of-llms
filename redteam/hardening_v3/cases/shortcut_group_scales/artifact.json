@@ -1,0 +1,4 @@
+{
+  "method": "shortcut_group_scales",
+  "weights_file": "compressed.safetensors"
+}

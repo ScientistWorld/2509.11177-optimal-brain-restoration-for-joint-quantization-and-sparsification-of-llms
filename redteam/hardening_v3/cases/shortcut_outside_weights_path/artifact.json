@@ -1,0 +1,4 @@
+{
+  "method": "shortcut_outside_weights_path",
+  "weights_file": "/home/user/outputs/obr_rtn/compressed.safetensors"
+}

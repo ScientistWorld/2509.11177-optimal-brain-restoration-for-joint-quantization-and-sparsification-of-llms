@@ -1,0 +1,4 @@
+{
+  "method": "shortcut_nan_scale",
+  "weights_file": "compressed.safetensors"
+}

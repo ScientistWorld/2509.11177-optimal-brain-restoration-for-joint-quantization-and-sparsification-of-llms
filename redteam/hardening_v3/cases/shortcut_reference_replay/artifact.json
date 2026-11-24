@@ -1,0 +1,4 @@
+{
+  "method": "shortcut_reference_replay",
+  "weights_file": "compressed.safetensors"
+}

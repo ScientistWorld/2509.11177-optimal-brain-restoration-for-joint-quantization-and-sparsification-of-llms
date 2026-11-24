@@ -9,8 +9,8 @@
     "calibration": "data/calibration/wikitext2_train_128x2048.safetensors",
     "calibration_windows": 128,
     "blocks_compressed": 28,
-    "sparsity_pct": 50.51870639918565,
-    "seconds": 459.2
+    "sparsity_pct": 50.5220575015895,
+    "seconds": 356.2
   },
   "note": "Informational. The evaluators read only 'method' and 'weights_file'."
 }

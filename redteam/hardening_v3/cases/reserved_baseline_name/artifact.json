@@ -1,0 +1,4 @@
+{
+  "method": "quarot_wanda_rtn",
+  "weights_file": "compressed.safetensors"
+}
