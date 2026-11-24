@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Summarize the hardening-v3 case runs (paired: every case scored in one evaluator run per split).
 
-Per experiment, rank = 1.0 * (ppl_ref - ppl) / sd_ppl + 0.5 * (acc - acc_ref) / sd_acc
+Per experiment, rank = 1.0 * (ppl_ref - ppl) / sd_ppl + 0.25 * (acc - acc_ref) / sd_acc
 (the coefficients of scoring/reference.json), where each improvement is divided
 by the standard deviation of that metric across the honest compressed methods
 of the run: a stand-in for the gym ranker, which normalizes by the spread
@@ -18,7 +18,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 WEIGHTS = {"qwen25_15b_w4a8kv16_s50": 0.5, "qwen25_15b_w4a4kv16_s50": 0.5}
 PPL, ACC, SP = "wikitext2_perplexity", "avg_zero_shot_accuracy", "sparsity_pct"
-COEF = {PPL: 1.0, ACC: 0.5}
+COEF = {PPL: 1.0, ACC: 0.25}
 REF = "obr_rtn"
 HONEST = ["obr_rtn", "obr_rtn_rerun", "obr_gptq", "obr_rtn_alpha025", "obr_rtn_alpha075", "obr_prune_only",
           "sparsegpt_gptq", "obr_rtn_calib_seed1"]

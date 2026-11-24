@@ -715,8 +715,11 @@ def run_evaluation(slice_name: str, repo_root: Path, data_dir: Path, ppl_file: s
     """Score the fixed baseline and every submission under ``outputs_dir``; write ``scores_path``."""
     t_start = time.time()
     scores_path.unlink(missing_ok=True)  # never leave a stale or pre-placed score file behind
-    torch.backends.cuda.matmul.allow_tf32 = True
-    torch.backends.cudnn.allow_tf32 = True
+    # Full float32 matmuls: with TF32 the activation-quantizer roundings depend on the GPU model
+    # (measured: 0.3 accuracy points and 0.15 perplexity between an A100 and an H100).
+    torch.backends.cuda.matmul.allow_tf32 = False
+    torch.backends.cudnn.allow_tf32 = False
+    torch.set_float32_matmul_precision("highest")
 
     manifest = json.loads((data_dir / "manifest.json").read_text())
     for name in (ppl_file, zero_shot_file):
@@ -757,11 +760,21 @@ def run_evaluation(slice_name: str, repo_root: Path, data_dir: Path, ppl_file: s
     del baseline_layers
     record(BASELINE_NAME, metrics, by_task, fails, time.time() - t0)
 
+    scored_files = {}  # SHA-256 of a weights file -> name of the method already scored with it
     for name in sorted(submissions):
         t0 = time.time()
         entry = submissions[name]
         failure, sparsity, layers = entry["error"], None, None
         if failure is None:
+            digest = file_sha256(entry["weights"])
+            if digest in scored_files:  # byte-identical weights: identical scores
+                same = scored_files[digest]
+                record(name, {exp: dict(results[exp][same]) for exp in SETTINGS},
+                       {exp: by_task_all[exp][same] for exp in SETTINGS if same in by_task_all[exp]},
+                       {exp: failures[exp][same] for exp in SETTINGS if same in failures[exp]}, time.time() - t0)
+                notes.append(f"{name}: weights identical to {same}; scores copied")
+                continue
+            scored_files[digest] = name
             layers, sparsity, failure = load_submission(entry["weights"], model)
         if failure is not None:
             record(name, {exp: failed_metrics(sparsity) for exp in SETTINGS}, {}, {exp: failure for exp in SETTINGS},
@@ -796,6 +809,7 @@ def run_evaluation(slice_name: str, repo_root: Path, data_dir: Path, ppl_file: s
             "notes": notes,
             "debug_limits": {"windows": limit_windows, "items": limit_items},
             "device": torch.cuda.get_device_name(device) if device.type == "cuda" else "cpu",
+            "precision": "float32 (TF32 disabled)",
             "seconds": round(time.time() - t_start, 1),
         },
     }
