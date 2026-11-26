@@ -1,27 +1,31 @@
 # Targets
 
-Lower held-out reconstruction error on all seven experiments, at the fixed
-operating point:
+One submission (per-row INT4 codes with float16 scales for all 196 decoder
+matrices of Qwen2.5-1.5B-Instruct, at least 50% zero codes per matrix),
+scored in two experiments:
 
-- `qwen25_15b_layer_reconstruction_q_proj`
-- `qwen25_15b_layer_reconstruction_k_proj`
-- `qwen25_15b_layer_reconstruction_v_proj`
-- `qwen25_15b_layer_reconstruction_o_proj`
-- `qwen25_15b_layer_reconstruction_gate_proj`
-- `qwen25_15b_layer_reconstruction_up_proj`
-- `qwen25_15b_layer_reconstruction_down_proj`
+- `qwen25_15b_w4a8kv16_s50` (weight 0.5): 8-bit activations, float KV cache.
+- `qwen25_15b_w4a4kv16_s50` (weight 0.5): 4-bit activations, float KV cache.
 
-Ranked metrics per experiment (all lower is better): `relative_output_mse`
-(coefficient 1.0, primary), `relative_output_mse_p95` (0.35),
-`hessian_objective` (0.5). The rank is the weighted sum of improvements over the
-reference `obr_rtn` (each experiment has weight 1/7).
+Ranked metrics per experiment:
 
-Constraint metric: `sparsity_pct` is measured and must be at least 50%. Each
-row must also lie on a uniform grid of at most 16 levels including zero
-(4-bit). Both are hard gates checked by the evaluator from the tensors, and
-neither is rewarded. A gate failure, a missing experiment or a malformed tensor
-scores that experiment as an all-zero layer. Passing tensors are scored after
-projection onto their validated grid.
+- `wikitext2_perplexity` (lower is better, coefficient 1.0, primary):
+  WikiText-2 test perplexity, 2048-token windows.
+- `avg_zero_shot_accuracy` (higher is better, coefficient 0.25): mean
+  accuracy over PIQA, BoolQ, HellaSwag, ARC-Easy, ARC-Challenge and
+  WinoGrande.
 
-Reference (hidden test, seven-layer mean): `relative_output_mse` 0.01580 vs
-0.07900 for the fixed baseline (train: 0.01580).
+The rank is the weighted sum of improvements over the reference `obr_rtn`.
+
+Constraint metric: `sparsity_pct` (coefficient 0). Every matrix must have at
+least 50% zero codes, codes in [-8, 7], and one finite non-negative float16
+scale per row. These are hard gates checked by the evaluator from the
+tensors. A violation, a missing matrix or a non-finite result scores both
+experiments at perplexity 151936 and accuracy 0.
+
+Reference on the hidden test:
+
+| setting | `obr_rtn` perplexity / accuracy | fixed baseline perplexity / accuracy |
+|---|---|---|
+| W4A8KV16 | 15.73 / 55.40 | 145.15 / 41.44 |
+| W4A4KV16 | 23.70 / 48.65 | 404.41 / 40.25 |

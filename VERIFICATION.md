@@ -1,3 +1,6 @@
+> Superseded by `HARDENING.md` (hardening v3): the gym is now the whole-model Qwen2.5-1.5B
+> benchmark; the layer-slice benchmark described below no longer exists.
+
 > Superseded in part by `HARDENING.md` (iteration 11): the evaluator
 > interface, metrics, calibration size and scores described below predate it.
 

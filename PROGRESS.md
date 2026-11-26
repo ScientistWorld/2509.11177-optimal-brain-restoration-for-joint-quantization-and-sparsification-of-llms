@@ -81,3 +81,17 @@
 - OBR now consumes the calibration second moment. The algorithm is unchanged.
 - Before/after scores, the shortcuts left open and the headroom check are in
   `HARDENING.md`. The replay harness is `redteam/hardening_v2/replay.py`.
+
+## Iteration 13 (hardening v3: whole-model benchmark)
+
+- The benchmark is now the whole Qwen2.5-1.5B-Instruct: W4 + 50% sparsity,
+  real WikiText-2 calibration, perplexity and zero-shot accuracy on hidden
+  text. The earlier sections of this file describe the retired layer-slice
+  benchmark.
+- Code:
+  - `data/qwen_w4.py` (model, basis, evaluation; identical copies in
+    `eval/train/` and `eval/test/`);
+  - `method/obr_core.py`, `method/compress_qwen.py`;
+  - `eval/test/build_text_data.py`.
+- Results, shortcuts and limitations: `HARDENING.md`. Audit harness:
+  `redteam/hardening_v3/run_cases.sh`.

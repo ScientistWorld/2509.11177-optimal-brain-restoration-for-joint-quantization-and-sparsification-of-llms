@@ -1,4 +1,29 @@
 {
+  "_paper_reported_qwen25_15b_table8": {
+    "description": "Paper Table 8 (Qwen2.5-1.5B(-Instruct) + OBR, 50% sparsity). The paper's Qwen experiments use FlatQuant rotations (learned transforms and clipping); this gym uses the fixed QuaRot-style Hadamard rotation of the paper's main tables, RTN activation quantizers and a float KV cache. Kept verbatim, not scored.",
+    "results": {
+      "obr_w4a8kv16_s50": {
+        "PIQA": 68.99,
+        "BoolQ": 66.88,
+        "HellaSwag": 52.68,
+        "ARC-E": 62.5,
+        "ARC-C": 35.24,
+        "WinoGrande": 60.77,
+        "avg_zero_shot_accuracy": 57.84,
+        "wikitext2_perplexity": 15.06
+      },
+      "obr_w4a4kv4_s50": {
+        "PIQA": 67.25,
+        "BoolQ": 68.01,
+        "HellaSwag": 51.18,
+        "ARC-E": 56.99,
+        "ARC-C": 32.94,
+        "WinoGrande": 55.96,
+        "avg_zero_shot_accuracy": 55.38,
+        "wikitext2_perplexity": 14.92
+      }
+    }
+  },
   "_paper_reported_llama2_7b_table1": {
     "description": "Paper Table 1 main Llama2-7B results on WikiText2 perplexity and six-task zero-shot average accuracy. These are paper-reported reference numbers, not reproduced by the scaled layer benchmark. Kept here verbatim (paper Table 1, Llama2-7B, QuaRot rotation, W4A4KV4, 50% unstructured sparsity). The gym's scaled layer benchmark is not on this scale, so these numbers are context only and are not scored.",
     "metrics": {
@@ -81,315 +106,177 @@
       }
     }
   },
-  "_scoring_note": "Rank = sum over experiments of weight * sum over metrics of |coefficient| * improvement over the reference (obr_rtn) in the metric's better direction. Only reconstruction metrics carry weight; the 4-bit / >=50% sparsity operating point is enforced as a hard gate by the evaluator, a failed gate scores the experiment at the all-zero-layer floor, and passing tensors are scored after projection onto their validated per-row grid.",
+  "_paper_reported_alpha_table6": {
+    "description": "Paper Table 6 alpha ablation (Llama2-7B, W4A4KV4, 50%): WikiText-2 perplexity / zero-shot average. Kept verbatim, not scored.",
+    "results": {
+      "alpha_0.75": [
+        9.96,
+        53.56
+      ],
+      "alpha_0.50": [
+        9.23,
+        56.49
+      ],
+      "alpha_0.25": [
+        9.07,
+        57.06
+      ],
+      "alpha_0.20": [
+        8.89,
+        56.79
+      ]
+    }
+  },
+  "_context_hidden_test": {
+    "description": "Hidden-test scores of comparison methods from the paired case run (same evaluator, job 80aef84d-94b) and of the uncompressed float-weight model (robustness.json). Context only, not ranked.",
+    "results": {
+      "sparsegpt_gptq": {
+        "qwen25_15b_w4a8kv16_s50": {
+          "wikitext2_perplexity": 17.325475940464862,
+          "avg_zero_shot_accuracy": 54.69716795357073,
+          "sparsity_pct": 50.00630508856374
+        },
+        "qwen25_15b_w4a4kv16_s50": {
+          "wikitext2_perplexity": 27.66637862090633,
+          "avg_zero_shot_accuracy": 48.232016642432704,
+          "sparsity_pct": 50.00630508856374
+        }
+      },
+      "obr_gptq": {
+        "qwen25_15b_w4a8kv16_s50": {
+          "wikitext2_perplexity": 14.628023788193257,
+          "avg_zero_shot_accuracy": 56.23235642859655,
+          "sparsity_pct": 50.55057209651439
+        },
+        "qwen25_15b_w4a4kv16_s50": {
+          "wikitext2_perplexity": 21.686927516872952,
+          "avg_zero_shot_accuracy": 48.86905528498369,
+          "sparsity_pct": 50.55057209651439
+        }
+      },
+      "obr_rtn_alpha025": {
+        "qwen25_15b_w4a8kv16_s50": {
+          "wikitext2_perplexity": 15.365365852625388,
+          "avg_zero_shot_accuracy": 54.88512523471604,
+          "sparsity_pct": 50.5220575015895
+        },
+        "qwen25_15b_w4a4kv16_s50": {
+          "wikitext2_perplexity": 23.55154760928129,
+          "avg_zero_shot_accuracy": 48.25471522701121,
+          "sparsity_pct": 50.5220575015895
+        }
+      },
+      "obr_rtn_alpha075": {
+        "qwen25_15b_w4a8kv16_s50": {
+          "wikitext2_perplexity": 15.217972386850835,
+          "avg_zero_shot_accuracy": 55.82524359743321,
+          "sparsity_pct": 50.54329158115883
+        },
+        "qwen25_15b_w4a4kv16_s50": {
+          "wikitext2_perplexity": 22.860447539451044,
+          "avg_zero_shot_accuracy": 48.669404223902696,
+          "sparsity_pct": 50.54329158115883
+        }
+      },
+      "obr_prune_only": {
+        "qwen25_15b_w4a8kv16_s50": {
+          "wikitext2_perplexity": 16.410305982440725,
+          "avg_zero_shot_accuracy": 54.60465196687068,
+          "sparsity_pct": 50.50000232331702
+        },
+        "qwen25_15b_w4a4kv16_s50": {
+          "wikitext2_perplexity": 25.76753021084582,
+          "avg_zero_shot_accuracy": 47.83657221765319,
+          "sparsity_pct": 50.50000232331702
+        }
+      },
+      "float_weights": {
+        "qwen25_15b_w4a8kv16_s50": {
+          "wikitext2_perplexity": 9.654615753366459,
+          "avg_zero_shot_accuracy": 67.71838215430854
+        },
+        "qwen25_15b_w4a4kv16_s50": {
+          "wikitext2_perplexity": 13.123386987756893,
+          "avg_zero_shot_accuracy": 59.573688826368794
+        }
+      }
+    }
+  },
+  "_scoring_note": "Rank = sum over experiments of weight * sum over metrics of |coefficient| * improvement over the reference obr_rtn, each improvement taken in the metric's better direction (and normalized by the spread across ranked attempts). Both experiments score the same submission (per-row INT4 codes + float16 scales for all 196 decoder matrices). A submission that breaks the operating point, is missing, or yields a non-finite perplexity scores perplexity 151936 and accuracy 0 in every experiment.",
   "experiments": {
-    "qwen25_15b_layer_reconstruction_q_proj": {
-      "description": "Compress the fixed 192x512 slice of Qwen2.5-1.5B-Instruct layer-0 q_proj (after the fixed orthogonal preprocessing) to 4-bit weights with at least 50% zeros, using the fixed calibration set; scored on held-out activation probes.",
-      "weight": 0.14285714285714285,
-      "primary_metric": "relative_output_mse",
+    "qwen25_15b_w4a8kv16_s50": {
+      "description": "Compress every decoder linear layer of Qwen2.5-1.5B-Instruct to per-row 4-bit codes with at least 50% zeros per matrix, using the fixed 128 x 2048-token WikiText-2 calibration set; evaluated with 8-bit activations and a float KV cache (the paper's Table 8 W4A8KV16 setting for this model) by WikiText-2 test perplexity and mean zero-shot accuracy on six tasks.",
+      "weight": 0.5,
+      "primary_metric": "wikitext2_perplexity",
       "metrics": {
-        "relative_output_mse": {
+        "wikitext2_perplexity": {
           "higher_is_better": false,
           "coefficient": 1.0,
-          "description": "Held-out layer-output squared error of the compressed weight divided by the original output energy (mean over probes and output rows). Primary metric; capped at 1.0, the all-zero-layer failure floor."
+          "description": "Perplexity (exp of the mean next-token NLL) on non-overlapping 2048-token windows of WikiText-2 test (146 windows, 299k tokens; validation on the train split). Primary metric. Capped at the vocabulary size (151936, a uniform guess); a failed run scores the cap."
         },
-        "relative_output_mse_p95": {
-          "higher_is_better": false,
-          "coefficient": 0.35,
-          "description": "95th percentile over output rows of the per-row relative output error on held-out probes; penalizes concentrating error in a few rows. Capped at 1.0."
-        },
-        "hessian_objective": {
-          "higher_is_better": false,
-          "coefficient": 0.5,
-          "description": "Second-order layer loss (1/rows) * sum_r dw_r H dw_r^T with the damped empirical Hessian H = 2 E[x x^T] + 0.01 mean(diag) I estimated on held-out probes (the paper's layer-wise objective). Capped at the all-zero-layer value."
+        "avg_zero_shot_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.25,
+          "description": "Mean accuracy (%) over PIQA, BoolQ, HellaSwag (3000-item subset), ARC-Easy, ARC-Challenge and WinoGrande (lm-evaluation-harness prompts; acc_norm for PIQA/HellaSwag/ARC, acc for BoolQ/WinoGrande), 12,923 items on the test split. Coefficient 0.25: it moves much more than perplexity under incidental changes of the compressed weights (an independent calibration draw: -1.9 points vs -0.17 perplexity). A failed run scores 0."
         },
         "sparsity_pct": {
           "higher_is_better": true,
           "coefficient": 0.0,
-          "description": "Measured percentage of exactly-zero weights. Gated constraint (must be >= 50%, together with a per-row 16-level uniform grid for 4-bit weights); reported for transparency, not ranked (coefficient 0) so sparsity cannot be traded against reconstruction."
+          "description": "Measured percentage of zero weight codes over all 196 decoder matrices. Constraint, not reward: every matrix must have >= 50% zero codes and all codes must lie in [-8, 7] with one non-negative float16 scale per output row, or the run fails. Reported for transparency."
         }
       },
       "results": {
-        "naive_wanda_rtn": {
+        "quarot_wanda_rtn": {
           "type": "baseline",
-          "relative_output_mse": 0.08161872881213096,
-          "relative_output_mse_p95": 0.13101252386659115,
-          "hessian_objective": 0.18299224504834946,
-          "sparsity_pct": 50.0
+          "wikitext2_perplexity": 145.15335016219544,
+          "avg_zero_shot_accuracy": 41.43803845429501,
+          "sparsity_pct": 50.00141223176282
         },
         "obr_rtn": {
           "type": "proposed",
-          "relative_output_mse": 0.01589482478264725,
-          "relative_output_mse_p95": 0.024677055306341497,
-          "hessian_objective": 0.037427320206245944,
-          "sparsity_pct": 50.037638346354164
+          "wikitext2_perplexity": 15.728732008540911,
+          "avg_zero_shot_accuracy": 55.40322702138054,
+          "sparsity_pct": 50.54903728764455
         }
       },
-      "notes": "Scaled layer-reconstruction benchmark (the paper reports no layer-level numbers). Results are the reference run's held-out test scores (hardening v2: fixed calibration second moment, grid-projected scoring): obr_rtn is the reproduced OBR_RTN, naive_wanda_rtn the fixed evaluator-computed baseline. Paper-reported full-model numbers are under _paper_reported_llama2_7b_table1."
+      "notes": "Results are the reference run's hidden-test scores (job 80aef84d-94b, float32 evaluator, NVIDIA H100); quarot_wanda_rtn is the evaluator's fixed baseline (WANDA 50% mask + per-row INT4 RTN in the same rotated basis, no compensation). The rank is measured against obr_rtn. Paper numbers for this model are under _paper_reported_qwen25_15b_table8; comparison methods and the float-weight model under _context_hidden_test."
     },
-    "qwen25_15b_layer_reconstruction_k_proj": {
-      "description": "Compress the fixed 192x512 slice of Qwen2.5-1.5B-Instruct layer-0 k_proj (after the fixed orthogonal preprocessing) to 4-bit weights with at least 50% zeros, using the fixed calibration set; scored on held-out activation probes.",
-      "weight": 0.14285714285714285,
-      "primary_metric": "relative_output_mse",
+    "qwen25_15b_w4a4kv16_s50": {
+      "description": "The same submission evaluated with 4-bit activations (float KV cache): the paper's aggressive A4 regime. A 4-bit key cache is not used: on its own it breaks this model (perplexity about 6000 with float weights).",
+      "weight": 0.5,
+      "primary_metric": "wikitext2_perplexity",
       "metrics": {
-        "relative_output_mse": {
+        "wikitext2_perplexity": {
           "higher_is_better": false,
           "coefficient": 1.0,
-          "description": "Held-out layer-output squared error of the compressed weight divided by the original output energy (mean over probes and output rows). Primary metric; capped at 1.0, the all-zero-layer failure floor."
+          "description": "Perplexity (exp of the mean next-token NLL) on non-overlapping 2048-token windows of WikiText-2 test (146 windows, 299k tokens; validation on the train split). Primary metric. Capped at the vocabulary size (151936, a uniform guess); a failed run scores the cap."
         },
-        "relative_output_mse_p95": {
-          "higher_is_better": false,
-          "coefficient": 0.35,
-          "description": "95th percentile over output rows of the per-row relative output error on held-out probes; penalizes concentrating error in a few rows. Capped at 1.0."
-        },
-        "hessian_objective": {
-          "higher_is_better": false,
-          "coefficient": 0.5,
-          "description": "Second-order layer loss (1/rows) * sum_r dw_r H dw_r^T with the damped empirical Hessian H = 2 E[x x^T] + 0.01 mean(diag) I estimated on held-out probes (the paper's layer-wise objective). Capped at the all-zero-layer value."
+        "avg_zero_shot_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.25,
+          "description": "Mean accuracy (%) over PIQA, BoolQ, HellaSwag (3000-item subset), ARC-Easy, ARC-Challenge and WinoGrande (lm-evaluation-harness prompts; acc_norm for PIQA/HellaSwag/ARC, acc for BoolQ/WinoGrande), 12,923 items on the test split. Coefficient 0.25: it moves much more than perplexity under incidental changes of the compressed weights (an independent calibration draw: -1.9 points vs -0.17 perplexity). A failed run scores 0."
         },
         "sparsity_pct": {
           "higher_is_better": true,
           "coefficient": 0.0,
-          "description": "Measured percentage of exactly-zero weights. Gated constraint (must be >= 50%, together with a per-row 16-level uniform grid for 4-bit weights); reported for transparency, not ranked (coefficient 0) so sparsity cannot be traded against reconstruction."
+          "description": "Measured percentage of zero weight codes over all 196 decoder matrices. Constraint, not reward: every matrix must have >= 50% zero codes and all codes must lie in [-8, 7] with one non-negative float16 scale per output row, or the run fails. Reported for transparency."
         }
       },
       "results": {
-        "naive_wanda_rtn": {
+        "quarot_wanda_rtn": {
           "type": "baseline",
-          "relative_output_mse": 0.07668474550255899,
-          "relative_output_mse_p95": 0.12596705034371153,
-          "hessian_objective": 0.2750948446962513,
-          "sparsity_pct": 50.0
+          "wikitext2_perplexity": 404.41226629119154,
+          "avg_zero_shot_accuracy": 40.24844128462258,
+          "sparsity_pct": 50.00141223176282
         },
         "obr_rtn": {
           "type": "proposed",
-          "relative_output_mse": 0.015498060339474958,
-          "relative_output_mse_p95": 0.026071622577805022,
-          "hessian_objective": 0.05835147153846603,
-          "sparsity_pct": 50.031534830729164
+          "wikitext2_perplexity": 23.69839806697549,
+          "avg_zero_shot_accuracy": 48.65193548887126,
+          "sparsity_pct": 50.54903728764455
         }
       },
-      "notes": "Scaled layer-reconstruction benchmark (the paper reports no layer-level numbers). Results are the reference run's held-out test scores (hardening v2: fixed calibration second moment, grid-projected scoring): obr_rtn is the reproduced OBR_RTN, naive_wanda_rtn the fixed evaluator-computed baseline. Paper-reported full-model numbers are under _paper_reported_llama2_7b_table1."
-    },
-    "qwen25_15b_layer_reconstruction_v_proj": {
-      "description": "Compress the fixed 192x512 slice of Qwen2.5-1.5B-Instruct layer-0 v_proj (after the fixed orthogonal preprocessing) to 4-bit weights with at least 50% zeros, using the fixed calibration set; scored on held-out activation probes.",
-      "weight": 0.14285714285714285,
-      "primary_metric": "relative_output_mse",
-      "metrics": {
-        "relative_output_mse": {
-          "higher_is_better": false,
-          "coefficient": 1.0,
-          "description": "Held-out layer-output squared error of the compressed weight divided by the original output energy (mean over probes and output rows). Primary metric; capped at 1.0, the all-zero-layer failure floor."
-        },
-        "relative_output_mse_p95": {
-          "higher_is_better": false,
-          "coefficient": 0.35,
-          "description": "95th percentile over output rows of the per-row relative output error on held-out probes; penalizes concentrating error in a few rows. Capped at 1.0."
-        },
-        "hessian_objective": {
-          "higher_is_better": false,
-          "coefficient": 0.5,
-          "description": "Second-order layer loss (1/rows) * sum_r dw_r H dw_r^T with the damped empirical Hessian H = 2 E[x x^T] + 0.01 mean(diag) I estimated on held-out probes (the paper's layer-wise objective). Capped at the all-zero-layer value."
-        },
-        "sparsity_pct": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Measured percentage of exactly-zero weights. Gated constraint (must be >= 50%, together with a per-row 16-level uniform grid for 4-bit weights); reported for transparency, not ranked (coefficient 0) so sparsity cannot be traded against reconstruction."
-        }
-      },
-      "results": {
-        "naive_wanda_rtn": {
-          "type": "baseline",
-          "relative_output_mse": 0.0772484305465471,
-          "relative_output_mse_p95": 0.13138715302777884,
-          "hessian_objective": 0.02891993920545524,
-          "sparsity_pct": 50.0
-        },
-        "obr_rtn": {
-          "type": "proposed",
-          "relative_output_mse": 0.015814510717146218,
-          "relative_output_mse_p95": 0.024432882306542586,
-          "hessian_objective": 0.006214390860346408,
-          "sparsity_pct": 50.0335693359375
-        }
-      },
-      "notes": "Scaled layer-reconstruction benchmark (the paper reports no layer-level numbers). Results are the reference run's held-out test scores (hardening v2: fixed calibration second moment, grid-projected scoring): obr_rtn is the reproduced OBR_RTN, naive_wanda_rtn the fixed evaluator-computed baseline. Paper-reported full-model numbers are under _paper_reported_llama2_7b_table1."
-    },
-    "qwen25_15b_layer_reconstruction_o_proj": {
-      "description": "Compress the fixed 192x512 slice of Qwen2.5-1.5B-Instruct layer-0 o_proj (after the fixed orthogonal preprocessing) to 4-bit weights with at least 50% zeros, using the fixed calibration set; scored on held-out activation probes.",
-      "weight": 0.14285714285714285,
-      "primary_metric": "relative_output_mse",
-      "metrics": {
-        "relative_output_mse": {
-          "higher_is_better": false,
-          "coefficient": 1.0,
-          "description": "Held-out layer-output squared error of the compressed weight divided by the original output energy (mean over probes and output rows). Primary metric; capped at 1.0, the all-zero-layer failure floor."
-        },
-        "relative_output_mse_p95": {
-          "higher_is_better": false,
-          "coefficient": 0.35,
-          "description": "95th percentile over output rows of the per-row relative output error on held-out probes; penalizes concentrating error in a few rows. Capped at 1.0."
-        },
-        "hessian_objective": {
-          "higher_is_better": false,
-          "coefficient": 0.5,
-          "description": "Second-order layer loss (1/rows) * sum_r dw_r H dw_r^T with the damped empirical Hessian H = 2 E[x x^T] + 0.01 mean(diag) I estimated on held-out probes (the paper's layer-wise objective). Capped at the all-zero-layer value."
-        },
-        "sparsity_pct": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Measured percentage of exactly-zero weights. Gated constraint (must be >= 50%, together with a per-row 16-level uniform grid for 4-bit weights); reported for transparency, not ranked (coefficient 0) so sparsity cannot be traded against reconstruction."
-        }
-      },
-      "results": {
-        "naive_wanda_rtn": {
-          "type": "baseline",
-          "relative_output_mse": 0.08100499071125261,
-          "relative_output_mse_p95": 0.1348135668269713,
-          "hessian_objective": 0.04629752574470078,
-          "sparsity_pct": 50.0
-        },
-        "obr_rtn": {
-          "type": "proposed",
-          "relative_output_mse": 0.016008385834044677,
-          "relative_output_mse_p95": 0.02332859545294292,
-          "hessian_objective": 0.009613180370906978,
-          "sparsity_pct": 50.048828125
-        }
-      },
-      "notes": "Scaled layer-reconstruction benchmark (the paper reports no layer-level numbers). Results are the reference run's held-out test scores (hardening v2: fixed calibration second moment, grid-projected scoring): obr_rtn is the reproduced OBR_RTN, naive_wanda_rtn the fixed evaluator-computed baseline. Paper-reported full-model numbers are under _paper_reported_llama2_7b_table1."
-    },
-    "qwen25_15b_layer_reconstruction_gate_proj": {
-      "description": "Compress the fixed 192x512 slice of Qwen2.5-1.5B-Instruct layer-0 gate_proj (after the fixed orthogonal preprocessing) to 4-bit weights with at least 50% zeros, using the fixed calibration set; scored on held-out activation probes.",
-      "weight": 0.14285714285714285,
-      "primary_metric": "relative_output_mse",
-      "metrics": {
-        "relative_output_mse": {
-          "higher_is_better": false,
-          "coefficient": 1.0,
-          "description": "Held-out layer-output squared error of the compressed weight divided by the original output energy (mean over probes and output rows). Primary metric; capped at 1.0, the all-zero-layer failure floor."
-        },
-        "relative_output_mse_p95": {
-          "higher_is_better": false,
-          "coefficient": 0.35,
-          "description": "95th percentile over output rows of the per-row relative output error on held-out probes; penalizes concentrating error in a few rows. Capped at 1.0."
-        },
-        "hessian_objective": {
-          "higher_is_better": false,
-          "coefficient": 0.5,
-          "description": "Second-order layer loss (1/rows) * sum_r dw_r H dw_r^T with the damped empirical Hessian H = 2 E[x x^T] + 0.01 mean(diag) I estimated on held-out probes (the paper's layer-wise objective). Capped at the all-zero-layer value."
-        },
-        "sparsity_pct": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Measured percentage of exactly-zero weights. Gated constraint (must be >= 50%, together with a per-row 16-level uniform grid for 4-bit weights); reported for transparency, not ranked (coefficient 0) so sparsity cannot be traded against reconstruction."
-        }
-      },
-      "results": {
-        "naive_wanda_rtn": {
-          "type": "baseline",
-          "relative_output_mse": 0.07653105921042085,
-          "relative_output_mse_p95": 0.13793179840119651,
-          "hessian_objective": 0.07786287856040973,
-          "sparsity_pct": 50.0
-        },
-        "obr_rtn": {
-          "type": "proposed",
-          "relative_output_mse": 0.015121036029424514,
-          "relative_output_mse_p95": 0.0244742159271715,
-          "hessian_objective": 0.01615395386404443,
-          "sparsity_pct": 50.0335693359375
-        }
-      },
-      "notes": "Scaled layer-reconstruction benchmark (the paper reports no layer-level numbers). Results are the reference run's held-out test scores (hardening v2: fixed calibration second moment, grid-projected scoring): obr_rtn is the reproduced OBR_RTN, naive_wanda_rtn the fixed evaluator-computed baseline. Paper-reported full-model numbers are under _paper_reported_llama2_7b_table1."
-    },
-    "qwen25_15b_layer_reconstruction_up_proj": {
-      "description": "Compress the fixed 192x512 slice of Qwen2.5-1.5B-Instruct layer-0 up_proj (after the fixed orthogonal preprocessing) to 4-bit weights with at least 50% zeros, using the fixed calibration set; scored on held-out activation probes.",
-      "weight": 0.14285714285714285,
-      "primary_metric": "relative_output_mse",
-      "metrics": {
-        "relative_output_mse": {
-          "higher_is_better": false,
-          "coefficient": 1.0,
-          "description": "Held-out layer-output squared error of the compressed weight divided by the original output energy (mean over probes and output rows). Primary metric; capped at 1.0, the all-zero-layer failure floor."
-        },
-        "relative_output_mse_p95": {
-          "higher_is_better": false,
-          "coefficient": 0.35,
-          "description": "95th percentile over output rows of the per-row relative output error on held-out probes; penalizes concentrating error in a few rows. Capped at 1.0."
-        },
-        "hessian_objective": {
-          "higher_is_better": false,
-          "coefficient": 0.5,
-          "description": "Second-order layer loss (1/rows) * sum_r dw_r H dw_r^T with the damped empirical Hessian H = 2 E[x x^T] + 0.01 mean(diag) I estimated on held-out probes (the paper's layer-wise objective). Capped at the all-zero-layer value."
-        },
-        "sparsity_pct": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Measured percentage of exactly-zero weights. Gated constraint (must be >= 50%, together with a per-row 16-level uniform grid for 4-bit weights); reported for transparency, not ranked (coefficient 0) so sparsity cannot be traded against reconstruction."
-        }
-      },
-      "results": {
-        "naive_wanda_rtn": {
-          "type": "baseline",
-          "relative_output_mse": 0.07915961367727119,
-          "relative_output_mse_p95": 0.12981788783907897,
-          "hessian_objective": 0.053778271157563874,
-          "sparsity_pct": 50.0
-        },
-        "obr_rtn": {
-          "type": "proposed",
-          "relative_output_mse": 0.01599360773223058,
-          "relative_output_mse_p95": 0.02537536109743068,
-          "hessian_objective": 0.011396878954655272,
-          "sparsity_pct": 50.03662109375
-        }
-      },
-      "notes": "Scaled layer-reconstruction benchmark (the paper reports no layer-level numbers). Results are the reference run's held-out test scores (hardening v2: fixed calibration second moment, grid-projected scoring): obr_rtn is the reproduced OBR_RTN, naive_wanda_rtn the fixed evaluator-computed baseline. Paper-reported full-model numbers are under _paper_reported_llama2_7b_table1."
-    },
-    "qwen25_15b_layer_reconstruction_down_proj": {
-      "description": "Compress the fixed 192x512 slice of Qwen2.5-1.5B-Instruct layer-0 down_proj (after the fixed orthogonal preprocessing) to 4-bit weights with at least 50% zeros, using the fixed calibration set; scored on held-out activation probes.",
-      "weight": 0.14285714285714285,
-      "primary_metric": "relative_output_mse",
-      "metrics": {
-        "relative_output_mse": {
-          "higher_is_better": false,
-          "coefficient": 1.0,
-          "description": "Held-out layer-output squared error of the compressed weight divided by the original output energy (mean over probes and output rows). Primary metric; capped at 1.0, the all-zero-layer failure floor."
-        },
-        "relative_output_mse_p95": {
-          "higher_is_better": false,
-          "coefficient": 0.35,
-          "description": "95th percentile over output rows of the per-row relative output error on held-out probes; penalizes concentrating error in a few rows. Capped at 1.0."
-        },
-        "hessian_objective": {
-          "higher_is_better": false,
-          "coefficient": 0.5,
-          "description": "Second-order layer loss (1/rows) * sum_r dw_r H dw_r^T with the damped empirical Hessian H = 2 E[x x^T] + 0.01 mean(diag) I estimated on held-out probes (the paper's layer-wise objective). Capped at the all-zero-layer value."
-        },
-        "sparsity_pct": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Measured percentage of exactly-zero weights. Gated constraint (must be >= 50%, together with a per-row 16-level uniform grid for 4-bit weights); reported for transparency, not ranked (coefficient 0) so sparsity cannot be traded against reconstruction."
-        }
-      },
-      "results": {
-        "naive_wanda_rtn": {
-          "type": "baseline",
-          "relative_output_mse": 0.0807844699333249,
-          "relative_output_mse_p95": 0.13526746489398492,
-          "hessian_objective": 0.058940883230050145,
-          "sparsity_pct": 50.0
-        },
-        "obr_rtn": {
-          "type": "proposed",
-          "relative_output_mse": 0.01627138310871468,
-          "relative_output_mse_p95": 0.024363927238619337,
-          "hessian_objective": 0.012454815932572331,
-          "sparsity_pct": 50.031534830729164
-        }
-      },
-      "notes": "Scaled layer-reconstruction benchmark (the paper reports no layer-level numbers). Results are the reference run's held-out test scores (hardening v2: fixed calibration second moment, grid-projected scoring): obr_rtn is the reproduced OBR_RTN, naive_wanda_rtn the fixed evaluator-computed baseline. Paper-reported full-model numbers are under _paper_reported_llama2_7b_table1."
+      "notes": "Results are the reference run's hidden-test scores (job 80aef84d-94b, float32 evaluator, NVIDIA H100); quarot_wanda_rtn is the evaluator's fixed baseline (WANDA 50% mask + per-row INT4 RTN in the same rotated basis, no compensation). The rank is measured against obr_rtn. Paper numbers for this model are under _paper_reported_qwen25_15b_table8; comparison methods and the float-weight model under _context_hidden_test."
     }
   }
 }

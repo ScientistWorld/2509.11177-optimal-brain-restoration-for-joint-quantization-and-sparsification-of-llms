@@ -1,39 +1,59 @@
 # Problem
 
 Large language model deployment is limited by memory traffic and matrix
-multiplication cost. The problem is to compress pretrained transformer linear
-weights so they are both low-bit and sparse (4-bit weights with at least 50%
-zeros, an operating point that sparse low-bit GEMM kernels can execute) while
-preserving the layer behavior that downstream language modeling depends on.
-This is a post-training problem: no retraining, only a calibration set.
+multiplication cost. The problem is post-training compression of a whole
+pretrained LLM so that its weights are both low-bit and sparse: 4-bit integer
+weights with at least 50% zeros, an operating point that sparse low-bit GEMM
+kernels can execute, while it keeps modeling language as well as possible
+when it also runs with low-bit activations. There is no retraining, only a
+small calibration set.
 
-The benchmark uses seven real weight matrices from Qwen2.5-1.5B-Instruct layer
-0 (attention q/k/v/o and MLP gate/up/down projections), each cut to a fixed
-192 x 512 block. `data/layer_benchmark.py` provides, per layer:
+## The model and its basis
 
-- the fixed source weight slice (read from the pinned checkpoint fetched by
-  `scripts/download.sh`),
-- a fixed orthogonal preprocessing (random-sign Walsh-Hadamard transform)
-  applied to both weights and activations; the evaluator scores the
-  compressed weight in this preprocessed basis,
-- the fixed calibration set: 32,768 activation vectors per layer (64 per
-  input dimension), provided as its second-moment matrix `E[x x^T]`
-  (512 x 512, preprocessed basis; `calibration_second_moment(i)` or
-  `benchmark_layer(i).calibration_moment`). The layer-output squared error
-  that the benchmark measures depends on the activations only through this
-  matrix, so it holds all the calibration information that error can use.
-  Raw vectors and the generating distribution are not provided.
+The model is Qwen2.5-1.5B-Instruct (28 decoder blocks, hidden size 1536, MLP
+size 8960, 12 query / 2 key-value heads), pinned by revision and SHA-256
+(`scripts/download.sh`). It is used in a fixed, function-preserving orthogonal
+basis, the standard preprocessing for low-bit activation quantization:
 
-A method must write compressed weight tensors (one per layer) that satisfy the
-operating point:
+- RMSNorm weights are folded into the following linear layers;
+- the residual stream is rotated by a fixed random-sign Hadamard matrix;
+- values are rotated per head by a 128-point Hadamard;
+- fixed online Hadamard transforms run on the activations before `o_proj`
+  (across heads), before `down_proj` (8960 points) and on queries and keys
+  after RoPE.
 
-- every row is `s_r * k` with a per-row float scale `s_r` and integer codes `k`
-  spanning at most 16 consecutive levels that include 0 (signed or zero-point
-  INT4 with one scale per output row); store the dequantized values as float32,
-- at least 50% of the entries of each 192 x 512 tensor are exactly zero.
+Without quantization this basis computes the same function as the
+checkpoint. `data/qwen_w4.py` builds it (`build_rotated_model`), runs it
+(`layer_forward`, `final_hidden`) and documents the submission format. The
+same file is used by both evaluators.
 
-Success means lower held-out layer-output reconstruction error than the
-provided simple compression baseline at that operating point. Held-out
-evaluation activations are independent draws from the same distribution as the
-calibration set; only the hidden evaluator produces them. The visible train
-evaluator scores on a separate fixed probe set of the same size.
+## What a method controls
+
+All 196 decoder linear weights (`q, k, v, o, gate, up, down` in each block), in
+the rotated basis. Each matrix is submitted as
+
+- integer codes in [-8, 7] (symmetric INT4), at least half of them exactly 0;
+- one non-negative float16 scale per output row.
+
+The weight that is used is `codes * scale[:, None]`. The embedding, LM head,
+biases, norms and rotations are fixed and not part of the submission.
+
+## Data
+
+- Calibration: `data/calibration/wikitext2_train_128x2048.safetensors`, 128
+  windows of 2048 tokens drawn from the WikiText-2 training split (the
+  standard calibration recipe, seed 0). This is the only data a method may
+  use.
+- The hidden test scores on WikiText-2 *test* text and on the standard
+  evaluation splits of six zero-shot tasks. Neither is in the workspace.
+- The visible train split (`eval/train/data/`) scores on WikiText-2
+  *validation* text and on training-split items of the same six tasks. It is
+  for development only, never for calibration.
+
+## Success
+
+Lower perplexity and higher zero-shot accuracy than the reference at the
+fixed operating point, when the compressed model runs with 8-bit
+activations and also with 4-bit activations. The evaluator's own baseline is
+far below the reference: a sparsity mask followed by plain rounding, with no
+other change to the weights.

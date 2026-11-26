@@ -4,6 +4,26 @@
 
 ## Progress Log
 
+### [2026-11-26] - core_claim_plus (hardening v3: whole-model benchmark)
+- Replaced the layer-slice benchmark, as REVIEW.md asked. The gym now
+  compresses the whole Qwen2.5-1.5B-Instruct to 4-bit codes with >= 50% zeros
+  per matrix, in a fixed QuaRot-style rotated basis, calibrating on
+  128 x 2048 WikiText-2 tokens.
+- The hidden test scores WikiText-2 test perplexity and six-task zero-shot
+  accuracy at W4A8KV16 (paper Table 8) and W4A4KV16. The test text and
+  questions exist only in `eval/test/data/`.
+- Restored the official OBR details: dense-weight MSE-clipped quantizer,
+  alpha split by column index, sequential calibration. Added OBR_GPTQ and
+  the SparseGPT+GPTQ baseline.
+- Hidden test, W4A8KV16 perplexity / accuracy:
+  - OBR_RTN: 15.73 / 55.40 (paper: 15.06 / 57.84);
+  - SparseGPT+GPTQ: 17.33 / 54.70;
+  - naive QuaRot+WANDA: 145.2 / 41.4;
+  - OBR_GPTQ: 14.63 / 56.23.
+  The W4A4KV16 setting shows the same order.
+- The method and the float32 evaluator are both deterministic. Shortcut
+  results and the partial alpha-ablation reproduction are in `HARDENING.md`.
+
 ### [2026-11-08 22:00] - core_claim_plus (hardening v2)
 - Closed the INT4 grid-tolerance shortcut: passing tensors are scored after
   projection onto their validated per-row grid (shortcut +0.00019 -> tie).

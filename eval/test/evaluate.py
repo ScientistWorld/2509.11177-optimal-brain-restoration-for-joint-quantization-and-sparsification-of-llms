@@ -12,8 +12,8 @@ basis, the quantizers, the evaluation token data and its size (SHA-256 in
 baseline itself (computed on every run) and the failure values. A submission
 contributes only integer codes and per-row scales; any other field is
 ignored, and a submission that breaks the operating point scores the failure
-values. Takes no arguments in normal use; needs a GPU (about 2-3 minutes per
-method on an H100, plus 3 minutes for the baseline).
+values. Takes no arguments in normal use; needs a GPU (about 6 minutes per
+method on an H100 in float32, plus 6 minutes for the baseline).
 """
 
 from __future__ import annotations

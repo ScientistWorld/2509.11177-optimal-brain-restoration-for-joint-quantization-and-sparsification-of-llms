@@ -1,3 +1,6 @@
+> Superseded by `HARDENING.md` (hardening v3): the gym is now the whole-model Qwen2.5-1.5B
+> benchmark; the layer-slice benchmark described below no longer exists.
+
 # Checklist
 
 - [x] Read paper and identify core OBR algorithm
