@@ -5,4 +5,4 @@ action: submit
 gpus: 2
 test: false
 milestone: core_claim_plus
-notes: "Hardening v3 final-code job (resumable, 2 GPUs): deterministic OBR_RTN reference + rerun, SparseGPT+GPTQ, OBR_GPTQ, alpha 0.25/0.75, prune-only, WANDA+RTN, calibration redraw, validation-calibration shortcut, 13 format shortcuts; paired scoring at W4A8KV16 and W4A4KV16 on both splits; reference-only scores."
+notes: "Hardening v3 rescoring (float32 evaluator, no method reruns): reference-only scores_test/train, TF32-vs-fp32 batching robustness + float-model reference points, paired rescoring of all saved cases on both splits."

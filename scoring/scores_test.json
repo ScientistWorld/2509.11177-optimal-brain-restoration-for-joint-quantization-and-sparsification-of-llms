@@ -6,32 +6,32 @@
       "setting": "W4A8KV16, >= 50% zero weight codes per matrix, fixed rotated basis",
       "results": {
         "quarot_wanda_rtn": {
-          "wikitext2_perplexity": 159.0677573666103,
-          "avg_zero_shot_accuracy": 41.65138690841818,
-          "sparsity_pct": 50.00142871784944
+          "wikitext2_perplexity": 145.15335016219544,
+          "avg_zero_shot_accuracy": 41.43803845429501,
+          "sparsity_pct": 50.00141223176282
         },
         "obr_rtn": {
-          "wikitext2_perplexity": 15.724141193250626,
-          "avg_zero_shot_accuracy": 55.63262368195168,
+          "wikitext2_perplexity": 15.728732008540911,
+          "avg_zero_shot_accuracy": 55.40322702138054,
           "sparsity_pct": 50.54903728764455
         }
       },
       "zero_shot_accuracy_by_task": {
         "quarot_wanda_rtn": {
-          "piqa": 56.20239390642002,
-          "boolq": 52.38532110091743,
-          "hellaswag": 30.833333333333332,
-          "arc_easy": 35.47979797979798,
-          "arc_challenge": 24.573378839590443,
-          "winogrande": 50.43409629044988
+          "piqa": 55.71273122959739,
+          "boolq": 51.957186544342505,
+          "hellaswag": 31.6,
+          "arc_easy": 34.427609427609426,
+          "arc_challenge": 23.549488054607508,
+          "winogrande": 51.38121546961326
         },
         "obr_rtn": {
-          "piqa": 68.44396082698586,
-          "boolq": 69.1131498470948,
-          "hellaswag": 50.06666666666667,
-          "arc_easy": 55.80808080808081,
-          "arc_challenge": 31.484641638225256,
-          "winogrande": 58.87924230465667
+          "piqa": 68.55277475516866,
+          "boolq": 68.0428134556575,
+          "hellaswag": 50.233333333333334,
+          "arc_easy": 56.06060606060606,
+          "arc_challenge": 30.887372013651877,
+          "winogrande": 58.64246250986582
         }
       },
       "failures": {}
@@ -41,32 +41,32 @@
       "setting": "W4A4KV16, >= 50% zero weight codes per matrix, fixed rotated basis",
       "results": {
         "quarot_wanda_rtn": {
-          "wikitext2_perplexity": 463.5589134782919,
-          "avg_zero_shot_accuracy": 40.20586305491672,
-          "sparsity_pct": 50.00142871784944
+          "wikitext2_perplexity": 404.41226629119154,
+          "avg_zero_shot_accuracy": 40.24844128462258,
+          "sparsity_pct": 50.00141223176282
         },
         "obr_rtn": {
-          "wikitext2_perplexity": 23.816457965178383,
-          "avg_zero_shot_accuracy": 48.92979064344683,
+          "wikitext2_perplexity": 23.69839806697549,
+          "avg_zero_shot_accuracy": 48.65193548887126,
           "sparsity_pct": 50.54903728764455
         }
       },
       "zero_shot_accuracy_by_task": {
         "quarot_wanda_rtn": {
-          "piqa": 55.44069640914037,
-          "boolq": 52.6605504587156,
-          "hellaswag": 29.133333333333333,
-          "arc_easy": 30.47138047138047,
-          "arc_challenge": 23.805460750853243,
-          "winogrande": 49.72375690607735
+          "piqa": 53.97170837867247,
+          "boolq": 50.73394495412844,
+          "hellaswag": 29.4,
+          "arc_easy": 30.85016835016835,
+          "arc_challenge": 23.890784982935152,
+          "winogrande": 52.644041041831095
         },
         "obr_rtn": {
-          "piqa": 63.49292709466812,
-          "boolq": 57.584097859327215,
-          "hellaswag": 42.96666666666667,
-          "arc_easy": 47.264309764309765,
-          "arc_challenge": 29.86348122866894,
-          "winogrande": 52.40726124704025
+          "piqa": 61.58868335146899,
+          "boolq": 58.50152905198777,
+          "hellaswag": 43.833333333333336,
+          "arc_easy": 46.67508417508417,
+          "arc_challenge": 28.668941979522184,
+          "winogrande": 52.644041041831095
         }
       },
       "failures": {}
@@ -96,7 +96,8 @@
       "windows": null,
       "items": null
     },
-    "device": "NVIDIA A100 80GB PCIe",
-    "seconds": 514.6
+    "device": "NVIDIA H100 80GB HBM3",
+    "precision": "float32 (TF32 disabled)",
+    "seconds": 717.2
   }
 }

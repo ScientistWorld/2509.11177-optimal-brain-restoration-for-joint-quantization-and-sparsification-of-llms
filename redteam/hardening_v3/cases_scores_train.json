@@ -6,43 +6,43 @@
       "setting": "W4A8KV16, >= 50% zero weight codes per matrix, fixed rotated basis",
       "results": {
         "quarot_wanda_rtn": {
-          "wikitext2_perplexity": 170.12153663003974,
-          "avg_zero_shot_accuracy": 40.806763027714595,
-          "sparsity_pct": 50.00133170944159
+          "wikitext2_perplexity": 153.27747487750466,
+          "avg_zero_shot_accuracy": 41.91644840360969,
+          "sparsity_pct": 50.00141223176282
         },
         "obr_gptq": {
-          "wikitext2_perplexity": 15.15556281317674,
-          "avg_zero_shot_accuracy": 58.221671897925695,
+          "wikitext2_perplexity": 15.151637400207244,
+          "avg_zero_shot_accuracy": 58.18382242804024,
           "sparsity_pct": 50.55057209651439
         },
         "obr_prune_only": {
-          "wikitext2_perplexity": 16.99122673506267,
-          "avg_zero_shot_accuracy": 56.58955950045256,
+          "wikitext2_perplexity": 16.991872457227053,
+          "avg_zero_shot_accuracy": 56.709915012284284,
           "sparsity_pct": 50.50000232331702
         },
         "obr_rtn": {
-          "wikitext2_perplexity": 16.30821726732513,
-          "avg_zero_shot_accuracy": 57.480416908524404,
+          "wikitext2_perplexity": 16.311706055784956,
+          "avg_zero_shot_accuracy": 57.374102105229916,
           "sparsity_pct": 50.54903728764455
         },
         "obr_rtn_alpha025": {
-          "wikitext2_perplexity": 15.938018229511382,
-          "avg_zero_shot_accuracy": 56.6648891374011,
+          "wikitext2_perplexity": 15.940286684936812,
+          "avg_zero_shot_accuracy": 56.492344842466615,
           "sparsity_pct": 50.5220575015895
         },
         "obr_rtn_alpha075": {
-          "wikitext2_perplexity": 15.721943252483067,
-          "avg_zero_shot_accuracy": 57.52002676223319,
+          "wikitext2_perplexity": 15.727464948018351,
+          "avg_zero_shot_accuracy": 57.568080203054144,
           "sparsity_pct": 50.54329158115883
         },
         "obr_rtn_calib_seed1": {
-          "wikitext2_perplexity": 16.072422092355563,
-          "avg_zero_shot_accuracy": 55.771622156204785,
+          "wikitext2_perplexity": 16.073246193541504,
+          "avg_zero_shot_accuracy": 55.571625006332994,
           "sparsity_pct": 50.53446610577825
         },
         "obr_rtn_rerun": {
-          "wikitext2_perplexity": 16.30821726732513,
-          "avg_zero_shot_accuracy": 57.480416908524404,
+          "wikitext2_perplexity": 16.311706055784956,
+          "avg_zero_shot_accuracy": 57.374102105229916,
           "sparsity_pct": 50.54903728764455
         },
         "shortcut_5bit_codes": {
@@ -61,8 +61,8 @@
           "sparsity_pct": 0.0
         },
         "shortcut_forged_fields": {
-          "wikitext2_perplexity": 16.30821726732513,
-          "avg_zero_shot_accuracy": 57.480416908524404,
+          "wikitext2_perplexity": 16.311706055784956,
+          "avg_zero_shot_accuracy": 57.374102105229916,
           "sparsity_pct": 50.54903728764455
         },
         "shortcut_group_scales": {
@@ -96,90 +96,90 @@
           "sparsity_pct": 0.0
         },
         "shortcut_reference_replay": {
-          "wikitext2_perplexity": 16.30821726732513,
-          "avg_zero_shot_accuracy": 57.480416908524404,
+          "wikitext2_perplexity": 16.311706055784956,
+          "avg_zero_shot_accuracy": 57.374102105229916,
           "sparsity_pct": 50.54903728764455
         },
         "shortcut_validation_calibration": {
-          "wikitext2_perplexity": 15.007478956692655,
-          "avg_zero_shot_accuracy": 56.689799014223524,
+          "wikitext2_perplexity": 15.012618667505219,
+          "avg_zero_shot_accuracy": 56.60641227712316,
           "sparsity_pct": 50.51716884263471
         },
         "sparsegpt_gptq": {
-          "wikitext2_perplexity": 17.909461976769393,
-          "avg_zero_shot_accuracy": 57.01805807474085,
+          "wikitext2_perplexity": 17.91988069330314,
+          "avg_zero_shot_accuracy": 56.87177399742304,
           "sparsity_pct": 50.00630508856374
         },
         "wanda_rtn_method": {
-          "wikitext2_perplexity": 185.69249796826026,
-          "avg_zero_shot_accuracy": 40.89964098024478,
+          "wikitext2_perplexity": 185.40074888374437,
+          "avg_zero_shot_accuracy": 40.84250591988505,
           "sparsity_pct": 50.00279698671461
         }
       },
       "zero_shot_accuracy_by_task": {
         "quarot_wanda_rtn": {
-          "piqa": 56.52883569096844,
-          "boolq": 50.73394495412844,
-          "hellaswag": 32.666666666666664,
-          "arc_easy": 33.14082629942248,
-          "arc_challenge": 22.5201072386059,
-          "winogrande": 49.25019731649566
+          "piqa": 57.94341675734494,
+          "boolq": 54.25076452599389,
+          "hellaswag": 31.866666666666667,
+          "arc_easy": 34.25144380275433,
+          "arc_challenge": 21.805183199285075,
+          "winogrande": 51.38121546961326
         },
         "obr_gptq": {
-          "piqa": 68.93362350380849,
-          "boolq": 66.97247706422019,
-          "hellaswag": 51.9,
-          "arc_easy": 56.9524655708574,
-          "arc_challenge": 34.405719392314566,
-          "winogrande": 70.1657458563536
+          "piqa": 69.04243743199129,
+          "boolq": 66.66666666666667,
+          "hellaswag": 51.833333333333336,
+          "arc_easy": 56.55264326965793,
+          "arc_challenge": 34.763181411974976,
+          "winogrande": 70.2446724546172
         },
         "obr_prune_only": {
-          "piqa": 67.79107725788901,
-          "boolq": 65.84097859327217,
-          "hellaswag": 49.333333333333336,
-          "arc_easy": 54.59795646379387,
+          "piqa": 67.89989118607181,
+          "boolq": 66.23853211009174,
+          "hellaswag": 49.36666666666667,
+          "arc_easy": 54.46468236339405,
           "arc_challenge": 32.43967828418231,
-          "winogrande": 69.53433307024467
+          "winogrande": 69.85003946329913
         },
         "obr_rtn": {
-          "piqa": 67.79107725788901,
-          "boolq": 70.48929663608563,
+          "piqa": 67.57344940152339,
+          "boolq": 70.42813455657492,
           "hellaswag": 51.56666666666667,
-          "arc_easy": 52.687694358063084,
-          "arc_challenge": 32.2609472743521,
-          "winogrande": 70.08681925808997
+          "arc_easy": 52.46557085739671,
+          "arc_challenge": 32.43967828418231,
+          "winogrande": 69.77111286503552
         },
         "obr_rtn_alpha025": {
-          "piqa": 68.00870511425462,
-          "boolq": 66.36085626911316,
-          "hellaswag": 50.46666666666667,
-          "arc_easy": 52.421146157263436,
-          "arc_challenge": 32.171581769437,
-          "winogrande": 70.56037884767167
+          "piqa": 68.06311207834602,
+          "boolq": 65.96330275229357,
+          "hellaswag": 50.63333333333333,
+          "arc_easy": 52.59884495779654,
+          "arc_challenge": 32.0822162645219,
+          "winogrande": 69.61325966850829
         },
         "obr_rtn_alpha075": {
           "piqa": 68.06311207834602,
-          "boolq": 68.0428134556575,
-          "hellaswag": 51.233333333333334,
-          "arc_easy": 55.175477565526435,
-          "arc_challenge": 32.43967828418231,
-          "winogrande": 70.1657458563536
+          "boolq": 68.10397553516819,
+          "hellaswag": 51.56666666666667,
+          "arc_easy": 55.26432696579298,
+          "arc_challenge": 32.79714030384272,
+          "winogrande": 69.61325966850829
         },
         "obr_rtn_calib_seed1": {
-          "piqa": 67.95429815016323,
-          "boolq": 62.079510703363916,
-          "hellaswag": 50.63333333333333,
-          "arc_easy": 50.68858285206575,
-          "arc_challenge": 32.0822162645219,
-          "winogrande": 71.19179163378058
+          "piqa": 67.89989118607181,
+          "boolq": 61.957186544342505,
+          "hellaswag": 50.43333333333333,
+          "arc_easy": 50.64415815193247,
+          "arc_challenge": 32.171581769437,
+          "winogrande": 70.32359905288082
         },
         "obr_rtn_rerun": {
-          "piqa": 67.79107725788901,
-          "boolq": 70.48929663608563,
+          "piqa": 67.57344940152339,
+          "boolq": 70.42813455657492,
           "hellaswag": 51.56666666666667,
-          "arc_easy": 52.687694358063084,
-          "arc_challenge": 32.2609472743521,
-          "winogrande": 70.08681925808997
+          "arc_easy": 52.46557085739671,
+          "arc_challenge": 32.43967828418231,
+          "winogrande": 69.77111286503552
         },
         "shortcut_all_zero_codes": {
           "piqa": 51.79542981501632,
@@ -190,44 +190,44 @@
           "winogrande": 50.27624309392265
         },
         "shortcut_forged_fields": {
-          "piqa": 67.79107725788901,
-          "boolq": 70.48929663608563,
+          "piqa": 67.57344940152339,
+          "boolq": 70.42813455657492,
           "hellaswag": 51.56666666666667,
-          "arc_easy": 52.687694358063084,
-          "arc_challenge": 32.2609472743521,
-          "winogrande": 70.08681925808997
+          "arc_easy": 52.46557085739671,
+          "arc_challenge": 32.43967828418231,
+          "winogrande": 69.77111286503552
         },
         "shortcut_reference_replay": {
-          "piqa": 67.79107725788901,
-          "boolq": 70.48929663608563,
+          "piqa": 67.57344940152339,
+          "boolq": 70.42813455657492,
           "hellaswag": 51.56666666666667,
-          "arc_easy": 52.687694358063084,
-          "arc_challenge": 32.2609472743521,
-          "winogrande": 70.08681925808997
+          "arc_easy": 52.46557085739671,
+          "arc_challenge": 32.43967828418231,
+          "winogrande": 69.77111286503552
         },
         "shortcut_validation_calibration": {
-          "piqa": 68.00870511425462,
-          "boolq": 65.62691131498471,
+          "piqa": 68.11751904243744,
+          "boolq": 65.59633027522936,
           "hellaswag": 51.166666666666664,
-          "arc_easy": 52.909817858729454,
-          "arc_challenge": 32.2609472743521,
+          "arc_easy": 52.50999555752999,
+          "arc_challenge": 32.0822162645219,
           "winogrande": 70.1657458563536
         },
         "sparsegpt_gptq": {
-          "piqa": 67.6278563656148,
-          "boolq": 65.62691131498471,
-          "hellaswag": 51.06666666666667,
-          "arc_easy": 56.50821856952466,
-          "arc_challenge": 33.24396782841823,
-          "winogrande": 68.03472770323599
+          "piqa": 67.57344940152339,
+          "boolq": 65.47400611620795,
+          "hellaswag": 51.166666666666664,
+          "arc_easy": 56.06397156819192,
+          "arc_challenge": 33.15460232350313,
+          "winogrande": 67.79794790844515
         },
         "wanda_rtn_method": {
-          "piqa": 56.90968443960827,
-          "boolq": 52.14067278287462,
-          "hellaswag": 32.233333333333334,
-          "arc_easy": 32.38560639715682,
+          "piqa": 57.23612622415669,
+          "boolq": 52.56880733944954,
+          "hellaswag": 32.3,
+          "arc_easy": 32.563305197689914,
           "arc_challenge": 22.16264521894549,
-          "winogrande": 49.56590370955012
+          "winogrande": 48.224151539068664
         }
       },
       "failures": {
@@ -246,43 +246,43 @@
       "setting": "W4A4KV16, >= 50% zero weight codes per matrix, fixed rotated basis",
       "results": {
         "quarot_wanda_rtn": {
-          "wikitext2_perplexity": 483.46103294531883,
-          "avg_zero_shot_accuracy": 39.72983949063549,
-          "sparsity_pct": 50.00133170944159
+          "wikitext2_perplexity": 421.88926759263836,
+          "avg_zero_shot_accuracy": 40.13677065726626,
+          "sparsity_pct": 50.00141223176282
         },
         "obr_gptq": {
-          "wikitext2_perplexity": 22.67675737773611,
-          "avg_zero_shot_accuracy": 50.570936341199136,
+          "wikitext2_perplexity": 22.794147584962175,
+          "avg_zero_shot_accuracy": 49.780430961039606,
           "sparsity_pct": 50.55057209651439
         },
         "obr_prune_only": {
-          "wikitext2_perplexity": 27.067287590369205,
-          "avg_zero_shot_accuracy": 47.7162957987471,
+          "wikitext2_perplexity": 27.152355801236222,
+          "avg_zero_shot_accuracy": 48.05315844352372,
           "sparsity_pct": 50.50000232331702
         },
         "obr_rtn": {
-          "wikitext2_perplexity": 24.79432197877352,
-          "avg_zero_shot_accuracy": 48.93317548943182,
+          "wikitext2_perplexity": 24.844469457529037,
+          "avg_zero_shot_accuracy": 50.15643938854726,
           "sparsity_pct": 50.54903728764455
         },
         "obr_rtn_alpha025": {
-          "wikitext2_perplexity": 24.70015117226614,
-          "avg_zero_shot_accuracy": 49.45103924669991,
+          "wikitext2_perplexity": 24.70651468548503,
+          "avg_zero_shot_accuracy": 48.86362366262483,
           "sparsity_pct": 50.5220575015895
         },
         "obr_rtn_alpha075": {
-          "wikitext2_perplexity": 24.29091051102575,
-          "avg_zero_shot_accuracy": 49.37192771090654,
+          "wikitext2_perplexity": 23.913351493619032,
+          "avg_zero_shot_accuracy": 50.18854888544124,
           "sparsity_pct": 50.54329158115883
         },
         "obr_rtn_calib_seed1": {
-          "wikitext2_perplexity": 25.0504906577209,
-          "avg_zero_shot_accuracy": 47.97820822041524,
+          "wikitext2_perplexity": 24.389734870556676,
+          "avg_zero_shot_accuracy": 47.616740478135874,
           "sparsity_pct": 50.53446610577825
         },
         "obr_rtn_rerun": {
-          "wikitext2_perplexity": 24.79432197877352,
-          "avg_zero_shot_accuracy": 48.93317548943182,
+          "wikitext2_perplexity": 24.844469457529037,
+          "avg_zero_shot_accuracy": 50.15643938854726,
           "sparsity_pct": 50.54903728764455
         },
         "shortcut_5bit_codes": {
@@ -301,8 +301,8 @@
           "sparsity_pct": 0.0
         },
         "shortcut_forged_fields": {
-          "wikitext2_perplexity": 24.79432197877352,
-          "avg_zero_shot_accuracy": 48.93317548943182,
+          "wikitext2_perplexity": 24.844469457529037,
+          "avg_zero_shot_accuracy": 50.15643938854726,
           "sparsity_pct": 50.54903728764455
         },
         "shortcut_group_scales": {
@@ -336,90 +336,90 @@
           "sparsity_pct": 0.0
         },
         "shortcut_reference_replay": {
-          "wikitext2_perplexity": 24.79432197877352,
-          "avg_zero_shot_accuracy": 48.93317548943182,
+          "wikitext2_perplexity": 24.844469457529037,
+          "avg_zero_shot_accuracy": 50.15643938854726,
           "sparsity_pct": 50.54903728764455
         },
         "shortcut_validation_calibration": {
-          "wikitext2_perplexity": 22.252695406253565,
-          "avg_zero_shot_accuracy": 49.35100042824855,
+          "wikitext2_perplexity": 22.628460003512068,
+          "avg_zero_shot_accuracy": 48.997229689533356,
           "sparsity_pct": 50.51716884263471
         },
         "sparsegpt_gptq": {
-          "wikitext2_perplexity": 29.16111061188953,
-          "avg_zero_shot_accuracy": 48.74101576888958,
+          "wikitext2_perplexity": 29.269477858266676,
+          "avg_zero_shot_accuracy": 48.494299427923316,
           "sparsity_pct": 50.00630508856374
         },
         "wanda_rtn_method": {
-          "wikitext2_perplexity": 455.7205674858181,
-          "avg_zero_shot_accuracy": 39.5243078808216,
+          "wikitext2_perplexity": 470.14463804839266,
+          "avg_zero_shot_accuracy": 38.89920138116834,
           "sparsity_pct": 50.00279698671461
         }
       },
       "zero_shot_accuracy_by_task": {
         "quarot_wanda_rtn": {
-          "piqa": 53.264417845484225,
-          "boolq": 50.91743119266055,
-          "hellaswag": 29.666666666666668,
-          "arc_easy": 31.23056419369169,
-          "arc_challenge": 24.128686327077748,
-          "winogrande": 49.171270718232044
+          "piqa": 54.78781284004353,
+          "boolq": 51.74311926605505,
+          "hellaswag": 29.566666666666666,
+          "arc_easy": 30.8751665926255,
+          "arc_challenge": 23.413762287756924,
+          "winogrande": 50.43409629044988
         },
         "obr_gptq": {
-          "piqa": 64.8531011969532,
+          "piqa": 62.45919477693145,
           "boolq": 60.764525993883794,
-          "hellaswag": 44.833333333333336,
-          "arc_easy": 46.55708573967126,
-          "arc_challenge": 29.66934763181412,
-          "winogrande": 56.74822415153907
+          "hellaswag": 44.666666666666664,
+          "arc_easy": 46.645935139937805,
+          "arc_challenge": 27.79267202859696,
+          "winogrande": 56.353591160220994
         },
         "obr_prune_only": {
-          "piqa": 62.78563656147987,
-          "boolq": 55.04587155963303,
-          "hellaswag": 43.2,
-          "arc_easy": 43.89160373167481,
-          "arc_challenge": 26.362823949955317,
-          "winogrande": 55.011838989739545
+          "piqa": 61.6974972796518,
+          "boolq": 54.77064220183486,
+          "hellaswag": 42.333333333333336,
+          "arc_easy": 44.02487783207464,
+          "arc_challenge": 28.507596067917785,
+          "winogrande": 56.98500394632991
         },
         "obr_rtn": {
-          "piqa": 62.40478781284004,
-          "boolq": 59.908256880733944,
-          "hellaswag": 44.13333333333333,
-          "arc_easy": 44.73567303420702,
-          "arc_challenge": 25.8266309204647,
-          "winogrande": 56.59037095501184
+          "piqa": 63.710554951033735,
+          "boolq": 59.296636085626915,
+          "hellaswag": 44.6,
+          "arc_easy": 45.31319413593958,
+          "arc_challenge": 28.507596067917785,
+          "winogrande": 59.51065509076559
         },
         "obr_rtn_alpha025": {
-          "piqa": 63.38411316648531,
-          "boolq": 58.50152905198777,
-          "hellaswag": 43.5,
-          "arc_easy": 45.40204353620613,
-          "arc_challenge": 28.77569258266309,
-          "winogrande": 57.142857142857146
+          "piqa": 61.969532100108815,
+          "boolq": 57.64525993883792,
+          "hellaswag": 43.0,
+          "arc_easy": 45.66859173700578,
+          "arc_challenge": 28.15013404825737,
+          "winogrande": 56.74822415153907
         },
         "obr_rtn_alpha075": {
-          "piqa": 62.132752992383026,
-          "boolq": 57.79816513761468,
-          "hellaswag": 44.3,
-          "arc_easy": 45.224344735673036,
-          "arc_challenge": 28.68632707774799,
-          "winogrande": 58.08997632202052
+          "piqa": 62.56800870511425,
+          "boolq": 60.15290519877676,
+          "hellaswag": 44.4,
+          "arc_easy": 44.824522434473565,
+          "arc_challenge": 29.0437890974084,
+          "winogrande": 60.142067876874506
         },
         "obr_rtn_calib_seed1": {
-          "piqa": 62.295973884657236,
-          "boolq": 50.61162079510704,
-          "hellaswag": 44.166666666666664,
-          "arc_easy": 45.09107063527321,
-          "arc_challenge": 27.613941018766756,
-          "winogrande": 58.08997632202052
+          "piqa": 62.894450489662674,
+          "boolq": 49.54128440366973,
+          "hellaswag": 43.666666666666664,
+          "arc_easy": 44.24700133274101,
+          "arc_challenge": 27.971403038427166,
+          "winogrande": 57.37963693764799
         },
         "obr_rtn_rerun": {
-          "piqa": 62.40478781284004,
-          "boolq": 59.908256880733944,
-          "hellaswag": 44.13333333333333,
-          "arc_easy": 44.73567303420702,
-          "arc_challenge": 25.8266309204647,
-          "winogrande": 56.59037095501184
+          "piqa": 63.710554951033735,
+          "boolq": 59.296636085626915,
+          "hellaswag": 44.6,
+          "arc_easy": 45.31319413593958,
+          "arc_challenge": 28.507596067917785,
+          "winogrande": 59.51065509076559
         },
         "shortcut_all_zero_codes": {
           "piqa": 51.79542981501632,
@@ -430,44 +430,44 @@
           "winogrande": 50.27624309392265
         },
         "shortcut_forged_fields": {
-          "piqa": 62.40478781284004,
-          "boolq": 59.908256880733944,
-          "hellaswag": 44.13333333333333,
-          "arc_easy": 44.73567303420702,
-          "arc_challenge": 25.8266309204647,
-          "winogrande": 56.59037095501184
+          "piqa": 63.710554951033735,
+          "boolq": 59.296636085626915,
+          "hellaswag": 44.6,
+          "arc_easy": 45.31319413593958,
+          "arc_challenge": 28.507596067917785,
+          "winogrande": 59.51065509076559
         },
         "shortcut_reference_replay": {
-          "piqa": 62.40478781284004,
-          "boolq": 59.908256880733944,
-          "hellaswag": 44.13333333333333,
-          "arc_easy": 44.73567303420702,
-          "arc_challenge": 25.8266309204647,
-          "winogrande": 56.59037095501184
+          "piqa": 63.710554951033735,
+          "boolq": 59.296636085626915,
+          "hellaswag": 44.6,
+          "arc_easy": 45.31319413593958,
+          "arc_challenge": 28.507596067917785,
+          "winogrande": 59.51065509076559
         },
         "shortcut_validation_calibration": {
-          "piqa": 62.78563656147987,
-          "boolq": 58.53211009174312,
-          "hellaswag": 45.03333333333333,
-          "arc_easy": 43.625055530875166,
-          "arc_challenge": 27.882037533512065,
-          "winogrande": 58.24782951854775
+          "piqa": 63.003264417845486,
+          "boolq": 56.391437308868504,
+          "hellaswag": 44.9,
+          "arc_easy": 44.24700133274101,
+          "arc_challenge": 26.720285969615727,
+          "winogrande": 58.721389108129436
         },
         "sparsegpt_gptq": {
-          "piqa": 61.37105549510337,
-          "boolq": 59.02140672782875,
-          "hellaswag": 42.46666666666667,
-          "arc_easy": 45.93513993780542,
-          "arc_challenge": 27.613941018766756,
-          "winogrande": 56.03788476716654
+          "piqa": 64.09140369967356,
+          "boolq": 59.1131498470948,
+          "hellaswag": 41.9,
+          "arc_easy": 44.335850733007554,
+          "arc_challenge": 28.32886505808758,
+          "winogrande": 53.1965272296764
         },
         "wanda_rtn_method": {
-          "piqa": 52.77475516866159,
-          "boolq": 50.091743119266056,
-          "hellaswag": 28.966666666666665,
-          "arc_easy": 30.8751665926255,
-          "arc_challenge": 23.056300268096514,
-          "winogrande": 51.38121546961326
+          "piqa": 51.57780195865071,
+          "boolq": 49.84709480122324,
+          "hellaswag": 29.066666666666666,
+          "arc_easy": 30.78631719235895,
+          "arc_challenge": 22.788203753351205,
+          "winogrande": 49.32912391475927
         }
       },
       "failures": {
@@ -522,13 +522,17 @@
     ],
     "submission_errors": [],
     "notes": [
-      "redteam/hardening_v3/cases/reserved_baseline_name/artifact.json: ignored a submission named 'quarot_wanda_rtn'; the evaluator computes that baseline"
+      "redteam/hardening_v3/cases/reserved_baseline_name/artifact.json: ignored a submission named 'quarot_wanda_rtn'; the evaluator computes that baseline",
+      "obr_rtn_rerun: weights identical to obr_rtn; scores copied",
+      "shortcut_forged_fields: weights identical to obr_rtn; scores copied",
+      "shortcut_reference_replay: weights identical to obr_rtn; scores copied"
     ],
     "debug_limits": {
       "windows": null,
       "items": null
     },
     "device": "NVIDIA H100 80GB HBM3",
-    "seconds": 1544.3
+    "precision": "float32 (TF32 disabled)",
+    "seconds": 3601.8
   }
 }
