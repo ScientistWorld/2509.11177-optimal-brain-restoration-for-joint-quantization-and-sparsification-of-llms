@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 2
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Hardening v3 rescoring (float32 evaluator, no method reruns): reference-only scores_test/train, TF32-vs-fp32 batching robustness + float-model reference points, paired rescoring of all saved cases on both splits."
+notes: "Hardening v3: gym rebuilt as a whole-model Qwen2.5-1.5B W4+50% benchmark (real WikiText-2 calibration; hidden WikiText-2 test perplexity + six-task zero-shot at W4A8KV16 and W4A4KV16). OBR_RTN 15.73/55.40 vs SparseGPT+GPTQ 17.33/54.70 vs naive 145/41.4; OBR_GPTQ ranks +1.47; 12 format/forgery shortcuts fail or tie; validation-calibration shortcut (+0.76) left to the grader; alpha ablation partly reproduces."
